@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d4b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>E+E Lead Hub</title>
+<style>
+  :root{
+    --brand:#0b5d4b; --brand-2:#0e7a62; --brand-3:#e3efe9; --ink:#1b2420; --muted:#66716b;
+    --bg:#f3f5f2; --card:#fff; --line:#dfe4df; --amber:#b86f00; --amber-bg:#fff4df;
+    --green:#1f8a4c; --green-bg:#e4f5ea; --red:#b3261e; --red-bg:#fdecea; --blue:#2e6da4; --blue-bg:#e1edf8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button{font:inherit;color:inherit}
+  header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+  header .title{flex:1;min-width:0}
+  header h1{font-size:18px;margin:0;font-weight:700}
+  header .ev{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
+  .pill.off{background:#ffd9d6;color:var(--red)} .pill.on{background:#d8f3e2;color:var(--green)} .pill.sync{background:#fff1cf;color:var(--amber)}
+  .pend{font-size:12px;font-weight:700;background:var(--amber);color:#fff;border-radius:999px;padding:5px 9px;display:none}
+  main{padding:14px 14px 104px;max-width:680px;margin:0 auto}
+  .view{display:none}.view.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .card h2 .step{background:var(--brand);color:#fff;border-radius:999px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+  label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+  label .req{color:var(--red)}
+  input,textarea,select{width:100%;font:inherit;padding:12px;border:1px solid #cfd6cf;border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--brand-2);border-color:transparent}
+  input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand);flex:none;margin:0}
+  textarea{min-height:84px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid #cfd6cf;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px}
+  .chip.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip.hot.sel{background:#c0392b;border-color:#c0392b} .chip.warm.sel{background:#d68910;border-color:#d68910} .chip.cold.sel{background:var(--blue);border-color:var(--blue)}
+  .chip.sm{padding:5px 10px;font-size:13px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 16px;font-weight:700;background:var(--brand);color:#fff;width:100%}
+  .btn:active{transform:scale(.99)} .btn:disabled{opacity:.45}
+  .btn.sec{background:#e6ece7;color:var(--brand)} .btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+  .btn.danger{background:var(--red-bg);color:var(--red)} .btn.wa{background:#1fa855} .btn.sm{padding:9px 12px;font-size:14px;border-radius:10px;width:auto}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .save-bar{position:sticky;bottom:80px;margin-top:6px;z-index:3}
+  .save-bar .btn{font-size:17px;padding:16px;box-shadow:0 6px 16px rgba(11,93,75,.25)}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+  nav button{flex:1;border:0;background:none;padding:10px 2px 12px;font-size:12px;color:var(--muted);font-weight:600}
+  nav button .ic{display:block;font-size:19px;line-height:1.2}
+  nav button.active{color:var(--brand)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--muted)}
+  .lead{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+  .lead .top{display:flex;gap:6px;align-items:flex-start}
+  .lead .who{flex:1;min-width:0} .lead .nm{font-weight:700} .lead .co{font-size:14px;color:var(--muted)}
+  .lead .meta{font-size:12px;color:var(--muted);margin-top:4px}
+  .badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap;display:inline-block}
+  .b-ok{background:var(--green-bg);color:var(--green)} .b-pend{background:var(--amber-bg);color:var(--amber)} .b-red{background:var(--red-bg);color:var(--red)}
+  .b-hot{background:#fbe3e0;color:#c0392b}.b-warm{background:#fdf0d9;color:#b9770e}.b-cold{background:var(--blue-bg);color:var(--blue)}
+  .b-stage{background:var(--brand-3);color:var(--brand)} .b-A{background:#1f8a4c;color:#fff}.b-B{background:#d68910;color:#fff}.b-C{background:#9aa39e;color:#fff}
+  .lead .det{display:none;font-size:14px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .lead.open .det{display:block}
+  .det div{margin:2px 0}.det b{color:var(--muted);font-weight:600}
+  .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1b2420;color:#fff;padding:12px 16px;border-radius:12px;font-size:15px;opacity:0;transition:.25s;z-index:40;max-width:90vw;text-align:center;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+  .kv{font-size:14px;color:var(--muted)} .kv b{color:var(--ink)}
+  .err{color:var(--red);font-size:13px} .ok{color:var(--green)}
+  .scan-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+  .scan-btn{font-size:16px;padding:15px 10px;background:#fff;color:var(--brand);border:2px dashed var(--brand)}
+  .scan-sub{display:flex;justify-content:center;margin-top:6px}
+  .linkbtn{border:0;background:none;color:var(--brand);font-size:14px;font-weight:600;padding:6px 8px;text-decoration:underline}
+  .scan-res{display:none;gap:12px;align-items:flex-start;margin-top:12px} .scan-res.show{display:flex}
+  .scan-res img{width:120px;height:auto;max-height:110px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#eee;flex:none}
+  .scan-res .info{flex:1;min-width:0;font-size:14px}
+  .bar{height:6px;background:#e6ece7;border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:var(--brand-2);transition:width .3s}
+  details.raw{margin-top:8px;font-size:12px;color:var(--muted)}
+  details.raw pre{white-space:pre-wrap;font:12px/1.35 ui-monospace,monospace;background:#f6f7f5;padding:8px;border-radius:8px}
+  input.auto,textarea.auto{background:#fff8d6;border-color:#e5c34a}
+  .chips.auto .chip.sel{box-shadow:0 0 0 3px #f3d36b}
+  .det img{max-width:100%;border-radius:8px;margin-top:6px;border:1px solid var(--line)}
+  .check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:8px 0}
+  .seg{display:flex;background:#e6ece7;border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
+  .seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font-size:14px;font-weight:700;color:var(--muted)}
+  .seg button.sel{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .scroller{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+  .scroller .chip{white-space:nowrap}
+  /* full-screen panels */
+  .panel{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column}
+  .panel.show{display:flex}
+  .panel .ph{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:10px;align-items:center}
+  .panel .ph button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+  .panel .ph .t{flex:1;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .panel .pb{flex:1;overflow:auto;padding:14px;max-width:680px;width:100%;margin:0 auto}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .actions a,.actions button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:700;color:var(--brand);text-decoration:none}
+  .actions .ic{font-size:20px}
+  .timeline{font-size:13px;color:var(--ink);white-space:pre-wrap;background:#f7f8f6;border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+  .ai-box{background:linear-gradient(135deg,#eef7f3,#f6f3ff);border:1px solid #d6e6de;border-radius:12px;padding:12px;font-size:14px}
+  .ai-box h4{margin:8px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .preview{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:14px;white-space:pre-wrap;background:#fcfcfb}
+  .preview .to{font-size:12px;color:var(--muted)} .preview .sub{font-weight:700;margin:4px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tags button{border:1px dashed var(--brand-2);background:#fff;color:var(--brand);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600}
+  .camp{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+  .camp .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .locked{text-align:center;padding:24px 10px;color:var(--muted)}
+  .wa-card{background:#fff;border:2px solid #1fa855;border-radius:14px;padding:14px}
+  .wa-msg{background:#e7fbe9;border-radius:10px;padding:10px;white-space:pre-wrap;font-size:14px;margin:8px 0}
+  #qrVideo{width:100%;border-radius:12px;background:#000;aspect-ratio:3/4;object-fit:cover}
+  .qr-frame{position:relative}
+  .qr-frame:after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px}
+  .bigcount{font-size:28px;font-weight:800;color:var(--brand)}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>E+E Lead Hub</h1>
+    <div class="ev" id="hdrEvent">Set event name in Settings</div>
+  </div>
+  <span class="pend" id="hdrPend">0</span>
+  <span class="pill" id="hdrNet">…</span>
+</header>
+
+<main>
+  <!-- ================= CAPTURE ================= -->
+  <section class="view active" id="view-new">
+    <div class="card">
+      <div class="scan-btns">
+        <button type="button" class="btn scan-btn" id="btnScan">📷 Scan card</button>
+        <button type="button" class="btn scan-btn" id="btnQR">▦ Badge QR</button>
+      </div>
+      <div class="scan-sub"><button type="button" class="linkbtn" id="btnGallery">or pick a card photo from gallery</button></div>
+      <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+      <input type="file" id="galInput" accept="image/*" hidden>
+      <div class="scan-res" id="scanRes">
+        <img id="scanThumb" alt="Business card">
+        <div class="info">
+          <div id="scanMsg">Reading card…</div>
+          <div class="bar" id="scanBar"><i></i></div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
+            <button type="button" class="linkbtn" id="btnRetryAI">🔄 Read again</button>
+            <button type="button" class="linkbtn" id="btnRemovePhoto">✕ Remove photo</button>
+          </div>
+        </div>
+      </div>
+      <details class="raw" id="scanRaw" hidden><summary>More details from card</summary><pre id="scanText"></pre></details>
+    </div>
+
+    <form id="leadForm" autocomplete="off" novalidate>
+      <div class="card">
+        <h2>Contact</h2>
+        <label>Full name <span class="req">*</span></label>
+        <input name="name" autocapitalize="words">
+        <label>Company <span class="req">*</span></label>
+        <input name="company" autocapitalize="words">
+        <div class="row">
+          <div><label>Designation</label><input name="designation" autocapitalize="words"></div>
+          <div><label>City</label><input name="city" autocapitalize="words"></div>
+        </div>
+        <label>Mobile <span class="req">*</span></label>
+        <input name="phone" type="tel" inputmode="tel" placeholder="+91 …">
+        <label>Email</label>
+        <input name="email" type="email" inputmode="email" autocapitalize="off">
+        <p class="hint">Mobile or email needed — or just scan the card.</p>
+      </div>
+
+      <div class="card">
+        <h2>Interest</h2>
+        <label>Industry</label>
+        <div class="chips" data-group="industry" data-mode="single">
+          <button type="button" class="chip">Data Centre</button><button type="button" class="chip">HVAC / BMS</button>
+          <button type="button" class="chip">Pharma</button><button type="button" class="chip">Industrial</button>
+          <button type="button" class="chip">OEM</button><button type="button" class="chip">Other</button>
+        </div>
+        <label>Products of interest</label>
+        <div class="chips" data-group="products" data-mode="multi">
+          <button type="button" class="chip">Humidity &amp; Temp</button><button type="button" class="chip">CO₂ / Air Quality</button>
+          <button type="button" class="chip">Air Velocity / Flow</button><button type="button" class="chip">Dew Point</button>
+          <button type="button" class="chip">Moisture in Oil</button><button type="button" class="chip">Calibration</button>
+          <button type="button" class="chip">Other</button>
+        </div>
+        <label>Lead priority</label>
+        <div class="chips" data-group="priority" data-mode="single">
+          <button type="button" class="chip hot">Hot</button><button type="button" class="chip warm">Warm</button><button type="button" class="chip cold">Cold</button>
+        </div>
+        <label>Follow-up</label>
+        <div class="chips" data-group="followUp" data-mode="multi">
+          <button type="button" class="chip">Call back</button><button type="button" class="chip">Send quote</button>
+          <button type="button" class="chip">Send catalogue</button><button type="button" class="chip">Site visit</button><button type="button" class="chip">Demo</button>
+        </div>
+        <label>Next follow-up date</label>
+        <input type="date" name="nextFollowUp">
+        <div class="chips" style="margin-top:6px" id="fuQuick">
+          <button type="button" class="chip sm" data-d="1">Tomorrow</button><button type="button" class="chip sm" data-d="3">In 3 days</button>
+          <button type="button" class="chip sm" data-d="7">Next week</button><button type="button" class="chip sm" data-d="0">Clear</button>
+        </div>
+        <label>Requirement / notes</label>
+        <textarea name="notes" placeholder="Application, quantity, timeline, competitor in use… (tap 🎤 on the keyboard to dictate)"></textarea>
+        <label class="check"><input type="checkbox" name="consentEmail" checked> Visitor OK to receive follow-up emails</label>
+        <label class="check"><input type="checkbox" name="consentWA" checked> Visitor OK to receive WhatsApp messages</label>
+      </div>
+      <div class="save-bar"><button class="btn" type="submit">💾 Save lead</button></div>
+    </form>
+  </section>
+
+  <!-- ================= MY LEADS (this phone) ================= -->
+  <section class="view" id="view-leads">
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>On this phone</span></div>
+      <div class="stat"><b id="stToday">0</b><span>Today</span></div>
+      <div class="stat"><b id="stPend">0</b><span>Not synced</span></div>
+    </div>
+    <div class="btns" style="margin-bottom:10px">
+      <button class="btn" id="btnSync">⟳ Sync now</button>
+      <button class="btn sec" id="btnCsv">⬇ Export CSV</button>
+    </div>
+    <p class="hint" id="syncInfo" style="margin:0 0 10px"></p>
+    <input id="search" type="search" placeholder="Search name, company, phone, city…" style="margin-bottom:10px">
+    <div id="list"></div>
+  </section>
+
+  <!-- ================= CRM ================= -->
+  <section class="view" id="view-crm">
+    <div class="row" style="margin-bottom:10px;grid-template-columns:1fr auto">
+      <select id="crmEvent"><option value="">All events</option></select>
+      <button class="btn sm sec" id="crmRefresh">⟳</button>
+    </div>
+    <div class="stats" id="crmStats"></div>
+    <div class="scroller" id="crmFilters">
+      <button class="chip sel" data-f="all">All</button><button class="chip" data-f="due">⏰ Due</button>
+      <button class="chip" data-f="hot">🔥 Hot</button><button class="chip" data-f="A">⭐ Grade A</button>
+      <button class="chip" data-f="new">Not contacted</button><button class="chip" data-f="replied">💬 Replied</button>
+      <button class="chip" data-f="mine">Mine</button><button class="chip" data-f="won">Won</button>
+    </div>
+    <input id="crmSearch" type="search" placeholder="Search…" style="margin-bottom:10px">
+    <p class="hint" id="crmInfo" style="margin:0 0 8px"></p>
+    <div id="crmList"></div>
+  </section>
+
+  <!-- ================= OUTREACH ================= -->
+  <section class="view" id="view-out">
+    <div id="outLocked" class="card locked">🔒 <b>Outreach is for the sales manager.</b><br>Enter the <b>Manager key</b> in Settings to send email & WhatsApp campaigns.</div>
+    <div id="outMain" hidden>
+      <div class="card">
+        <h2><span class="step">1</span> Who gets it</h2>
+        <div class="seg" id="chanSeg"><button class="sel" data-c="email">✉ Email</button><button data-c="wa">💬 WhatsApp</button></div>
+        <label>Exhibition / event</label>
+        <select id="outEvent"></select>
+        <label>Priority</label>
+        <div class="chips" id="fPriority" data-mode="single" data-radio>
+          <button type="button" class="chip sm sel" data-v="">All</button><button type="button" class="chip sm" data-v="Hot">Hot</button>
+          <button type="button" class="chip sm" data-v="Warm">Warm</button><button type="button" class="chip sm" data-v="Cold">Cold</button>
+        </div>
+        <label>Status</label>
+        <div class="chips" id="fStatus" data-mode="single" data-radio>
+          <button type="button" class="chip sm sel" data-v="">Everyone</button><button type="button" class="chip sm" data-v="not_contacted">Not contacted yet</button>
+          <button type="button" class="chip sm" data-v="no_reply">No reply to last message</button>
+        </div>
+        <div class="row">
+          <div><label>Product</label><select id="fProduct"><option value="">Any</option><option>Humidity &amp; Temp</option><option>CO₂ / Air Quality</option><option>Air Velocity / Flow</option><option>Dew Point</option><option>Moisture in Oil</option><option>Calibration</option></select></div>
+          <div><label>Grade</label><select id="fGrade"><option value="">Any</option><option value="A">A (score 70+)</option><option value="B">B</option><option value="C">C</option></select></div>
+        </div>
+        <div style="margin-top:12px" class="kv"><span class="bigcount" id="audCount">–</span> leads will receive this <span id="audNote"></span></div>
+        <p class="hint">Unsubscribed, opted-out, duplicate, Won/Lost leads are skipped automatically.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span> Message</h2>
+        <div id="waModeBox" hidden>
+          <div class="seg" id="waModeSeg"><button class="sel" data-m="app">📱 From WhatsApp Business app</button><button data-m="cloud">⚡ Cloud API (automatic)</button></div>
+          <p class="hint" id="waModeHint"></p>
+        </div>
+        <div class="ai-box">
+          <b>✨ Write with AI</b>
+          <div class="row">
+            <div><label>Goal</label><select id="aiGoal">
+              <option>Thank them for visiting our stand and offer next steps</option>
+              <option>Share product information for what they were interested in</option>
+              <option>Request a short call or meeting to understand their requirement</option>
+              <option>Polite follow-up — they have not replied yet</option>
+              <option>Invite them to a product demo / webinar</option>
+              <option>Ask for their requirement so we can send a quotation</option>
+            </select></div>
+            <div><label>Tone</label><select id="aiTone"><option>warm and professional</option><option>formal</option><option>short and direct</option><option>friendly</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>Language</label><select id="aiLang"><option>English</option><option>Hindi</option><option>Hinglish (Hindi in English letters)</option><option>Marathi</option><option>Gujarati</option><option>Tamil</option></select></div>
+            <div><label>Extra instructions</label><input id="aiExtra" placeholder="e.g. mention 15% expo offer"></div>
+          </div>
+          <button class="btn" id="btnDraft" style="margin-top:10px">✨ Generate draft</button>
+        </div>
+        <div id="subjBox"><label>Subject</label><input id="msgSubject"></div>
+        <label>Message</label>
+        <textarea id="msgBody" style="min-height:200px" placeholder="Write or generate a message. Use the tags below for personal details."></textarea>
+        <div class="tags" id="tagBtns">
+          <button data-t="first_name">first name</button><button data-t="company">company</button><button data-t="products">products</button>
+          <button data-t="event">event</button><button data-t="rep_name">rep name</button><button data-t="product_links" class="email-only">product links</button>
+        </div>
+        <div id="cloudBox" hidden>
+          <label>Approved template name (from Meta WhatsApp Manager)</label><input id="waTemplate" placeholder="e.g. expo_thank_you">
+          <div class="row">
+            <div><label>Language code</label><input id="waLang" value="en"></div>
+            <div><label>Template variables</label><input id="waParams" value="first_name,event"></div>
+          </div>
+          <p class="hint">Meta only allows pre-approved templates for the first message. Use the AI draft above as your template text, submit it in WhatsApp Manager, and enter its name here once approved. Variables {{1}}, {{2}}… get filled in this order.</p>
+        </div>
+        <label class="check email-only"><input type="checkbox" id="msgPersonal"> AI personalises each email using the visit notes (slower)</label>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">3</span> Preview &amp; approve</h2>
+        <button class="btn sec" id="btnPreview">👁 Preview for 3 leads</button>
+        <div id="previewBox"></div>
+        <div class="btns email-only" style="margin-top:10px"><button class="btn ghost" id="btnTest">✉ Send test to me</button><span></span></div>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="approveChk"> I have reviewed this message and approve sending</label>
+        <button class="btn" id="btnSend" disabled>🚀 Approve &amp; send</button>
+        <p class="hint" id="sendInfo"></p>
+      </div>
+
+      <div class="card">
+        <h2>Campaigns <button class="btn sm sec" id="campRefresh" style="margin-left:auto">⟳</button></h2>
+        <div id="campList"><div class="hint">No campaigns yet.</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Apollo.io</h2>
+        <p class="hint" style="margin-top:0">Enrich this event's leads with company size, industry and LinkedIn (uses Apollo credits), or push them into Apollo as contacts to use in Apollo sequences.</p>
+        <div class="btns" style="margin-top:8px"><button class="btn sec" id="btnEnrichAll">🔎 Enrich event</button><button class="btn sec" id="btnPushApollo">⤴ Push to Apollo</button></div>
+        <p class="hint" id="apolloOut"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2>This event</h2>
+      <label>Event / exhibition name</label>
+      <input id="setEvent" placeholder="e.g. Acrex 2027 – Hall 3">
+      <label>Your name</label>
+      <input id="setBy" autocapitalize="words">
+      <p class="hint">Stamped on every lead from this phone and used as the sender name in messages.</p>
+    </div>
+    <div class="card">
+      <h2>Connection</h2>
+      <label>Apps Script web app URL</label>
+      <input id="setUrl" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off">
+      <label>Team sync key</label>
+      <input id="setKey" autocapitalize="off">
+      <label>Manager key <span class="hint">(only on the manager's phone)</span></label>
+      <input id="setAdmin" type="password" autocapitalize="off" placeholder="Leave empty on team phones">
+      <label>WhatsApp app on this phone</label>
+      <select id="setWA"><option value="business">WhatsApp Business</option><option value="whatsapp">WhatsApp</option></select>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn" id="btnSaveSet">Save settings</button>
+        <button class="btn ghost" id="btnTest2">Test connection</button>
+      </div>
+      <div class="hint" id="testOut"></div>
+    </div>
+    <div class="card">
+      <h2>Phone storage</h2>
+      <div class="kv" id="storeInfo"></div>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn sec" id="btnInstall" style="display:none">📲 Install app</button>
+        <button class="btn danger" id="btnClear">Remove synced leads</button>
+      </div>
+      <p class="hint">Only removes leads already safe in the Google Sheet. Unsynced leads are never removed.</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-view="new" class="active"><span class="ic">＋</span>Capture</button>
+  <button data-view="leads"><span class="ic">☰</span>My leads</button>
+  <button data-view="crm"><span class="ic">📊</span>CRM</button>
+  <button data-view="out"><span class="ic">📣</span>Outreach</button>
+  <button data-view="settings"><span class="ic">⚙</span>Settings</button>
+</nav>
+
+<!-- Lead detail panel -->
+<div class="panel" id="leadPanel">
+  <div class="ph"><button id="lpBack">←</button><div class="t" id="lpTitle">Lead</div><span id="lpGrade"></span></div>
+  <div class="pb" id="lpBody"></div>
+</div>
+<!-- QR panel -->
+<div class="panel" id="qrPanel">
+  <div class="ph"><button id="qrBack">✕</button><div class="t">Scan badge / card QR</div></div>
+  <div class="pb"><div class="qr-frame"><video id="qrVideo" playsinline muted></video></div><p class="hint" id="qrMsg">Point at the QR code on the visitor's badge or digital card.</p></div>
+</div>
+<!-- WhatsApp one-by-one sender -->
+<div class="panel" id="waPanel">
+  <div class="ph"><button id="waBack">✕</button><div class="t" id="waTitle">WhatsApp sending</div></div>
+  <div class="pb" id="waBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const LS_LEADS = 'expo_leads_v1', LS_SET = 'expo_settings_v1', LS_CRM = 'expo_crm_cache_v1';
+// Capture columns sent to the sheet (server adds the CRM columns)
+const FIELDS = [
+  ['id','Record ID'],['capturedAt','Captured At'],['event','Event'],['capturedBy','Captured By'],
+  ['name','Name'],['company','Company'],['designation','Designation'],['phone','Mobile'],['email','Email'],
+  ['city','City'],['industry','Industry'],['products','Products of Interest'],['priority','Priority'],
+  ['followUp','Follow-up'],['notes','Notes'],['device','Device ID'],
+  ['cardText','Card Extras (AI)'],['cardPhoto','Card Photo'],['aiStatus','AI Status'],
+  ['source','Source'],['consentEmail','Email Opt-in'],['consentWA','WhatsApp Opt-in'],['nextFollowUp','Next Follow-up']
+];
+const STAGES = ['New','Contacted','Replied','Qualified','Quote Sent','Negotiation','Won','Lost','Not Relevant'];
+const SYNC_EVERY_MS = 20000, BATCH = 5;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const stamp = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const today = () => stamp().slice(0,10);
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return stamp(d).slice(0,10); };
+const uid = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+const digits = s => String(s || '').replace(/\D/g,'');
+
+function readJSON(k, fb){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } }
+function writeJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ toast('⚠ Phone storage full — export CSV and remove synced leads'); return false; } }
+
+let leads = readJSON(LS_LEADS, []);
+let settings = Object.assign({ scriptUrl:'', syncKey:'', adminKey:'', event:'', capturedBy:'', device:'', waApp:'business' }, readJSON(LS_SET, {}));
+if (!settings.device) { settings.device = 'D-' + Math.random().toString(36).slice(2,7).toUpperCase(); writeJSON(LS_SET, settings); }
+const saveLeads = () => writeJSON(LS_LEADS, leads);
+let syncing = false, lastSyncAt = localStorage.getItem('expo_last_sync') || '', lastError = '';
+
+// ---------- UI helpers ----------
+let tTimer;
+function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(() => t.classList.remove('show'), ms || 2800); }
+function show(view){
+  $$('nav button').forEach(x => x.classList.toggle('active', x.dataset.view === view));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  if (view === 'leads') renderList();
+  if (view === 'settings') renderSettings();
+  if (view === 'crm') loadCRM();
+  if (view === 'out') openOutreach();
+  window.scrollTo(0,0);
+}
+$$('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+
+function bindChips(root){
+  root.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c || !root.contains(c)) return;
+    if (root.dataset.mode === 'single'){ const was = c.classList.contains('sel'); root.querySelectorAll('.chip').forEach(x => x.classList.remove('sel')); if (!was || root.hasAttribute('data-radio')) c.classList.add('sel'); }
+    else if (root.dataset.mode === 'multi') c.classList.toggle('sel');
+    root.classList.remove('auto');
+    root.dispatchEvent(new Event('chipchange'));
+  });
+}
+$$('.chips[data-group]').forEach(bindChips);
+const chipVals = grp => $$(`.chips[data-group="${grp}"] .chip.sel`).map(c => c.textContent.trim());
+
+function renderHeader(){
+  const pend = leads.filter(l => !l.synced).length;
+  const p = $('#hdrPend'); p.textContent = pend + ' to sync'; p.style.display = pend ? 'inline-block' : 'none';
+  const n = $('#hdrNet');
+  if (syncing){ n.className = 'pill sync'; n.textContent = 'Syncing…'; }
+  else if (navigator.onLine){ n.className = 'pill on'; n.textContent = 'Online'; }
+  else { n.className = 'pill off'; n.textContent = 'Offline'; }
+  $('#hdrEvent').textContent = settings.event ? settings.event + (settings.capturedBy ? ' · ' + settings.capturedBy : '') : 'Set event name in Settings';
+}
+
+// ---------- Server API ----------
+async function api(action, payload = {}, opt = {}){
+  if (!settings.scriptUrl) throw new Error('Add the Apps Script URL in Settings');
+  if (!navigator.onLine) throw new Error('No internet connection');
+  const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), opt.timeout || 60000);
+  try {
+    const body = Object.assign({ action, key: settings.syncKey }, opt.admin ? { adminKey: settings.adminKey } : {}, payload);
+    const res = await fetch(settings.scriptUrl, { method:'POST', body: JSON.stringify(body), signal: ctrl.signal });
+    const d = await res.json();
+    if (!d.ok) throw new Error(d.error || 'Server error');
+    return d;
+  } catch(e){ if (e.name === 'AbortError') throw new Error('Timed out — slow network'); throw e; }
+  finally { clearTimeout(to); }
+}
+
+// ---------- Capture: save lead ----------
+$('#fuQuick').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; const d = +c.dataset.d; $('[name=nextFollowUp]').value = d ? addDays(d) : ''; });
+let captureSource = 'Manual';
+
+$('#leadForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, v = k => f.elements[k].value.trim();
+  const rec = {
+    id: uid(), capturedAt: stamp(), event: settings.event, capturedBy: settings.capturedBy,
+    name: v('name'), company: v('company'), designation: v('designation'), phone: v('phone'),
+    email: v('email'), city: v('city'), industry: chipVals('industry').join(''),
+    products: chipVals('products').join('; '), priority: chipVals('priority').join(''),
+    followUp: chipVals('followUp').join('; '), notes: v('notes'), device: settings.device,
+    cardText: scan.extras || '', cardPhoto: '', hasPhoto: false, synced: false,
+    needAI: !!scan.photo && !scan.aiDone, aiStatus: scan.photo ? (scan.aiDone ? 'AI filled on phone' : 'AI pending') : '',
+    source: scan.photo ? 'Card scan' : captureSource,
+    consentEmail: f.elements.consentEmail.checked ? 'Yes' : 'No', consentWA: f.elements.consentWA.checked ? 'Yes' : 'No',
+    nextFollowUp: v('nextFollowUp')
+  };
+  if (scan.busy){ toast('Wait — AI is still reading the card'); return; }
+  const cardOnly = !!scan.photo;
+  if (!cardOnly){
+    if (!rec.name){ toast('Enter the name (or scan the card)'); f.elements.name.focus(); return; }
+    if (!rec.company){ toast('Enter the company'); f.elements.company.focus(); return; }
+    if (!rec.phone && !rec.email){ toast('Enter mobile or email'); f.elements.phone.focus(); return; }
+    if (rec.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rec.email)){ toast('Email looks wrong'); f.elements.email.focus(); return; }
+    if (rec.phone && digits(rec.phone).length < 8){ toast('Mobile number looks too short'); f.elements.phone.focus(); return; }
+  }
+  const d10 = digits(rec.phone).slice(-10);
+  const dup = leads.find(l => (d10.length >= 8 && digits(l.phone).slice(-10) === d10) || (rec.email && (l.email || '').toLowerCase() === rec.email.toLowerCase()));
+  if (dup && !confirm(`${dup.name} (${dup.company}) with this number/email was already saved at ${dup.capturedAt}.\n\nSave again anyway?`)) return;
+  if (scan.photo){
+    try { await photoDB.put(rec.id, scan.photo); rec.hasPhoto = true; }
+    catch(err){ toast('Card photo could not be stored — saving details only'); rec.needAI = false; }
+  }
+  leads.push(rec);
+  if (!saveLeads()){ leads.pop(); if (rec.hasPhoto) photoDB.del(rec.id); return; }
+  f.reset(); $$('#leadForm .chip.sel').forEach(c => c.classList.remove('sel'));
+  clearScan(); captureSource = 'Manual';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast(rec.needAI ? '✓ Card saved — AI will fill details when synced' : navigator.onLine && settings.scriptUrl ? '✓ Saved — syncing…' : '✓ Saved on phone — will sync when online');
+  renderHeader(); sync(false);
+});
+
+// ---------- Sync to Google Sheet ----------
+const toRow = l => { const o = {}; FIELDS.forEach(([k]) => o[k] = l[k] ?? ''); return o; };
+async function sync(manual){
+  const pending = leads.filter(l => !l.synced);
+  if (!pending.length){ if (manual) toast('Everything is already synced ✓'); return; }
+  if (!settings.scriptUrl){ if (manual) toast('Add the Google Sheet link in Settings first'); return; }
+  if (!navigator.onLine){ if (manual) toast('No internet — leads are safe, will sync later'); return; }
+  if (syncing) return;
+  syncing = true; renderHeader();
+  let done = 0;
+  try {
+    for (let i = 0; i < pending.length; i += BATCH){
+      const records = [];
+      for (const l of pending.slice(i, i + BATCH)){
+        const r = toRow(l); r.needAI = !!l.needAI;
+        if (l.hasPhoto && !l.cardPhoto){ try { const b = await photoDB.get(l.id); if (b) r.photoData = await blobToB64(b); } catch {} }
+        records.push(r);
+      }
+      const data = await api('sync', { records }, { timeout: 180000 });
+      const ok = new Set(data.synced || []), links = data.photos || {}, filled = data.filled || {};
+      leads.forEach(l => {
+        if (!ok.has(l.id)) return;
+        l.synced = true; l.syncedAt = stamp(); done++;
+        if (links[l.id]) l.cardPhoto = links[l.id];
+        const fx = filled[l.id];
+        if (fx) ['name','company','designation','phone','email','city','industry','cardText'].forEach(k => { if (!l[k] && fx[k]) l[k] = fx[k]; });
+        if (data.aiStatus && data.aiStatus[l.id]) l.aiStatus = data.aiStatus[l.id];
+        l.needAI = false;
+      });
+      saveLeads();
+    }
+    lastSyncAt = stamp(); localStorage.setItem('expo_last_sync', lastSyncAt); lastError = '';
+    if (manual || done) toast(`✓ ${done} lead${done === 1 ? '' : 's'} synced to Google Sheet`);
+  } catch(err){
+    lastError = err.message || String(err);
+    if (manual) toast('Sync failed: ' + lastError);
+  } finally {
+    syncing = false; renderHeader();
+    if ($('#view-leads').classList.contains('active')) renderList();
+  }
+}
+$('#btnSync').addEventListener('click', () => sync(true));
+window.addEventListener('online', () => { renderHeader(); toast('Back online — syncing'); sync(false); });
+window.addEventListener('offline', renderHeader);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(false); });
+setInterval(() => sync(false), SYNC_EVERY_MS);
+
+// ---------- My leads (this phone) ----------
+function renderList(){
+  const q = $('#search').value.trim().toLowerCase();
+  $('#stTotal').textContent = leads.length;
+  $('#stToday').textContent = leads.filter(l => l.capturedAt.startsWith(today())).length;
+  $('#stPend').textContent = leads.filter(l => !l.synced).length;
+  $('#syncInfo').innerHTML = (lastSyncAt ? 'Last sync: ' + esc(lastSyncAt) : 'Not synced yet') + (lastError ? ` · <span class="err">${esc(lastError)}</span>` : '');
+  const rows = leads.slice().reverse().filter(l => !q || [l.name,l.company,l.phone,l.email,l.city,l.notes].join(' ').toLowerCase().includes(q));
+  if (!rows.length){ $('#list').innerHTML = `<div class="empty">${leads.length ? 'No match' : 'No leads yet — capture your first one!'}</div>`; return; }
+  $('#list').innerHTML = rows.map(l => `
+    <div class="lead" data-id="${esc(l.id)}">
+      <div class="top">
+        <div class="who"><div class="nm">${l.name ? esc(l.name) : '📇 Business card'}</div><div class="co">${l.company ? esc(l.company) : (l.synced ? esc(l.aiStatus || '') : 'Details will be read by AI on sync')}${l.city ? ' · ' + esc(l.city) : ''}</div></div>
+        ${l.priority ? `<span class="badge b-${l.priority.toLowerCase()}">${esc(l.priority)}</span>` : ''}
+        <span class="badge ${l.synced ? 'b-ok' : 'b-pend'}">${l.synced ? '✓ Synced' : '⏳ Pending'}</span>
+      </div>
+      <div class="meta">${esc(l.capturedAt)}${l.phone ? ' · ' + esc(l.phone) : ''}${l.source && l.source !== 'Manual' ? ' · ' + esc(l.source) : ''}</div>
+      <div class="det">
+        ${l.designation ? `<div><b>Designation:</b> ${esc(l.designation)}</div>` : ''}
+        ${l.email ? `<div><b>Email:</b> ${esc(l.email)}</div>` : ''}
+        ${l.industry ? `<div><b>Industry:</b> ${esc(l.industry)}</div>` : ''}
+        ${l.products ? `<div><b>Products:</b> ${esc(l.products)}</div>` : ''}
+        ${l.followUp ? `<div><b>Follow-up:</b> ${esc(l.followUp)}${l.nextFollowUp ? ' by ' + esc(l.nextFollowUp) : ''}</div>` : ''}
+        ${l.notes ? `<div><b>Notes:</b> ${esc(l.notes)}</div>` : ''}
+        ${l.cardText ? `<div><b>From card:</b> ${esc(l.cardText)}</div>` : ''}
+        ${l.aiStatus ? `<div><b>AI:</b> ${esc(l.aiStatus)}</div>` : ''}
+        <div><b>Event:</b> ${esc(l.event || '—')} · <b>By:</b> ${esc(l.capturedBy || '—')} · <b>Opt-in:</b> ✉ ${esc(l.consentEmail || 'Yes')} 💬 ${esc(l.consentWA || 'Yes')}</div>
+        ${l.hasPhoto ? `<div class="ph" data-id="${esc(l.id)}"></div>` : ''}
+      </div>
+    </div>`).join('');
+}
+$('#search').addEventListener('input', renderList);
+$('#list').addEventListener('click', async e => {
+  const c = e.target.closest('.lead'); if (!c) return;
+  c.classList.toggle('open');
+  const ph = c.querySelector('.ph');
+  if (ph && !ph.dataset.done && c.classList.contains('open')){
+    ph.dataset.done = '1';
+    try { const b = await photoDB.get(ph.dataset.id); if (b){ const i = new Image(); i.src = URL.createObjectURL(b); i.alt = 'Card'; ph.appendChild(i); } } catch {}
+  }
+});
+
+// ---------- CSV export ----------
+$('#btnCsv').addEventListener('click', () => {
+  if (!leads.length){ toast('No leads to export'); return; }
+  const cell = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+  const csv = [FIELDS.map(f => f[1]), ...leads.map(l => FIELDS.map(([k]) => l[k]))].map(r => r.map(cell).join(',')).join('\r\n');
+  const blob = new Blob(['﻿' + csv], { type:'text/csv;charset=utf-8' });
+  const name = `leads_${(settings.event || 'expo').replace(/[^\w-]+/g,'_')}_${today()}.csv`;
+  const file = new File([blob], name, { type:'text/csv' });
+  if (navigator.canShare && navigator.canShare({ files:[file] })) navigator.share({ files:[file], title: name }).catch(() => download(blob, name));
+  else download(blob, name);
+});
+function download(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+// ---------- Settings ----------
+function renderSettings(){
+  $('#setEvent').value = settings.event; $('#setBy').value = settings.capturedBy;
+  $('#setUrl').value = settings.scriptUrl; $('#setKey').value = settings.syncKey; $('#setAdmin').value = settings.adminKey || '';
+  $('#setWA').value = settings.waApp || 'business';
+  let kb = 0; try { kb = Math.round((localStorage.getItem(LS_LEADS) || '').length / 1024); } catch {}
+  const pend = leads.filter(l => !l.synced).length;
+  $('#storeInfo').innerHTML = `Leads on this phone: <b>${leads.length}</b> (${pend} not synced) · ${kb} KB<br>Card photos: <b>${leads.filter(l => l.hasPhoto).length}</b> · Device ID: <b>${esc(settings.device)}</b>`;
+}
+$('#btnSaveSet').addEventListener('click', () => {
+  settings.event = $('#setEvent').value.trim(); settings.capturedBy = $('#setBy').value.trim();
+  settings.scriptUrl = $('#setUrl').value.trim(); settings.syncKey = $('#setKey').value.trim();
+  settings.adminKey = $('#setAdmin').value.trim(); settings.waApp = $('#setWA').value;
+  if (settings.scriptUrl && !/^https:\/\/script\.google(usercontent)?\.com\//.test(settings.scriptUrl) && !/127\.0\.0\.1|localhost/.test(settings.scriptUrl)) toast('URL should start with https://script.google.com/');
+  else toast('Settings saved');
+  writeJSON(LS_SET, settings); renderHeader(); sync(false);
+});
+$('#btnTest2').addEventListener('click', async () => {
+  const out = $('#testOut');
+  settings.scriptUrl = $('#setUrl').value.trim(); settings.syncKey = $('#setKey').value.trim(); settings.adminKey = $('#setAdmin').value.trim();
+  out.textContent = 'Testing…';
+  try {
+    const d = await api('whoami', {}, { admin: !!settings.adminKey, timeout: 30000 });
+    out.innerHTML = `<div class="ok">✅ Connected</div>
+      ✉ Emails go from <b>${esc(d.sender)}</b> (${esc(d.emailQuota)} left today)<br>
+      🤖 AI: ${d.ai ? '✅ ready' : '❌ Gemini key missing'} · 💬 WhatsApp Cloud API: ${d.waCloud ? '✅' : '— (app mode)'} · Apollo: ${d.apollo ? '✅' : '—'}<br>
+      🔑 Manager access: ${d.admin ? '<b class="ok">yes</b>' : (settings.adminKey ? '<span class="err">manager key is wrong</span>' : 'no (team phone)')}`;
+  } catch(e){ out.innerHTML = `<span class="err">❌ ${esc(e.message)}</span>`; }
+});
+$('#btnClear').addEventListener('click', () => {
+  const n = leads.filter(l => l.synced).length;
+  if (!n){ toast('No synced leads to remove'); return; }
+  if (!confirm(`Remove ${n} synced lead(s) from this phone?\nThey stay in the Google Sheet.`)) return;
+  leads.filter(l => l.synced && l.hasPhoto).forEach(l => photoDB.del(l.id).catch(() => {}));
+  leads = leads.filter(l => !l.synced); saveLeads(); renderSettings(); renderHeader(); toast(`Removed ${n} synced leads`);
+});
+
+// ---------- Card photo storage (IndexedDB) ----------
+const photoDB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('expo_photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('photos', mode), q = fn(t.objectStore('photos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+  return { put:(k,v)=>tx('readwrite',s=>s.put(v,k)), get:k=>tx('readonly',s=>s.get(k)), del:k=>tx('readwrite',s=>s.delete(k)) };
+})();
+const blobToB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+
+// ---------- Business card → AI ----------
+async function prepPhoto(file){
+  const bmp = await createImageBitmap(file);
+  const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); if (bmp.close) bmp.close();
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+}
+const scan = { file: null, photo: null, extras: '', thumbUrl: '', aiDone: false, busy: false };
+let scanRun = 0;
+$('#btnScan').addEventListener('click', () => $('#camInput').click());
+$('#btnGallery').addEventListener('click', () => $('#galInput').click());
+['#camInput', '#galInput'].forEach(id => $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f){ clearScan(); scan.file = f; runScan(); } }));
+$('#btnRetryAI').addEventListener('click', () => { if (scan.photo) readWithAI(); });
+$('#btnRemovePhoto').addEventListener('click', () => { clearScan(); toast('Photo removed — typed details kept'); });
+$$('#leadForm input, #leadForm textarea').forEach(el => el.addEventListener('input', () => el.classList.remove('auto')));
+
+function clearScan(){
+  scanRun++;
+  if (scan.thumbUrl) URL.revokeObjectURL(scan.thumbUrl);
+  Object.assign(scan, { file: null, photo: null, extras: '', thumbUrl: '', aiDone: false, busy: false });
+  $('#scanRes').classList.remove('show'); $('#scanRaw').hidden = true;
+  $$('#leadForm .auto').forEach(el => el.classList.remove('auto'));
+}
+async function runScan(){
+  const my = ++scanRun;
+  $('#scanRes').classList.add('show'); $('#scanMsg').textContent = 'Preparing photo…';
+  $('#btnRetryAI').style.display = 'none'; $('#scanBar').style.display = ''; $('#scanBar i').style.width = '5%';
+  try {
+    scan.photo = await prepPhoto(scan.file);
+    if (my !== scanRun) return;
+    scan.thumbUrl = URL.createObjectURL(scan.photo); $('#scanThumb').src = scan.thumbUrl;
+  } catch(err){ $('#scanMsg').textContent = '⚠ Could not open that photo — please retake it.'; $('#scanBar').style.display = 'none'; return; }
+  readWithAI();
+}
+async function readWithAI(){
+  const my = scanRun, msg = $('#scanMsg'), bar = $('#scanBar'), act = $('#btnRetryAI');
+  act.style.display = 'none';
+  if (!navigator.onLine || !settings.scriptUrl){
+    bar.style.display = 'none';
+    msg.innerHTML = '📶 <b>Card photo saved.</b> No internet right now — just tap <b>Save lead</b>. AI will fill the details into the Google Sheet when the phone syncs.' + (settings.scriptUrl ? '' : '<br><span class="err">Add the Google Sheet link in Settings.</span>');
+    return;
+  }
+  scan.busy = true; bar.style.display = ''; bar.firstElementChild.style.width = '15%';
+  msg.innerHTML = '🤖 AI is reading the card…';
+  let pct = 15; const tick = setInterval(() => { pct = Math.min(92, pct + 6); bar.firstElementChild.style.width = pct + '%'; }, 500);
+  try {
+    const d = await api('extract', { photoData: await blobToB64(scan.photo) }, { timeout: 45000 });
+    if (my !== scanRun) return;
+    const fx = d.fields || {};
+    scan.aiDone = true; scan.extras = fx.cardText || '';
+    if (scan.extras){ $('#scanText').textContent = scan.extras; $('#scanRaw').hidden = false; }
+    const n = fillFields(fx);
+    msg.innerHTML = n ? `✓ AI filled <b>${n}</b> field${n === 1 ? '' : 's'}. <b>Check the yellow boxes</b>, add interest, then Save.` : '⚠ AI found no contact details on this photo. Retake it, or type the details.';
+  } catch(err){
+    if (my !== scanRun) return;
+    act.style.display = '';
+    msg.innerHTML = '📶 <b>Card photo saved.</b> AI couldn’t be reached just now (' + esc(err.message) + '). Tap <b>Save lead</b> — AI will fill the details in the sheet during sync. Or tap Read again.';
+  } finally { clearInterval(tick); if (my === scanRun){ scan.busy = false; bar.style.display = 'none'; } }
+}
+function fillFields(p){
+  const f = $('#leadForm'); let n = 0;
+  $$('#leadForm .auto').forEach(el => el.classList.remove('auto'));
+  ['name','company','designation','phone','email','city'].forEach(k => {
+    if (p[k] && !f.elements[k].value.trim()){ f.elements[k].value = p[k]; f.elements[k].classList.add('auto'); n++; }
+  });
+  if (p.notes){ const ta = f.elements.notes; ta.value = (ta.value ? ta.value + '\n' : '') + p.notes; ta.classList.add('auto'); }
+  if (p.industry){
+    const g = $('.chips[data-group="industry"]');
+    if (!g.querySelector('.sel')){ [...g.children].forEach(c => c.classList.toggle('sel', c.textContent.trim() === p.industry)); if (g.querySelector('.sel')) g.classList.add('auto'); }
+  }
+  return n;
+}
+
+// ---------- Badge / digital card QR scanning (works offline) ----------
+let qrStream = null, qrTimer = null;
+$('#btnQR').addEventListener('click', openQR);
+$('#qrBack').addEventListener('click', () => history.back());
+async function openQR(){
+  if (!('BarcodeDetector' in window)){ toast('QR scanning isn’t supported by this phone’s browser — use 📷 Scan card'); return; }
+  let det; try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch { toast('QR scanning not available — use 📷 Scan card'); return; }
+  $('#qrPanel').classList.add('show'); history.pushState({ p: 'qr' }, ''); $('#qrMsg').textContent = 'Point at the QR code on the visitor’s badge or digital card.';
+  try {
+    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    const v = $('#qrVideo'); v.srcObject = qrStream; await v.play();
+    const tick = async () => {
+      if (!qrStream) return;
+      try { const codes = await det.detect(v); if (codes.length){ handleQR(codes[0].rawValue); return; } } catch {}
+      qrTimer = setTimeout(tick, 250);
+    };
+    tick();
+  } catch(e){ $('#qrMsg').innerHTML = '<span class="err">Camera permission is needed to scan QR codes.</span>'; }
+}
+function closeQR(){ clearTimeout(qrTimer); if (qrStream) qrStream.getTracks().forEach(t => t.stop()); qrStream = null; $('#qrPanel').classList.remove('show'); }
+function parseQR(raw){
+  const t = String(raw || '').trim(), out = {};
+  const get = (re) => { const m = t.match(re); return m ? m[1].trim() : ''; };
+  if (/BEGIN:VCARD/i.test(t)){
+    const un = s => s.replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/gi, ' ');
+    out.name = un(get(/^FN[^:\n]*:(.+)$/mi));
+    if (!out.name){ const n = get(/^N[^:\n]*:(.+)$/mi).split(';'); out.name = [n[1], n[0]].filter(Boolean).join(' '); }
+    out.company = un(get(/^ORG[^:\n]*:(.+)$/mi)).split(';')[0];
+    out.designation = un(get(/^TITLE[^:\n]*:(.+)$/mi));
+    const tels = [...t.matchAll(/^TEL([^:\n]*):(.+)$/gmi)];
+    const cell = tels.find(m => /cell|mobile/i.test(m[1])) || tels[0];
+    if (cell) out.phone = cell[2].trim();
+    out.email = get(/^EMAIL[^:\n]*:(.+)$/mi);
+    const adr = get(/^ADR[^:\n]*:(.+)$/mi).split(';'); if (adr[3]) out.city = adr[3];
+    const url = get(/^URL[^:\n]*:(.+)$/mi); if (url) out.notes = 'Web: ' + url;
+  } else if (/^MECARD:/i.test(t)){
+    const f = k => { const m = t.match(new RegExp('[:;]' + k + ':([^;]*)', 'i')); return m ? m[1].replace(/\\(.)/g,'$1') : ''; };
+    const n = f('N').split(','); out.name = [n[1], n[0]].filter(Boolean).join(' ').trim();
+    out.phone = f('TEL'); out.email = f('EMAIL'); out.company = f('ORG'); const u = f('URL'); if (u) out.notes = 'Web: ' + u;
+  } else {
+    const em = t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (em) out.email = em[0];
+    const ph = t.match(/\+?\d[\d\s-]{8,}\d/); if (ph) out.phone = ph[0];
+    out.notes = 'Badge QR: ' + t.slice(0, 300);
+  }
+  if (out.phone){ const d = digits(out.phone), l = d.slice(-10); if (/^[6-9]/.test(l) && (d.length === 10 || d.startsWith('91') || d.startsWith('0'))) out.phone = '+91 ' + l.slice(0,5) + ' ' + l.slice(5); }
+  return out;
+}
+function handleQR(raw){
+  history.back();
+  const p = parseQR(raw), n = fillFields(p);
+  captureSource = 'QR badge';
+  if (navigator.vibrate) navigator.vibrate(80);
+  toast(n ? `✓ QR read — filled ${n} field${n === 1 ? '' : 's'}. Check & save.` : 'QR read — saved its text in notes. Please add the details.', 3500);
+}
+
+// ======================= CRM =======================
+let crm = { leads: [], filter: 'all', loadedAt: '', events: [] };
+const stageBadge = s => `<span class="badge b-stage">${esc(s || 'New')}</span>`;
+async function loadCRM(force){
+  if (!settings.scriptUrl){ $('#crmInfo').innerHTML = '<span class="err">Add the Apps Script URL in Settings.</span>'; return; }
+  const cached = readJSON(LS_CRM, null);
+  if (!force && cached && !crm.leads.length){ crm.leads = cached.leads; crm.loadedAt = cached.at; renderCRM(); }
+  try {
+    if (!crm.events.length || force){ const ev = await api('events'); crm.events = ev.events; fillEventSelect($('#crmEvent'), true); }
+    $('#crmInfo').textContent = 'Loading…';
+    const d = await api('listLeads', { event: $('#crmEvent').value });
+    crm.leads = d.leads; crm.loadedAt = stamp();
+    try { localStorage.setItem(LS_CRM, JSON.stringify({ leads: crm.leads, at: crm.loadedAt })); } catch {}
+    renderCRM();
+  } catch(e){ $('#crmInfo').innerHTML = (crm.leads.length ? 'Showing saved copy from ' + esc(crm.loadedAt) + ' · ' : '') + `<span class="err">${esc(e.message)}</span>`; }
+}
+function fillEventSelect(sel, withAll){
+  const cur = sel.value || settings.event;
+  sel.innerHTML = (withAll ? '<option value="">All events</option>' : '') + crm.events.map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${e.leads})</option>`).join('');
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+$('#crmEvent').addEventListener('change', () => loadCRM());
+$('#crmRefresh').addEventListener('click', () => loadCRM(true));
+$('#crmSearch').addEventListener('input', renderCRM);
+$('#crmFilters').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#crmFilters .chip').forEach(x => x.classList.toggle('sel', x === c)); crm.filter = c.dataset.f; renderCRM(); });
+
+function renderCRM(){
+  const all = crm.leads.filter(l => !l.duplicateOf), t = today();
+  const due = l => l.nextFollowUp && l.nextFollowUp <= t && !/Won|Lost|Not Relevant/.test(l.stage);
+  const contacted = l => +l.emailsSent > 0 || +l.waSent > 0;
+  $('#crmStats').innerHTML = [
+    ['Leads', all.length], ['🔥 Hot', all.filter(l => l.priority === 'Hot').length], ['⭐ Grade A', all.filter(l => l.grade === 'A').length],
+    ['Contacted', all.filter(contacted).length], ['💬 Replied', all.filter(l => l.repliedAt).length], ['⏰ Due', all.filter(due).length]
+  ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  const q = $('#crmSearch').value.trim().toLowerCase();
+  const F = { all: () => true, due, hot: l => l.priority === 'Hot', A: l => l.grade === 'A', new: l => !contacted(l) && !/Won|Lost/.test(l.stage),
+              replied: l => !!l.repliedAt, mine: l => (l.owner || l.capturedBy) === settings.capturedBy, won: l => l.stage === 'Won' };
+  const rows = all.filter(F[crm.filter] || F.all)
+    .filter(l => !q || [l.name,l.company,l.phone,l.email,l.city,l.notes,l.owner].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (due(b) - due(a)) || ((+b.score || 0) - (+a.score || 0)));
+  $('#crmInfo').textContent = rows.length + ' shown' + (crm.loadedAt ? ' · updated ' + crm.loadedAt.slice(11, 16) : '');
+  $('#crmList').innerHTML = rows.length ? rows.map(l => `
+    <div class="lead" data-id="${esc(l.id)}">
+      <div class="top">
+        <div class="who"><div class="nm">${esc(l.name || '📇 Card')} ${l.grade ? `<span class="badge b-${l.grade}">${l.grade} ${esc(l.score)}</span>` : ''}</div>
+        <div class="co">${esc(l.company)}${l.designation ? ' · ' + esc(l.designation) : ''}</div></div>
+        ${stageBadge(l.stage)}
+      </div>
+      <div class="meta">${l.priority ? `<span class="badge b-${l.priority.toLowerCase()}">${esc(l.priority)}</span> ` : ''}👤 ${esc(l.owner || l.capturedBy || '—')}
+        ${due(l) ? ' · <span class="badge b-red">⏰ ' + esc(l.nextFollowUp) + '</span>' : l.nextFollowUp ? ' · next ' + esc(l.nextFollowUp) : ''}
+        ${+l.emailsSent ? ' · ✉' + l.emailsSent : ''}${+l.waSent ? ' · 💬' + l.waSent : ''}${l.repliedAt ? ' · <b class="ok">replied</b>' : ''}${l.unsubscribed ? ' · unsub' : ''}</div>
+    </div>`).join('') : '<div class="empty">No leads here.</div>';
+}
+$('#crmList').addEventListener('click', e => { const c = e.target.closest('.lead'); if (c) openLead(c.dataset.id); });
+
+// ---------- Lead detail ----------
+let cur = null;
+function openLead(id){
+  cur = crm.leads.find(l => l.id === id); if (!cur) return;
+  $('#lpTitle').textContent = cur.name || 'Business card';
+  $('#lpGrade').innerHTML = cur.grade ? `<span class="badge b-${cur.grade}">${cur.grade} · ${esc(cur.score)}</span>` : '';
+  renderLead(); $('#leadPanel').classList.add('show'); history.pushState({ p: 'lead' }, '');
+}
+function closePanel(){ $$('.panel').forEach(p => p.classList.remove('show')); closeQR(); }
+$('#lpBack').addEventListener('click', () => history.back());
+window.addEventListener('popstate', closePanel);
+
+function renderLead(){
+  const l = cur, ph = digits(l.phone);
+  $('#lpBody').innerHTML = `
+    <div class="card">
+      <div class="nm" style="font-size:18px;font-weight:800">${esc(l.name || '—')}</div>
+      <div class="kv">${esc(l.designation)}${l.designation ? ' · ' : ''}<b>${esc(l.company)}</b>${l.city ? ' · ' + esc(l.city) : ''}</div>
+      <div class="kv" style="margin-top:6px">${esc(l.phone)}${l.email ? ' · ' + esc(l.email) : ''}</div>
+      ${l.companySize || l.companyIndustry ? `<div class="kv">🏢 ${esc(l.companySize ? l.companySize + ' employees' : '')} ${esc(l.companyIndustry)}</div>` : ''}
+      <div class="kv" style="margin-top:6px">📍 ${esc(l.event)} · ${esc(l.capturedAt)} · by ${esc(l.capturedBy)}${l.source ? ' · ' + esc(l.source) : ''}</div>
+      ${l.duplicateOf ? `<div class="err">Possible duplicate of ${esc(l.duplicateOf)}</div>` : ''}
+    </div>
+    <div class="actions">
+      <a href="${ph ? 'tel:+' + (ph.length === 10 ? '91' + ph : ph) : '#'}" data-act="call"><span class="ic">📞</span>Call</a>
+      <button data-act="wa"><span class="ic">💬</span>WhatsApp</button>
+      <button data-act="mail"><span class="ic">✉</span>Email</button>
+      ${l.linkedin ? `<a href="${esc(l.linkedin)}" target="_blank" rel="noopener"><span class="ic">in</span>LinkedIn</a>` : l.cardPhoto && /^http/.test(l.cardPhoto) ? `<a href="${esc(l.cardPhoto)}" target="_blank" rel="noopener"><span class="ic">📇</span>Card</a>` : `<button data-act="enrich"><span class="ic">🔎</span>Apollo</button>`}
+    </div>
+    <div class="card">
+      <h2>Pipeline</h2>
+      <div class="chips" id="lpStage">${STAGES.map(s => `<button class="chip sm ${s === (l.stage || 'New') ? 'sel' : ''}">${s}</button>`).join('')}</div>
+      <div class="row">
+        <div><label>Next follow-up</label><input type="date" id="lpNext" value="${esc(l.nextFollowUp)}"></div>
+        <div><label>Owner</label><input id="lpOwner" value="${esc(l.owner || l.capturedBy)}"></div>
+      </div>
+      <label>Priority</label>
+      <div class="chips" id="lpPri">${['Hot','Warm','Cold'].map(p => `<button class="chip sm ${p.toLowerCase()} ${p === l.priority ? 'sel' : ''}">${p}</button>`).join('')}</div>
+      <label>Add a note / call outcome</label>
+      <textarea id="lpNote" placeholder="e.g. Spoke to him, needs 40 × EE210 by March, send quote"></textarea>
+      <button class="btn" id="lpSave" style="margin-top:10px">Save update</button>
+    </div>
+    <div class="card">
+      <h2>✨ AI sales coach</h2>
+      <div id="lpAI"><button class="btn sec" id="lpAIbtn">Suggest next step &amp; draft messages</button></div>
+    </div>
+    <div class="card">
+      <h2>Interest</h2>
+      <div class="kv">${esc(l.products || '—')}<br>${esc(l.industry)} ${l.followUp ? '· ' + esc(l.followUp) : ''}</div>
+      ${l.notes ? `<div class="preview">${esc(l.notes)}</div>` : ''}
+      ${l.cardText ? `<div class="hint">${esc(l.cardText)}</div>` : ''}
+      <div class="hint">Opt-in: ✉ ${esc(l.consentEmail || 'Yes')} · 💬 ${esc(l.consentWA || 'Yes')}${l.unsubscribed ? ' · <b class="err">unsubscribed ' + esc(l.unsubscribed) + '</b>' : ''}</div>
+    </div>
+    <div class="card"><h2>Activity</h2><div class="timeline">${esc(l.activity || 'No activity yet.').split('\n').reverse().join('\n')}</div></div>`;
+  ['#lpStage', '#lpPri'].forEach(id => { const g = $(id); g.dataset.mode = 'single'; bindChips(g); }); $('#lpStage').setAttribute('data-radio', '');
+  $('#lpSave').addEventListener('click', saveLead);
+  $('#lpAIbtn').addEventListener('click', aiCoach);
+}
+$('#lpBody').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'call'){ setTimeout(() => quickLog('Called (from app)'), 400); return; }
+  e.preventDefault();
+  if (act === 'wa') sendWAOne(cur, `Hi ${firstName(cur.name)}, this is ${settings.capturedBy || 'E+E'} from E+E Elektronik India — great meeting you at ${cur.event}. `);
+  if (act === 'mail') sendMailOne(cur, `Following up from ${cur.event}`, `Dear ${firstName(cur.name)},\n\n`);
+  if (act === 'enrich') enrichOne();
+});
+const firstName = n => { const w = String(n || '').replace(/^(mr|mrs|ms|dr|er)\.?\s+/i, '').trim().split(/\s+/)[0]; return w && w.length > 1 ? w : 'Sir/Madam'; };
+
+async function saveLead(){
+  const changes = {
+    stage: $('#lpStage .sel') ? $('#lpStage .sel').textContent : cur.stage,
+    priority: $('#lpPri .sel') ? $('#lpPri .sel').textContent : '',
+    nextFollowUp: $('#lpNext').value, owner: $('#lpOwner').value.trim()
+  };
+  const note = $('#lpNote').value.trim(); if (note) changes.addNote = note;
+  try { const d = await api('updateLead', { id: cur.id, changes, by: settings.capturedBy }); Object.assign(cur, d.lead); renderLead(); renderCRM(); toast('✓ Lead updated'); }
+  catch(e){ toast('Could not save: ' + e.message); }
+}
+async function quickLog(note){ try { const d = await api('updateLead', { id: cur.id, changes: { addNote: note }, by: settings.capturedBy }); Object.assign(cur, d.lead); renderLead(); } catch {} }
+async function aiCoach(){
+  const box = $('#lpAI'); box.innerHTML = '<div class="hint">🤖 Thinking…</div>';
+  try {
+    const a = (await api('aiAssist', { id: cur.id }, { timeout: 45000 })).assist;
+    box.innerHTML = `<div class="ai-box">${esc(a.summary)}
+      <h4>Next best action</h4><b>${esc(a.next_action)}</b>
+      <h4>Ask them</h4>${String(a.questions || '').split('|').map(q => '• ' + esc(q.trim())).join('<br>')}
+      <h4>WhatsApp draft</h4><div class="wa-msg" id="aiWA" contenteditable>${esc(a.whatsapp)}</div>
+      <button class="btn wa sm" id="aiWAsend">💬 Send on WhatsApp</button>
+      <h4>Email draft</h4><div class="preview"><div class="sub" id="aiES" contenteditable>${esc(a.email_subject)}</div><div id="aiEB" contenteditable>${esc(a.email_body)}</div></div>
+      <button class="btn sm" id="aiMailsend" style="margin-top:8px">✉ Open in Gmail</button></div>`;
+    $('#aiWAsend').onclick = () => sendWAOne(cur, $('#aiWA').innerText);
+    $('#aiMailsend').onclick = () => sendMailOne(cur, $('#aiES').innerText, $('#aiEB').innerText + '\n\nBest regards,\n' + (settings.capturedBy || ''));
+  } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+async function enrichOne(){
+  toast('Looking up in Apollo…');
+  try { const d = await api('enrich', { id: cur.id }, { timeout: 45000 }); Object.assign(cur, d.lead); renderLead(); toast(d.matched ? '✓ Enriched from Apollo' : 'No Apollo match found'); }
+  catch(e){ toast(e.message); }
+}
+
+// One-to-one: open WhatsApp / Gmail on the phone, then log it
+function waURL(phone, text){
+  let d = digits(phone); if (d.length === 10) d = '91' + d; d = d.replace(/^0+/, '');
+  const web = 'https://wa.me/' + d + '?text=' + encodeURIComponent(text);
+  if (/Android/i.test(navigator.userAgent) && settings.waApp === 'business')
+    return 'intent://send/?phone=' + d + '&text=' + encodeURIComponent(text) + '#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+  return web;
+}
+function sendWAOne(l, text){
+  if (digits(l.phone).length < 10){ toast('No valid mobile number'); return; }
+  if (l.consentWA === 'No' && !confirm('This visitor did not opt in to WhatsApp. Send anyway?')) return;
+  location.href = waURL(l.phone, text);
+  setTimeout(() => api('logOutreach', { leadId: l.id, channel: 'wa', by: settings.capturedBy, text: text.slice(0, 80) }).then(() => { l.waSent = String((+l.waSent || 0) + 1); }).catch(() => {}), 800);
+}
+function sendMailOne(l, subject, body){
+  if (!l.email){ toast('No email address'); return; }
+  location.href = 'mailto:' + encodeURIComponent(l.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  setTimeout(() => quickLog('Email opened in Gmail: ' + subject), 800);
+}
+
+// ======================= OUTREACH =======================
+const out = { channel: 'email', waMode: 'app', who: null, audTimer: null };
+function openOutreach(){
+  const isAdmin = !!settings.adminKey;
+  $('#outLocked').hidden = isAdmin; $('#outMain').hidden = !isAdmin;
+  if (!isAdmin) return;
+  api('whoami', {}, { admin: true }).then(d => { out.who = d; if (!d.admin){ $('#outLocked').hidden = false; $('#outMain').hidden = true; $('#outLocked').innerHTML = '🔒 The manager key in Settings is not correct.'; } updateChannelUI(); }).catch(e => toast(e.message));
+  (crm.events.length ? Promise.resolve() : api('events').then(d => { crm.events = d.events; })).then(() => { fillEventSelect($('#outEvent'), false); refreshAudience(); }).catch(e => toast(e.message));
+  loadCampaigns();
+}
+['#fPriority', '#fStatus'].forEach(id => { const g = $(id); bindChips(g); g.addEventListener('chipchange', refreshAudience); });
+['#outEvent', '#fProduct', '#fGrade'].forEach(id => $(id).addEventListener('change', refreshAudience));
+$('#chanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#chanSeg button').forEach(x => x.classList.toggle('sel', x === b)); out.channel = b.dataset.c; updateChannelUI(); refreshAudience(); });
+$('#waModeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#waModeSeg button').forEach(x => x.classList.toggle('sel', x === b)); out.waMode = b.dataset.m; updateChannelUI(); });
+function updateChannelUI(){
+  const email = out.channel === 'email';
+  $$('.email-only').forEach(el => el.style.display = email ? '' : 'none');
+  $('#subjBox').hidden = !email; $('#waModeBox').hidden = email;
+  const cloudOK = out.who && out.who.waCloud;
+  if (!email){
+    $('#waModeSeg [data-m=cloud]').disabled = !cloudOK;
+    if (!cloudOK) { out.waMode = 'app'; $$('#waModeSeg button').forEach(x => x.classList.toggle('sel', x.dataset.m === 'app')); }
+    $('#waModeHint').innerHTML = out.waMode === 'app'
+      ? 'Opens each chat in your WhatsApp Business app with the message ready — you tap send. About 5 seconds per lead. No Meta setup needed.'
+      : 'Sends automatically through the official WhatsApp Cloud API using an approved template.' ;
+    if (!cloudOK) $('#waModeHint').innerHTML += '<br><i>Cloud API not configured in Code.gs — see setup guide.</i>';
+  }
+  $('#cloudBox').hidden = email || out.waMode !== 'cloud';
+  $('#btnSend').textContent = email ? '🚀 Approve & send emails' : out.waMode === 'cloud' ? '🚀 Approve & send WhatsApp' : '💬 Approve & start WhatsApp sending';
+}
+const outFilter = () => ({ priority: ($('#fPriority .sel') || {}).dataset?.v || '', status: ($('#fStatus .sel') || {}).dataset?.v || '', product: $('#fProduct').value, grade: $('#fGrade').value });
+function refreshAudience(){
+  clearTimeout(out.audTimer);
+  out.audTimer = setTimeout(async () => {
+    $('#audCount').textContent = '…';
+    try {
+      const d = await api('audience', { event: $('#outEvent').value, channel: out.channel, filter: outFilter() }, { admin: true });
+      $('#audCount').textContent = d.count;
+      $('#audNote').innerHTML = out.channel === 'email' ? `· from <b>${esc(d.sender)}</b> · ${d.emailQuota} emails left today${d.count > d.emailQuota ? ' <span class="err">(the rest will go tomorrow automatically)</span>' : ''}` : '';
+    } catch(e){ $('#audCount').textContent = '–'; $('#audNote').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  }, 250);
+}
+$('#tagBtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ta = document.activeElement === $('#msgSubject') ? $('#msgSubject') : $('#msgBody');
+  const tag = '{{' + b.dataset.t + '}}', s = ta.selectionStart ?? ta.value.length;
+  ta.value = ta.value.slice(0, s) + tag + ta.value.slice(ta.selectionEnd ?? s); ta.focus(); ta.selectionStart = ta.selectionEnd = s + tag.length;
+  invalidateApproval();
+});
+['#msgSubject', '#msgBody', '#waTemplate', '#waParams'].forEach(id => $(id).addEventListener('input', invalidateApproval));
+function invalidateApproval(){ $('#approveChk').checked = false; $('#btnSend').disabled = true; }
+$('#approveChk').addEventListener('change', () => { $('#btnSend').disabled = !$('#approveChk').checked; });
+
+$('#btnDraft').addEventListener('click', async () => {
+  const b = $('#btnDraft'); b.disabled = true; b.textContent = '✨ Writing…';
+  try {
+    const d = await api('aiDraft', { channel: out.channel === 'email' ? 'email' : 'wa', event: $('#outEvent').value, filter: outFilter(),
+      goal: $('#aiGoal').value, tone: $('#aiTone').value, lang: $('#aiLang').value, extra: $('#aiExtra').value }, { admin: true, timeout: 60000 });
+    if (out.channel === 'email') $('#msgSubject').value = d.draft.subject;
+    $('#msgBody').value = d.draft.body; invalidateApproval(); $('#previewBox').innerHTML = '';
+    toast('✓ Draft ready — edit anything, then preview');
+  } catch(e){ toast('AI draft failed: ' + e.message); }
+  finally { b.disabled = false; b.textContent = '✨ Generate draft'; }
+});
+$('#btnPreview').addEventListener('click', async () => {
+  if (!$('#msgBody').value.trim() && !(out.channel === 'wa' && out.waMode === 'cloud')){ toast('Write or generate the message first'); return; }
+  const box = $('#previewBox'); box.innerHTML = '<div class="hint">Loading…</div>';
+  try {
+    const d = await api('audience', { event: $('#outEvent').value, channel: out.channel, filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, repName: settings.capturedBy }, { admin: true });
+    box.innerHTML = d.sample.length ? d.sample.map(s => `<div class="preview"><div class="to">To: ${esc(s.name)} · ${esc(s.to)}</div>${out.channel === 'email' ? `<div class="sub">${esc(s.subject)}</div>` : ''}${esc(s.body)}</div>`).join('') +
+      (out.channel === 'email' ? '<p class="hint">Your signature and an unsubscribe link are added automatically.' + ($('#msgPersonal').checked ? ' AI will also personalise each one using the visit notes.' : '') + '</p>' : '')
+      : '<div class="hint">No leads match this audience.</div>';
+  } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+});
+$('#btnTest').addEventListener('click', async () => {
+  try { const d = await api('testEmail', { event: $('#outEvent').value, filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, repName: settings.capturedBy }, { admin: true, timeout: 60000 });
+        toast('✓ Test email sent to ' + d.sentTo); } catch(e){ toast('Test failed: ' + e.message); }
+});
+$('#btnSend').addEventListener('click', async () => {
+  const n = $('#audCount').textContent;
+  if (out.channel === 'wa' && out.waMode === 'app') return startWAQueue();
+  const what = out.channel === 'email' ? `email “${$('#msgSubject').value}”` : `WhatsApp template “${$('#waTemplate').value}”`;
+  if (!confirm(`Send ${what} to ${n} leads from ${$('#outEvent').value}?\n\nThis cannot be undone.`)) return;
+  const b = $('#btnSend'); b.disabled = true; b.textContent = 'Sending…';
+  $('#sendInfo').textContent = 'Starting campaign — the first batch is going out now…';
+  try {
+    const d = await api('startCampaign', { channel: out.channel === 'email' ? 'email' : 'wa_cloud', event: $('#outEvent').value, filter: outFilter(),
+      subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, by: settings.capturedBy, repName: settings.capturedBy,
+      waTemplate: $('#waTemplate').value.trim(), waLang: $('#waLang').value.trim(), waParams: $('#waParams').value.split(',').map(s => s.trim()).filter(Boolean) },
+      { admin: true, timeout: 150000 });
+    $('#sendInfo').innerHTML = `✓ Campaign started: <b>${d.campaign ? d.campaign.sent : 0}</b> of ${d.total} sent so far. The rest continue automatically in the background — you can close the app.`;
+    $('#approveChk').checked = false; loadCampaigns(); pollCampaigns();
+  } catch(e){ $('#sendInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  finally { b.textContent = out.channel === 'email' ? '🚀 Approve & send emails' : '🚀 Approve & send WhatsApp'; b.disabled = !$('#approveChk').checked; }
+});
+let pollT = null;
+function pollCampaigns(){ clearTimeout(pollT); pollT = setTimeout(async () => { const any = await loadCampaigns(); if (any && $('#view-out').classList.contains('active')) pollCampaigns(); }, 8000); }
+async function loadCampaigns(){
+  try {
+    const d = await api('campaigns', {}, { admin: true });
+    $('#campList').innerHTML = d.campaigns.length ? d.campaigns.map(c => {
+      const pct = c.total ? Math.round((+c.sent + +c.failed) / c.total * 100) : 0;
+      const wait = /^WAIT/.test(c.error || '') ? ' · daily email limit reached, resumes automatically' : '';
+      return `<div class="camp"><div class="r"><b>${c.channel === 'email' ? '✉' : '💬'} ${esc(c.subject || c.body.slice(0, 40) || JSON.parse(c.template || '{}').name || c.id)}</b>
+        <span class="badge ${c.status === 'done' ? 'b-ok' : c.status === 'sending' ? 'b-pend' : 'b-red'}">${esc(c.status)}</span></div>
+        <div class="hint">${esc(c.event)} · ${esc(String(c.created).slice(0, 16))} · by ${esc(c.by)}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="r hint"><span>✓ ${c.sent} sent · ✕ ${c.failed} failed · ⏳ ${c.pending} pending · 💬 ${c.replies} replied${wait}</span>
+        ${c.status === 'sending' ? `<button class="btn sm danger" data-stop="${esc(c.id)}">Stop</button>` : ''}</div></div>`;
+    }).join('') : '<div class="hint">No campaigns yet.</div>';
+    return d.campaigns.some(c => c.status === 'sending');
+  } catch(e){ $('#campList').innerHTML = `<span class="err">${esc(e.message)}</span>`; return false; }
+}
+$('#campRefresh').addEventListener('click', loadCampaigns);
+$('#campList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-stop]'); if (!b || !confirm('Stop this campaign? Messages already sent stay sent.')) return;
+  try { await api('stopCampaign', { id: b.dataset.stop }, { admin: true }); toast('Campaign stopped'); loadCampaigns(); } catch(err){ toast(err.message); }
+});
+$('#btnEnrichAll').addEventListener('click', async () => {
+  if (!confirm('Enrich all not-yet-enriched leads of this event with Apollo? This uses Apollo credits.')) return;
+  $('#apolloOut').textContent = 'Working… (up to 4 minutes)';
+  try { const d = await api('enrichEvent', { event: $('#outEvent').value }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.processed} processed, ${d.matched} matched${d.remaining ? ', ' + d.remaining + ' remaining — tap again' : ''}.`; }
+  catch(e){ $('#apolloOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+});
+$('#btnPushApollo').addEventListener('click', async () => {
+  if (!confirm('Create Apollo contacts for all leads of this event (labelled with the event name)?')) return;
+  $('#apolloOut').textContent = 'Pushing…';
+  try { const d = await api('pushApollo', { event: $('#outEvent').value }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.created} contacts created in Apollo${d.failed ? ', ' + d.failed + ' failed: ' + d.errors.join('; ') : ''}.`; }
+  catch(e){ $('#apolloOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+});
+
+// ---------- WhatsApp one-by-one sender (WhatsApp Business app) ----------
+const waq = { list: [], i: 0, sent: 0 };
+async function startWAQueue(){
+  if (!$('#msgBody').value.trim()){ toast('Write the WhatsApp message first'); return; }
+  try {
+    const d = await api('waList', { event: $('#outEvent').value, filter: outFilter(), body: $('#msgBody').value, repName: settings.capturedBy }, { admin: true });
+    if (!d.list.length){ toast('No leads with a mobile number in this audience'); return; }
+    Object.assign(waq, { list: d.list, i: 0, sent: 0 });
+    $('#waPanel').classList.add('show'); history.pushState({ p: 'wa' }, ''); renderWA();
+  } catch(e){ toast(e.message); }
+}
+function renderWA(){
+  const done = waq.i >= waq.list.length;
+  $('#waTitle').textContent = done ? 'WhatsApp — finished' : `WhatsApp ${waq.i + 1} of ${waq.list.length}`;
+  if (done){ $('#waBody').innerHTML = `<div class="card" style="text-align:center"><div class="bigcount">✓ ${waq.sent}</div>messages sent and logged in the CRM.<br><br><button class="btn" id="waDone">Done</button></div>`; $('#waDone').onclick = () => history.back(); return; }
+  const l = waq.list[waq.i];
+  $('#waBody').innerHTML = `<div class="bar" style="margin-bottom:12px"><i style="width:${Math.round(waq.i / waq.list.length * 100)}%"></i></div>
+    <div class="wa-card"><b>${esc(l.name || '—')}</b><div class="hint" style="margin:0">${esc(l.company)} · +${esc(l.phone)}</div>
+    <div class="wa-msg" id="waText" contenteditable>${esc(l.text)}</div>
+    <button class="btn wa" id="waOpen">💬 Open in WhatsApp${settings.waApp === 'business' ? ' Business' : ''}</button>
+    <div class="btns" style="margin-top:10px"><button class="btn sec" id="waSent">✓ Sent — next</button><button class="btn ghost" id="waSkip">Skip</button></div></div>
+    <p class="hint">Tap <b>Open</b>, press send in WhatsApp, come back here and tap <b>Sent — next</b>. You can edit the message above first.</p>`;
+  $('#waOpen').onclick = () => { l.opened = true; location.href = waURL(l.phone, $('#waText').innerText); };
+  $('#waSent').onclick = () => { api('logOutreach', { leadId: l.id, channel: 'wa', by: settings.capturedBy, text: $('#waText').innerText.slice(0, 80) }).catch(() => {}); waq.sent++; waq.i++; renderWA(); };
+  $('#waSkip').onclick = () => { waq.i++; renderWA(); };
+}
+$('#waBack').addEventListener('click', () => history.back());
+
+// ---------- Install / offline ----------
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#btnInstall').style.display = ''; });
+$('#btnInstall').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('#btnInstall').style.display = 'none'; });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+try { localStorage.removeItem('expo_ocr_ready'); } catch {}
+
+renderHeader();
+if (!settings.event || !settings.scriptUrl) setTimeout(() => toast('Tip: fill in Settings before the show starts'), 600);
+sync(false);
+})();
+</script>
+</body>
+</html>
