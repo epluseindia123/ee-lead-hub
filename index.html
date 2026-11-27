@@ -126,6 +126,22 @@
   .evpick .n{margin-left:auto;color:var(--muted);font-weight:600;font-size:12px}
   .reply{background:#e4f5ea;border-left:4px solid var(--green);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px}
   .b-Replied{background:var(--green);color:#fff}
+  .actions.two{grid-template-columns:repeat(4,1fr)}
+  .actions .on{background:#fff4df;border-color:#f0c674}
+  .fit{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;color:#fff;white-space:nowrap}
+  .fit.h{background:#1f8a4c}.fit.m{background:#d68910}.fit.l{background:#9aa39e}.fit.x{background:var(--blue)}
+  .research h4{margin:10px 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .research li{margin:3px 0} .research ul{margin:0;padding-left:18px;font-size:14px}
+  .draft-ed input,.draft-ed textarea{background:#fffdf5}
+  .why{background:#f7f8f6;border-radius:10px;padding:8px 10px;font-size:13px;white-space:pre-wrap;margin-top:8px;color:#3d4842}
+  #map{height:330px;border-radius:14px;margin-bottom:12px;border:1px solid var(--line);z-index:1}
+  .pros{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+  .pros.sel{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-3)}
+  .pros .t{display:flex;gap:8px;align-items:flex-start}.pros .t .w{flex:1;min-width:0}
+  .pros .row3{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dstat{font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px}
+  .ds-Draft{background:var(--amber-bg);color:var(--amber)}.ds-Approved{background:var(--green-bg);color:var(--green)}.ds-Failed{background:var(--red-bg);color:var(--red)}
+  .b-pros{background:#e1edf8;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -248,11 +264,29 @@
       <button class="chip sel" data-f="all">All</button><button class="chip" data-f="due">⏰ Due</button>
       <button class="chip" data-f="hot">🔥 Hot</button><button class="chip" data-f="A">⭐ Grade A</button>
       <button class="chip" data-f="new">Not contacted</button><button class="chip" data-f="replied">💬 Replied</button>
-      <button class="chip" data-f="mine">Mine</button><button class="chip" data-f="won">Won</button>
+      <button class="chip" data-f="mine">Mine</button><button class="chip" data-f="ideal">⭐ Ideal</button>
+      <button class="chip" data-f="pros">🧭 Prospects</button><button class="chip" data-f="draft">✉ Draft ready</button><button class="chip" data-f="dyn">➡ For Dynamics</button>
     </div>
     <input id="crmSearch" type="search" placeholder="Search…" style="margin-bottom:10px">
     <p class="hint" id="crmInfo" style="margin:0 0 8px"></p>
     <div id="crmList"></div>
+  </section>
+
+  <!-- ================= FIND (map prospecting) ================= -->
+  <section class="view" id="view-find">
+    <div class="card">
+      <div class="seg" id="findMode"><button class="sel" data-m="ideal">⭐ Like my ideal customers</button><button data-m="kw">🔍 Search a type</button></div>
+      <div id="icpBox" class="hint" style="margin:0 0 8px"></div>
+      <input id="findKw" placeholder="e.g. pharmaceutical plant, data center, injection moulding, transformer manufacturer" hidden style="margin-bottom:8px">
+      <div class="row" style="grid-template-columns:1fr 110px">
+        <input id="findArea" placeholder="Area (optional), e.g. Chakan, Pune">
+        <select id="findRadius"><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option></select>
+      </div>
+      <div class="btns" style="margin-top:10px"><button class="btn" id="findGps">📍 Near me</button><button class="btn sec" id="findAreaBtn">🔎 Search area</button></div>
+      <p class="hint" id="findInfo">Finds companies on Google Maps, reads their websites and rates how well they fit E+E.</p>
+    </div>
+    <div id="map" hidden></div>
+    <div id="findList"></div>
   </section>
 
   <!-- ================= OUTREACH ================= -->
@@ -289,7 +323,7 @@
       <div class="card">
         <h2><span class="step">2</span> Message</h2>
         <div id="waModeBox" hidden>
-          <div class="seg" id="waModeSeg"><button class="sel" data-m="app">📱 From WhatsApp Business app</button><button data-m="cloud">⚡ Cloud API (automatic)</button></div>
+          <div class="seg" id="waModeSeg"><button class="sel" data-m="app">📱 From WhatsApp Business app</button><button data-m="cloud">⚡ Automatic (API)</button></div>
           <p class="hint" id="waModeHint"></p>
         </div>
         <div class="ai-box">
@@ -322,9 +356,9 @@
           <label>Approved template name (from Meta WhatsApp Manager)</label><input id="waTemplate" placeholder="e.g. expo_thank_you">
           <div class="row">
             <div><label>Language code</label><input id="waLang" value="en"></div>
-            <div><label>Template variables</label><input id="waParams" value="first_name,event"></div>
+            <div><label>Template variables</label><input id="waParams" value="first_name,event,rep_name,rep_phone"></div>
           </div>
-          <p class="hint">Meta only allows pre-approved templates for the first message. Use the AI draft above as your template text, submit it in WhatsApp Manager, and enter its name here once approved. Variables {{1}}, {{2}}… get filled in this order.</p>
+          <p class="hint">Only Meta-approved templates can start a WhatsApp conversation. Enter the template's exact name and language code from WhatsApp Manager. Variables {{1}}, {{2}}, {{3}}… are filled in the order listed (first_name, event, rep_name, rep_phone, company, products, city). See WHATSAPP-SETUP.md.</p>
         </div>
         <label>Signed by</label>
         <select id="signAs"><option value="me">Me — my name &amp; mobile on every message</option><option value="owner">The rep who met each lead — their name &amp; mobile</option></select>
@@ -347,6 +381,22 @@
         <label class="check" style="margin-top:14px"><input type="checkbox" id="approveChk"> I have reviewed this message and approve sending</label>
         <button class="btn" id="btnSend" disabled>🚀 Approve &amp; send</button>
         <p class="hint" id="sendInfo"></p>
+      </div>
+
+      <div class="card">
+        <h2>✉ Personalised first emails (AI)</h2>
+        <p class="hint" style="margin-top:0">For the events &amp; filters ticked in step 1: AI researches each company's website and writes an individual first email about <b>their</b> application. Review them, approve, then send — each one is different.</p>
+        <input id="bAngle" placeholder="Optional angle for all, e.g. mention our Mumbai calibration lab">
+        <div class="btns" style="margin-top:8px"><button class="btn" id="btnBatch">✨ Research &amp; draft</button><button class="btn sec" id="btnReview">👁 Review drafts</button></div>
+        <p class="hint" id="batchInfo"></p>
+      </div>
+
+      <div class="card">
+        <h2>➡ Microsoft Dynamics</h2>
+        <div class="kv"><span class="bigcount" id="dynCount">–</span> leads ready to hand over</div>
+        <p class="hint">Leads join this list when a rep taps <b>➡ Dynamics</b> on a lead or sets its stage to <b>Qualified</b>. Download the file and import it in Dynamics (Settings ▸ Data Management ▸ Imports, entity <b>Lead</b>).</p>
+        <button class="btn" id="btnDyn">⬇ Download import file</button>
+        <p class="hint" id="dynInfo"></p>
       </div>
 
       <div class="card">
@@ -415,6 +465,7 @@
   <button data-view="new" class="active"><span class="ic">＋</span>Capture</button>
   <button data-view="leads"><span class="ic">☰</span>My leads</button>
   <button data-view="crm"><span class="ic">📊</span>CRM</button>
+  <button data-view="find"><span class="ic">🗺</span>Find</button>
   <button data-view="out"><span class="ic">📣</span>Outreach</button>
   <button data-view="settings"><span class="ic">⚙</span>Settings</button>
 </nav>
@@ -428,6 +479,11 @@
 <div class="panel" id="qrPanel">
   <div class="ph"><button id="qrBack">✕</button><div class="t">Scan badge / card QR</div></div>
   <div class="pb"><div class="qr-frame"><video id="qrVideo" playsinline muted></video></div><p class="hint" id="qrMsg">Point at the QR code on the visitor's badge or digital card.</p></div>
+</div>
+<!-- Draft review -->
+<div class="panel" id="draftPanel">
+  <div class="ph"><button id="dpBack">←</button><div class="t" id="dpTitle">First email drafts</div><button id="dpSendAll">🚀 Send approved</button></div>
+  <div class="pb" id="dpBody"></div>
 </div>
 <!-- WhatsApp one-by-one sender -->
 <div class="panel" id="waPanel">
@@ -449,7 +505,8 @@ const FIELDS = [
   ['cardText','Card Extras (AI)'],['cardPhoto','Card Photo'],['aiStatus','AI Status'],
   ['source','Source'],['consentEmail','Email Opt-in'],['consentWA','WhatsApp Opt-in'],['nextFollowUp','Next Follow-up']
 ];
-const STAGES = ['New','Contacted','Replied','Qualified','Quote Sent','Negotiation','Won','Lost','Not Relevant'];
+const STAGES = ['New','Engaged','Replied','Nurturing','Qualified','Sent to Dynamics','Not a Fit'];
+const CLOSED = /Not a Fit|Not Relevant|Lost|Won|Sent to Dynamics/;
 const SYNC_EVERY_MS = 20000, BATCH = 5;
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -482,6 +539,7 @@ function show(view){
   if (view === 'settings') renderSettings();
   if (view === 'crm') loadCRM();
   if (view === 'out') openOutreach();
+  if (view === 'find') openFind();
   window.scrollTo(0,0);
 }
 $$('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
@@ -780,7 +838,7 @@ $('#btnTest2').addEventListener('click', async () => {
     const d = await api('whoami', {}, { admin: !!settings.adminKey, timeout: 30000 });
     out.innerHTML = `<div class="ok">✅ Connected</div>
       ✉ Emails go from <b>${esc(d.sender)}</b> (${esc(d.emailQuota)} left today)<br>
-      🤖 AI: ${d.ai ? '✅ ready' : '❌ Gemini key missing'} · 💬 WhatsApp Cloud API: ${d.waCloud ? '✅' : '— (app mode)'} · Apollo: ${d.apollo ? '✅' : '—'}<br>
+      🤖 AI: ${d.ai ? '✅ ready' : '❌ Gemini key missing'} · 💬 WhatsApp Cloud API: ${d.waCloud ? '✅' : '— (app mode)'} · Apollo: ${d.apollo ? '✅' : '—'} · 🗺 Maps: ${d.maps ? '✅' : '— (add MAPS_API_KEY)'}<br>
       🔑 Manager access: ${d.admin ? '<b class="ok">yes</b>' : (settings.adminKey ? '<span class="err">manager key is wrong</span>' : 'no (team phone)')}`;
   } catch(e){ out.innerHTML = `<span class="err">❌ ${esc(e.message)}</span>`; }
 });
@@ -966,15 +1024,16 @@ $('#crmFilters').addEventListener('click', e => { const c = e.target.closest('.c
 
 function renderCRM(){
   const all = crm.leads.filter(l => !l.duplicateOf), t = today();
-  const due = l => l.nextFollowUp && l.nextFollowUp <= t && !/Won|Lost|Not Relevant/.test(l.stage);
+  const due = l => l.nextFollowUp && l.nextFollowUp <= t && !CLOSED.test(l.stage);
   const contacted = l => +l.emailsSent > 0 || +l.waSent > 0;
   $('#crmStats').innerHTML = [
     ['Leads', all.length], ['🔥 Hot', all.filter(l => l.priority === 'Hot').length], ['⭐ Grade A', all.filter(l => l.grade === 'A').length],
-    ['Contacted', all.filter(contacted).length], ['💬 Replied', all.filter(l => l.repliedAt).length], ['⏰ Due', all.filter(due).length]
+    ['Engaged', all.filter(contacted).length], ['💬 Replied', all.filter(l => l.repliedAt).length], ['➡ Dynamics', all.filter(l => l.dynStatus === 'Ready').length]
   ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
   const q = $('#crmSearch').value.trim().toLowerCase();
-  const F = { all: () => true, due, hot: l => l.priority === 'Hot', A: l => l.grade === 'A', new: l => !contacted(l) && !/Won|Lost/.test(l.stage),
-              replied: l => !!l.repliedAt, mine: l => (l.owner || l.capturedBy) === settings.capturedBy, won: l => l.stage === 'Won' };
+  const F = { all: () => true, due, hot: l => l.priority === 'Hot', A: l => l.grade === 'A', new: l => !contacted(l) && !CLOSED.test(l.stage),
+              replied: l => !!l.repliedAt, mine: l => (l.owner || l.capturedBy) === settings.capturedBy, ideal: l => l.ideal === 'Yes',
+              pros: l => l.leadType === 'Prospect', draft: l => l.draftStatus === 'Draft' || l.draftStatus === 'Approved', dyn: l => l.dynStatus === 'Ready' };
   const rows = all.filter(F[crm.filter] || F.all)
     .filter(l => !q || [l.name,l.company,l.phone,l.email,l.city,l.notes,l.owner].join(' ').toLowerCase().includes(q))
     .sort((a, b) => (due(b) - due(a)) || ((+b.score || 0) - (+a.score || 0)));
@@ -982,22 +1041,25 @@ function renderCRM(){
   $('#crmList').innerHTML = rows.length ? rows.map(l => `
     <div class="lead" data-id="${esc(l.id)}">
       <div class="top">
-        <div class="who"><div class="nm">${esc(l.name || '📇 Card')} ${l.grade ? `<span class="badge b-${l.grade}">${l.grade} ${esc(l.score)}</span>` : ''}</div>
+        <div class="who"><div class="nm">${l.ideal === 'Yes' ? '⭐ ' : ''}${esc(l.name || (l.leadType === 'Prospect' ? l.company : '📇 Card'))} ${l.grade ? `<span class="badge b-${l.grade}">${l.grade} ${esc(l.score)}</span>` : ''}${l.leadType === 'Prospect' ? ' <span class="badge b-pros">🧭 Prospect</span>' : ''}</div>
         <div class="co">${esc(l.company)}${l.designation ? ' · ' + esc(l.designation) : ''}</div></div>
         ${stageBadge(l.stage)}
       </div>
       <div class="meta">${l.priority ? `<span class="badge b-${l.priority.toLowerCase()}">${esc(l.priority)}</span> ` : ''}👤 ${esc(l.owner || l.capturedBy || '—')}
         ${due(l) ? ' · <span class="badge b-red">⏰ ' + esc(l.nextFollowUp) + '</span>' : l.nextFollowUp ? ' · next ' + esc(l.nextFollowUp) : ''}
-        ${+l.emailsSent ? ' · ✉' + l.emailsSent : ''}${+l.waSent ? ' · 💬' + l.waSent : ''}${l.repliedAt ? ' · <b class="ok">replied</b>' : ''}${l.unsubscribed ? ' · unsub' : ''}</div>
+        ${+l.emailsSent ? ' · ✉' + l.emailsSent : ''}${+l.waSent ? ' · 💬' + l.waSent : ''}${l.repliedAt ? ' · <b class="ok">replied</b>' : ''}${l.unsubscribed ? ' · unsub' : ''}
+        ${l.fitScore ? ' · fit ' + esc(l.fitScore) + '%' : ''}${l.draftStatus === 'Draft' || l.draftStatus === 'Approved' ? ' · ✉ draft' : ''}${l.dynStatus === 'Ready' ? ' · ➡ Dynamics' : l.dynStatus === 'Exported' ? ' · in Dynamics' : ''}</div>
     </div>`).join('') : '<div class="empty">No leads here.</div>';
 }
 $('#crmList').addEventListener('click', e => { const c = e.target.closest('.lead'); if (c) openLead(c.dataset.id); });
 
 // ---------- Lead detail ----------
 let cur = null;
-function openLead(id){
-  cur = crm.leads.find(l => l.id === id); if (!cur) return;
-  $('#lpTitle').textContent = cur.name || 'Business card';
+async function openLead(id){
+  cur = crm.leads.find(l => l.id === id);
+  if (!cur){ try { const d = await api('listLeads', { event: '' }); cur = (d.leads || []).find(l => l.id === id); if (cur) crm.leads.push(cur); } catch {} }
+  if (!cur){ toast('Lead not found — refresh the CRM'); return; }
+  $('#lpTitle').textContent = cur.name || (cur.leadType === 'Prospect' ? '🧭 ' + cur.company : 'Business card');
   $('#lpGrade').innerHTML = cur.grade ? `<span class="badge b-${cur.grade}">${cur.grade} · ${esc(cur.score)}</span>` : '';
   renderLead(); $('#leadPanel').classList.add('show'); history.pushState({ p: 'lead' }, '');
 }
@@ -1024,6 +1086,18 @@ function renderLead(){
       <button data-act="wa"><span class="ic">💬</span>WhatsApp</button>
       <button data-act="mail"><span class="ic">✉</span>Email</button>
       ${l.linkedin ? `<a href="${esc(l.linkedin)}" target="_blank" rel="noopener"><span class="ic">in</span>LinkedIn</a>` : l.cardPhoto && /^http/.test(l.cardPhoto) ? `<a href="${esc(l.cardPhoto)}" target="_blank" rel="noopener"><span class="ic">📇</span>Card</a>` : `<button data-act="enrich"><span class="ic">🔎</span>Apollo</button>`}
+      <button data-act="ideal" class="${l.ideal === 'Yes' ? 'on' : ''}"><span class="ic">${l.ideal === 'Yes' ? '⭐' : '☆'}</span>${l.ideal === 'Yes' ? 'Ideal ✓' : 'Ideal?'}</button>
+      ${l.website ? `<a href="${esc(/^http/.test(l.website) ? l.website : 'https://' + l.website)}" target="_blank" rel="noopener"><span class="ic">🌐</span>Website</a>` : `<button data-act="editsite"><span class="ic">🌐</span>Add site</button>`}
+      ${l.lat && l.lng ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat)},${esc(l.lng)}" target="_blank" rel="noopener"><span class="ic">🧭</span>Directions</a>` : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((l.company || '') + ' ' + (l.city || ''))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Map</a>`}
+      <button data-act="dyn" class="${l.dynStatus ? 'on' : ''}"><span class="ic">➡</span>${l.dynStatus === 'Exported' ? 'In Dynamics' : l.dynStatus === 'Ready' ? 'Dyn. ready' : 'Dynamics'}</button>
+    </div>
+    <div class="card">
+      <h2>🔎 Company research ${l.fitScore ? fitBadge(+l.fitScore) : ''}</h2>
+      <div id="lpResearch">${researchHtml(l)}</div>
+    </div>
+    <div class="card">
+      <h2>✉ Personalised first email ${l.draftStatus ? `<span class="dstat ds-${esc(l.draftStatus)}">${esc(l.draftStatus)}</span>` : ''}</h2>
+      <div id="lpDraft"></div>
     </div>
     <div class="card">
       <h2>Pipeline</h2>
@@ -1039,7 +1113,7 @@ function renderLead(){
       <button class="btn" id="lpSave" style="margin-top:10px">Save update</button>
     </div>
     <div class="card">
-      <h2>✨ AI sales coach</h2>
+      <h2>✨ AI next step</h2>
       <div id="lpAI"><button class="btn sec" id="lpAIbtn">Suggest next step &amp; draft messages</button></div>
     </div>
     <div class="card">
@@ -1054,6 +1128,44 @@ function renderLead(){
   $('#lpSave').addEventListener('click', saveLead);
   $('#lpEditBtn').addEventListener('click', editDetails);
   $('#lpAIbtn').addEventListener('click', aiCoach);
+  renderDraft();
+}
+const fitBadge = f => `<span class="fit ${f >= 70 ? 'h' : f >= 40 ? 'm' : 'l'}">${f}% fit</span>`;
+function parseResearch(l){ try { return l.research ? JSON.parse(l.research) : null; } catch { return null; } }
+function researchHtml(l){
+  const r = parseResearch(l);
+  const btn = `<button class="btn ${r ? 'sec' : ''} sm" data-act="research">${r ? '↻ Research again' : '🔎 Research this company'}</button>`;
+  if (!r) return `<p class="hint" style="margin-top:0">AI reads ${l.website ? '<b>' + esc(l.website) + '</b>' : 'the company website (add it via ✏ Edit details, or it is taken from the email domain)'} and your notes, finds their likely applications and matches our products.</p>` + btn;
+  const li = a => a && a.length ? '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '<div class="hint">—</div>';
+  return `<div class="research"><div>${esc(r.summary)}</div>
+    <h4>Likely applications</h4>${li((r.likely_applications || []).map(a => '<b>' + esc(a.application) + '</b> — ' + esc(a.why) + (a.evidence ? ' <i class="hint">(“' + esc(a.evidence) + '”)</i>' : '')))}
+    <h4>Pitch</h4>${li((r.recommended_products || []).map(p => '<b>' + esc(p.family) + '</b>: ' + esc(p.reason)))}
+    <h4>Fit</h4><div style="font-size:14px">${esc(r.fit_reason)} <span class="hint">(confidence: ${esc(r.confidence)})</span></div>
+    <h4>Talking points</h4>${li(String(r.talking_points || '').split('|').map(x => esc(x.trim())).filter(Boolean))}
+    <h4>Questions to ask</h4>${li(String(r.questions || '').split('|').map(x => esc(x.trim())).filter(Boolean))}
+    ${(r.site_emails || []).length ? `<h4>Emails found on website</h4><div class="hint">${r.site_emails.map(esc).join(' · ')}</div>` : ''}
+    <div class="hint" style="margin-top:8px">Sources: ${(r.sources || []).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 40))}</a>`).join(' · ') || 'notes only'}${r.web_error ? ' · ⚠ ' + esc(r.web_error) : ''} · ${esc(r.at || '')}</div></div>
+    <div style="margin-top:10px">${btn}</div>`;
+}
+function renderDraft(){
+  const l = cur, box = $('#lpDraft'); if (!box) return;
+  if (!l.draftBody || l.draftStatus === 'Failed'){
+    box.innerHTML = `<p class="hint" style="margin-top:0">${l.draftStatus === 'Failed' ? '<span class="err">' + esc(l.draftWhy) + '</span><br>' : ''}AI writes a first email about <b>their</b> application and the right E+E products, using only facts from your Playbook. You review it before anything is sent.</p>
+      <input id="dfAngle" placeholder="Optional angle, e.g. focus on compressed-air energy saving">
+      <button class="btn" data-act="draft" style="margin-top:8px">✨ Write personalised first email</button>`;
+    return;
+  }
+  const sent = l.draftStatus === 'Sent';
+  box.innerHTML = `<div class="draft-ed">
+      <label>Subject</label><input id="dfSubj" value="${esc(l.draftSubject)}" ${sent ? 'disabled' : ''}>
+      <label>Message</label><textarea id="dfBody" style="min-height:220px" ${sent ? 'disabled' : ''}>${esc(l.draftBody)}</textarea></div>
+    <div class="hint">Your name, mobile and the company signature + unsubscribe link are added automatically.</div>
+    ${l.draftWhy ? `<div class="why"><b>Why this email:</b>
+${esc(l.draftWhy)}</div>` : ''}
+    ${sent ? '<p class="ok" style="margin:10px 0 0">✓ Sent.</p>' : `
+    <div class="btns" style="margin-top:10px"><button class="btn" data-act="sendDraft">🚀 Send now</button><button class="btn sec" data-act="gmailDraft">Open in Gmail</button></div>
+    <div class="btns" style="margin-top:8px"><button class="btn ghost" data-act="approveDraft">${l.draftStatus === 'Approved' ? '✓ Approved' : '✓ Approve for batch'}</button><button class="btn ghost" data-act="redraft">✨ Rewrite</button></div>
+    <input id="dfAngle" placeholder="Optional angle for the rewrite" style="margin-top:8px">`}`;
 }
 $('#lpBody').addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -1063,6 +1175,14 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'wa') sendWAOne(cur, `Hi ${firstName(cur.name)}, this is ${settings.capturedBy || 'E+E'} from E+E Elektronik India — great meeting you at ${cur.event}. `);
   if (act === 'mail') sendMailOne(cur, `Following up from ${cur.event}`, `Dear ${firstName(cur.name)},\n\n`);
   if (act === 'enrich') enrichOne();
+  if (act === 'ideal') toggleIdeal();
+  if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
+  if (act === 'dyn') markDynamics();
+  if (act === 'research') doResearch(a);
+  if (act === 'draft' || act === 'redraft') doDraft(a);
+  if (act === 'sendDraft') doSendDraft(a);
+  if (act === 'gmailDraft') sendMailOne(cur, $('#dfSubj').value, $('#dfBody').value + '\n\nBest regards,\n' + (settings.capturedBy || '') + (settings.repPhone ? '\n' + settings.repPhone : '') + '\nE+E Elektronik India Pvt. Ltd.');
+  if (act === 'approveDraft') saveDraftEdits(cur.draftStatus === 'Approved' ? 'Draft' : 'Approved');
 });
 const repSig = () => (settings.capturedBy || '') + (settings.repPhone ? '|' + settings.repPhone : '');
 const firstName = n => { const w = String(n || '').replace(/^(mr|mrs|ms|dr|er)\.?\s+/i, '').trim().split(/\s+/)[0]; return w && w.length > 1 ? w : 'Sir/Madam'; };
@@ -1076,7 +1196,7 @@ function editDetails(){
   box.innerHTML = `<div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:4px">
     ${inp('name','Name')}${inp('company','Company')}
     <div class="row"><div>${inp('designation','Designation')}</div><div>${inp('city','City')}</div></div>
-    ${inp('phone','Mobile','tel')}${inp('email','Email','email')}
+    ${inp('phone','Mobile','tel')}${inp('email','Email','email')}${inp('website','Website','url')}
     <div class="row"><div><label>Industry</label><select data-k="industry">${['','Data Centre','HVAC / BMS','Pharma','Industrial','OEM','Other'].map(x => `<option ${x === l.industry ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
     <div><label>Event</label><select data-k="event">${evNames.map(x => `<option ${x === l.event ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
     <label>Products</label><div class="chips" id="edProds" data-mode="multi">${prods.map(p => `<button type="button" class="chip sm ${String(l.products).includes(p) ? 'sel' : ''}">${esc(p)}</button>`).join('')}</div>
@@ -1097,6 +1217,44 @@ function editDetails(){
     try { const d = await api('updateLead', { id: l.id, changes: ch, by: settings.capturedBy }); Object.assign(cur, d.lead); applyServerEdit(d.lead); renderLead(); renderCRM(); toast('✓ Details updated'); }
     catch(e){ toast('Could not save: ' + e.message); }
   };
+}
+async function updateCur(changes, msg){
+  const d = await api('updateLead', { id: cur.id, changes, by: settings.capturedBy });
+  Object.assign(cur, d.lead); renderLead(); renderCRM(); if (msg) toast(msg); return d.lead;
+}
+async function toggleIdeal(){
+  try { await updateCur({ ideal: cur.ideal === 'Yes' ? '' : 'Yes' }, cur.ideal === 'Yes' ? 'Removed from ideal customers' : '⭐ Marked as ideal — used to find similar companies in 🗺 Find'); }
+  catch(e){ toast(e.message); }
+}
+async function markDynamics(){
+  if (cur.dynStatus === 'Exported'){ toast('Already exported to Dynamics on ' + String(cur.dynExportedAt).slice(0, 10)); return; }
+  if (cur.dynStatus === 'Ready'){ toast('Already in the next Dynamics export'); return; }
+  if (!confirm('Hand this lead over to Microsoft Dynamics?\nIt will be in the next import file and marked Qualified.')) return;
+  try { await updateCur({ sendToDynamics: true }, '➡ Ready for Dynamics — included in the next export'); } catch(e){ toast(e.message); }
+}
+async function doResearch(btn){
+  btn.disabled = true; btn.textContent = '🔎 Reading their website…';
+  try { const d = await api('research', { id: cur.id, by: settings.capturedBy }, { timeout: 120000 }); Object.assign(cur, d.lead); renderLead(); renderCRM(); toast('✓ Research ready'); }
+  catch(e){ toast('Research failed: ' + e.message); btn.disabled = false; btn.textContent = '🔎 Try again'; }
+}
+async function doDraft(btn){
+  const angle = $('#dfAngle') ? $('#dfAngle').value.trim() : '';
+  btn.disabled = true; btn.textContent = '✨ Researching & writing… (up to a minute)';
+  try { const d = await api('firstEmail', { id: cur.id, angle, by: settings.capturedBy }, { timeout: 150000 }); Object.assign(cur, d.lead); renderLead(); renderCRM(); toast('✓ Draft ready — review it below'); }
+  catch(e){ toast('Could not write the email: ' + e.message); btn.disabled = false; btn.textContent = '✨ Try again'; }
+}
+async function saveDraftEdits(status){
+  try { await updateCur({ draftSubject: $('#dfSubj').value.trim(), draftBody: $('#dfBody').value.trim(), draftStatus: status || cur.draftStatus },
+        status === 'Approved' ? '✓ Approved — the manager can send all approved drafts in one go' : '✓ Saved'); }
+  catch(e){ toast(e.message); }
+}
+async function doSendDraft(btn){
+  if (!cur.email){ toast('Add an email address first (✏ Edit details)'); return; }
+  if (!confirm(`Send this email to ${cur.email} now?`)) return;
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try { const d = await api('sendDraft', { id: cur.id, subject: $('#dfSubj').value.trim(), body: $('#dfBody').value.trim(), by: settings.capturedBy, repName: repSig() }, { timeout: 60000 });
+        Object.assign(cur, d.lead); renderLead(); renderCRM(); toast('✓ Sent from the company email — replies will show here'); }
+  catch(e){ toast('Not sent: ' + e.message); btn.disabled = false; btn.textContent = '🚀 Send now'; }
 }
 async function saveLead(){
   const changes = {
@@ -1158,8 +1316,102 @@ function openOutreach(){
   if (!isAdmin) return;
   api('whoami', {}, { admin: true }).then(d => { out.who = d; if (!d.admin){ $('#outLocked').hidden = false; $('#outMain').hidden = true; $('#outLocked').innerHTML = '🔒 The manager key in Settings is not correct.'; } updateChannelUI(); }).catch(e => toast(e.message));
   api('events').then(d => { crm.events = d.events || []; fillEventPicker(); refreshAudience(); }).catch(e => toast(e.message));
-  loadCampaigns();
+  loadCampaigns(); loadDynCount();
 }
+async function loadDynCount(){ try { const d = await api('dynCount'); $('#dynCount').textContent = d.ready; } catch {} }
+$('#btnDyn').addEventListener('click', async () => {
+  const n = +$('#dynCount').textContent || 0;
+  if (!n){ toast('No leads are ready for Dynamics yet'); return; }
+  if (!confirm(`Download the import file for ${n} lead(s)?\nThey will be marked “Sent to Dynamics” in Lead Hub.`)) return;
+  try {
+    const d = await api('dynExport', { by: settings.capturedBy }, { admin: true, timeout: 90000 });
+    if (!d.count){ toast('Nothing to export'); return; }
+    download(new Blob(['\ufeff' + d.csv], { type: 'text/csv;charset=utf-8' }), `Dynamics_leads_${today()}.csv`);
+    $('#dynInfo').innerHTML = `✓ ${d.count} lead(s) exported. A copy is saved in Drive: <a href="${esc(d.fileUrl)}" target="_blank" rel="noopener">open file</a>`;
+    loadDynCount();
+  } catch(e){ toast(e.message); }
+});
+$('#btnBatch').addEventListener('click', async () => {
+  const evs = selectedEvents();
+  if (!confirm(`Research & write individual first emails for leads with an email address in: ${evs.join(', ') || 'ALL events'}?\n\nNothing is sent — you review them next. Takes ~15–30 s per lead.`)) return;
+  const b = $('#btnBatch'); b.disabled = true; let total = 0, failed = 0;
+  try {
+    for (let round = 0; round < 20; round++){
+      $('#batchInfo').textContent = `Working… ${total} drafted so far${failed ? ', ' + failed + ' failed' : ''}. Keep the app open.`;
+      const d = await api('draftBatch', { events: evs, filter: outFilter(), angle: $('#bAngle').value.trim(), by: settings.capturedBy }, { admin: true, timeout: 300000 });
+      total += d.done; failed += d.failed;
+      if (d.errors && d.errors.length) $('#batchInfo').title = d.errors.join('\n');
+      if (!d.remaining) break;
+    }
+    $('#batchInfo').innerHTML = `✓ ${total} draft(s) written${failed ? ', ' + failed + ' failed (no website/email?)' : ''}. Tap <b>Review drafts</b>.`;
+  } catch(e){ $('#batchInfo').innerHTML = `<span class="err">${esc(e.message)}</span> — ${total} done so far; tap again to continue.`; }
+  finally { b.disabled = false; }
+});
+let drafts = [];
+$('#btnReview').addEventListener('click', openDrafts);
+$('#dpBack').addEventListener('click', () => history.back());
+async function openDrafts(){
+  try {
+    const d = await api('drafts', { events: selectedEvents() }, { admin: true });
+    drafts = d.drafts; $('#draftPanel').classList.add('show'); history.pushState({ p: 'drafts' }, ''); renderDrafts();
+  } catch(e){ toast(e.message); }
+}
+function renderDrafts(){
+  const ap = drafts.filter(x => x.draftStatus === 'Approved').length;
+  $('#dpTitle').textContent = `Drafts (${drafts.length}) · ${ap} approved`;
+  $('#dpBody').innerHTML = drafts.length ? `<div class="btns" style="margin-bottom:10px"><button class="btn sec" id="dpApproveAll">✓ Approve all drafts</button><span></span></div>` + drafts.map((x, i) => `
+    <div class="card" data-i="${i}">
+      <div class="r" style="display:flex;gap:8px;align-items:center"><b style="flex:1">${esc(x.name || '—')} · ${esc(x.company)}</b>${x.fitScore ? fitBadge(+x.fitScore) : ''}<span class="dstat ds-${esc(x.draftStatus)}">${esc(x.draftStatus)}</span></div>
+      <div class="hint" style="margin:2px 0 6px">${esc(x.email || 'no email')} · ${esc(x.event)}${x.leadType === 'Prospect' ? ' · 🧭 cold prospect' : ''}</div>
+      ${x.draftStatus === 'Failed' ? `<div class="err">${esc(x.draftWhy)}</div>` : `
+      <input class="dsub" value="${esc(x.draftSubject)}"><textarea class="dbody" style="min-height:170px;margin-top:6px">${esc(x.draftBody)}</textarea>
+      ${x.draftWhy ? `<details><summary class="hint">Why this email</summary><div class="why">${esc(x.draftWhy)}</div></details>` : ''}
+      <div class="btns3" style="margin-top:8px"><button class="btn sm ${x.draftStatus === 'Approved' ? 'sec' : ''}" data-d="approve">${x.draftStatus === 'Approved' ? '↺ Unapprove' : '✓ Approve'}</button>
+      <button class="btn sm sec" data-d="send">🚀 Send</button><button class="btn sm ghost" data-d="open">Open lead</button></div>`}
+    </div>`).join('') : '<div class="empty">No drafts for the selected events. Use ✨ Research &amp; draft first.</div>';
+  const all = $('#dpApproveAll'); if (all) all.onclick = async () => {
+    for (const x of drafts.filter(d => d.draftStatus === 'Draft')){ try { await api('updateLead', { id: x.id, changes: { draftStatus: 'Approved' }, by: settings.capturedBy }); x.draftStatus = 'Approved'; } catch {} }
+    renderDrafts(); toast('✓ All drafts approved');
+  };
+}
+$('#dpBody').addEventListener('click', async e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const card = b.closest('[data-i]'), x = drafts[+card.dataset.i];
+  const subj = card.querySelector('.dsub').value.trim(), body = card.querySelector('.dbody').value.trim();
+  try {
+    if (b.dataset.d === 'approve'){
+      const st = x.draftStatus === 'Approved' ? 'Draft' : 'Approved';
+      await api('updateLead', { id: x.id, changes: { draftSubject: subj, draftBody: body, draftStatus: st }, by: settings.capturedBy });
+      Object.assign(x, { draftSubject: subj, draftBody: body, draftStatus: st }); renderDrafts();
+    } else if (b.dataset.d === 'send'){
+      if (!x.email){ toast('No email address on this lead'); return; }
+      if (!confirm('Send to ' + x.email + ' now?')) return;
+      b.disabled = true; await api('sendDraft', { id: x.id, subject: subj, body, by: settings.capturedBy, repName: repSig() }, { timeout: 60000 });
+      drafts.splice(+card.dataset.i, 1); renderDrafts(); toast('✓ Sent');
+    } else if (b.dataset.d === 'open'){
+      if (!crm.leads.some(l => l.id === x.id)) await loadCRM(true);
+      history.back(); setTimeout(() => { show('crm'); openLead(x.id); }, 250);
+    }
+  } catch(err){ toast(err.message); b.disabled = false; }
+});
+$('#dpSendAll').addEventListener('click', async () => {
+  const n = drafts.filter(x => x.draftStatus === 'Approved').length;
+  if (!n){ toast('Approve some drafts first'); return; }
+  if (!confirm(`Send ${n} approved email(s) now? Each goes individually from the company email.`)) return;
+  // save any edits on approved cards first
+  for (const card of $$('#dpBody [data-i]')){ const x = drafts[+card.dataset.i]; if (x.draftStatus !== 'Approved') continue;
+    const subj = card.querySelector('.dsub').value.trim(), body = card.querySelector('.dbody').value.trim();
+    if (subj !== x.draftSubject || body !== x.draftBody){ try { await api('updateLead', { id: x.id, changes: { draftSubject: subj, draftBody: body }, by: settings.capturedBy }); } catch {} } }
+  try {
+    let sent = 0;
+    for (let round = 0; round < 10; round++){
+      const d = await api('sendApproved', { events: selectedEvents(), by: settings.capturedBy }, { admin: true, timeout: 300000 });
+      sent += d.sent; if (d.errors.length) toast(d.errors[0], 5000);
+      if (!d.remaining || !d.sent) break;
+    }
+    toast(`✓ ${sent} email(s) sent`); openDrafts();
+  } catch(e){ toast(e.message); }
+});
 ['#fPriority', '#fStatus'].forEach(id => { const g = $(id); bindChips(g); g.addEventListener('chipchange', refreshAudience); });
 ['#fProduct', '#fGrade', '#fDay', '#fRep'].forEach(id => $(id).addEventListener('change', refreshAudience));
 $('#signAs').addEventListener('change', invalidateApproval);
@@ -1192,7 +1444,7 @@ function updateChannelUI(){
     $('#waModeHint').innerHTML = out.waMode === 'app'
       ? 'Opens each chat in your WhatsApp Business app with the message ready — you tap send. About 5 seconds per lead. No Meta setup needed.'
       : 'Sends automatically through the official WhatsApp Cloud API using an approved template.' ;
-    if (!cloudOK) $('#waModeHint').innerHTML += '<br><i>Cloud API not configured in Code.gs — see setup guide.</i>';
+    if (!cloudOK) $('#waModeHint').innerHTML += '<br><i>Automatic WhatsApp is not set up yet — follow WHATSAPP-SETUP.md, then this option unlocks.</i>';
   }
   $('#cloudBox').hidden = email || out.waMode !== 'cloud';
   $('#gapBox').hidden = !(out.who && out.who.spaced) || (!email && out.waMode !== 'cloud');
@@ -1317,6 +1569,98 @@ $('#btnPushApollo').addEventListener('click', async () => {
   $('#apolloOut').textContent = 'Pushing…';
   try { const d = await api('pushApollo', { events: selectedEvents() }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.created} contacts created in Apollo${d.failed ? ', ' + d.failed + ' failed: ' + d.errors.join('; ') : ''}.`; }
   catch(e){ $('#apolloOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+});
+
+// ======================= FIND: prospects near me =======================
+const fnd = { mode: 'ideal', map: null, layer: null, results: [], center: null };
+function loadLeaflet(){
+  if (window.L) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload = res; js.onerror = () => rej(new Error('Map could not load (internet?)')); document.head.appendChild(js);
+  });
+}
+async function openFind(){
+  if (fnd.mode === 'ideal'){
+    $('#icpBox').textContent = 'Loading your ideal-customer profile…';
+    try { const d = await api('icp', {}, { timeout: 60000 }); const p = d.icp;
+      $('#icpBox').innerHTML = `⭐ Based on <b>${p.count}</b> ideal customer(s): ${esc(p.profile)}<br><span class="hint">Searches: ${(p.queries || []).slice(0, 3).map(esc).join(' · ')}</span>`; }
+    catch(e){ $('#icpBox').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  }
+}
+$('#findMode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#findMode button').forEach(x => x.classList.toggle('sel', x === b)); fnd.mode = b.dataset.m;
+  $('#findKw').hidden = fnd.mode !== 'kw'; $('#icpBox').hidden = fnd.mode !== 'ideal';
+  if (fnd.mode === 'ideal') openFind(); else $('#findKw').focus();
+});
+$('#findGps').addEventListener('click', () => {
+  if (!navigator.geolocation){ toast('GPS not available on this device'); return; }
+  $('#findInfo').textContent = '📍 Getting your location…';
+  navigator.geolocation.getCurrentPosition(pos => runFind({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+    err => { $('#findInfo').innerHTML = '<span class="err">Location not available — allow location for this app, or type an area and tap Search area.</span>'; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+});
+$('#findAreaBtn').addEventListener('click', () => { if (!$('#findArea').value.trim()){ toast('Type an area, e.g. Chakan, Pune'); return; } runFind({}); });
+async function runFind(pos){
+  if (fnd.mode === 'kw' && !$('#findKw').value.trim()){ toast('Type what to search for'); return; }
+  $('#findInfo').textContent = '🔎 Searching Google Maps and reading websites… (15–40 s)'; $('#findList').innerHTML = '';
+  try {
+    const d = await api('prospects', { lat: pos.lat, lng: pos.lng, area: $('#findArea').value.trim(), radiusKm: +$('#findRadius').value,
+      query: fnd.mode === 'kw' ? $('#findKw').value.trim() : '' }, { timeout: 180000 });
+    fnd.results = d.results; fnd.center = d.center;
+    const fresh = d.results.filter(x => !x.inCrm).length;
+    $('#findInfo').innerHTML = `${d.results.length} found (${fresh} new) · searched: ${d.queries.map(esc).join(', ')}`;
+    renderFind(); await drawMap();
+  } catch(e){ $('#findInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function renderFind(){
+  $('#findList').innerHTML = fnd.results.length ? fnd.results.map((x, i) => `
+    <div class="pros" data-i="${i}" id="pros${i}">
+      <div class="t"><div class="w"><b>${esc(x.name)}</b><div class="hint" style="margin:2px 0">${esc(x.type)}${x.distanceKm != null ? ' · ' + x.distanceKm + ' km' : ''} · ${esc(x.address)}</div></div>
+        ${x.inCrm ? '<span class="fit x">in Lead Hub</span>' : x.fit != null ? fitBadge(x.fit) : ''}</div>
+      ${x.reason ? `<div style="font-size:14px">🤖 ${esc(x.reason)}${x.product ? ' · <b>' + esc(x.product) + '</b>' : ''}</div>` : ''}
+      <div class="row3">
+        ${x.inCrm ? `<button class="btn sm sec" data-f="open">Open (${esc(x.inCrm.stage || 'New')})</button>` : x.added ? `<button class="btn sm sec" data-f="open">✓ Added — open</button>` : `<button class="btn sm" data-f="add">＋ Add as prospect</button>`}
+        ${x.website ? `<a class="btn sm ghost" href="${esc(x.website)}" target="_blank" rel="noopener">🌐 Site</a>` : ''}
+        ${x.phone ? `<a class="btn sm ghost" href="tel:${esc(x.phone.replace(/\s/g, ''))}">📞</a>` : ''}
+        <a class="btn sm ghost" href="${esc(x.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ' ' + x.address))}" target="_blank" rel="noopener">🧭</a>
+      </div>
+    </div>`).join('') : '<div class="empty">Nothing found — try a larger radius or another search.</div>';
+}
+async function drawMap(){
+  const pts = fnd.results.filter(x => x.lat && x.lng);
+  if (!pts.length){ $('#map').hidden = true; return; }
+  try { await loadLeaflet(); } catch(e){ toast(e.message); return; }
+  $('#map').hidden = false;
+  if (!fnd.map){
+    fnd.map = L.map('map', { zoomControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(fnd.map);
+  }
+  if (fnd.layer) fnd.layer.remove();
+  fnd.layer = L.layerGroup().addTo(fnd.map);
+  const col = x => x.inCrm ? '#2e6da4' : x.fit == null ? '#9aa39e' : x.fit >= 70 ? '#1f8a4c' : x.fit >= 40 ? '#d68910' : '#9aa39e';
+  const bounds = [];
+  if (fnd.center){ L.circleMarker([fnd.center.lat, fnd.center.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#c0392b', fillOpacity: 1 }).addTo(fnd.layer).bindPopup('You are here'); bounds.push([fnd.center.lat, fnd.center.lng]); }
+  fnd.results.forEach((x, i) => { if (!x.lat) return;
+    L.circleMarker([x.lat, x.lng], { radius: 9, color: '#fff', weight: 2, fillColor: col(x), fillOpacity: .95 }).addTo(fnd.layer)
+      .bindPopup(`<b>${esc(x.name)}</b><br>${x.inCrm ? 'In Lead Hub' : x.fit != null ? x.fit + '% fit' : ''}`)
+      .on('click', () => { $$('.pros').forEach(p => p.classList.remove('sel')); const el = $('#pros' + i); if (el){ el.classList.add('sel'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+    bounds.push([x.lat, x.lng]); });
+  setTimeout(() => { fnd.map.invalidateSize(); fnd.map.fitBounds(bounds, { padding: [24, 24], maxZoom: 13 }); }, 50);
+}
+$('#findList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  const x = fnd.results[+b.closest('[data-i]').dataset.i];
+  if (b.dataset.f === 'add'){
+    b.disabled = true; b.textContent = 'Adding…';
+    try { const d = await api('addProspect', { place: x, by: settings.capturedBy }); x.added = d.lead; renderFind(); toast(d.existed ? 'Already in Lead Hub' : '✓ Added as prospect — research & write the first email from the lead page'); }
+    catch(err){ toast(err.message); b.disabled = false; b.textContent = '＋ Add as prospect'; }
+  } else if (b.dataset.f === 'open'){
+    const id = (x.inCrm && x.inCrm.id) || (x.added && x.added.id);
+    if (!crm.leads.some(l => l.id === id)){ if (x.added) crm.leads.push(x.added); else await loadCRM(true); }
+    show('crm'); openLead(id);
+  }
 });
 
 // ---------- WhatsApp one-by-one sender (WhatsApp Business app) ----------
