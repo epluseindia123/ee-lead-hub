@@ -119,6 +119,13 @@
   .qr-frame{position:relative}
   .qr-frame:after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px}
   .bigcount{font-size:28px;font-weight:800;color:var(--brand)}
+  .edit-banner{display:none;background:#fff4df;border:1px solid #f0c674;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;align-items:center;gap:8px}
+  .edit-banner.show{display:flex}
+  .evpick{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .evpick label{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;font-size:14px}
+  .evpick .n{margin-left:auto;color:var(--muted);font-weight:600;font-size:12px}
+  .reply{background:#e4f5ea;border-left:4px solid var(--green);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px}
+  .b-Replied{background:var(--green);color:#fff}
 </style>
 </head>
 <body>
@@ -134,7 +141,8 @@
 <main>
   <!-- ================= CAPTURE ================= -->
   <section class="view active" id="view-new">
-    <div class="card">
+    <div class="edit-banner" id="editBanner"><span style="flex:1">✏ Editing <b id="editName"></b> — changes also update the Google Sheet.</span><button class="btn sm ghost" id="editCancel" type="button">Cancel</button></div>
+    <div class="card" id="scanCard">
       <div class="scan-btns">
         <button type="button" class="btn scan-btn" id="btnScan">📷 Scan card</button>
         <button type="button" class="btn scan-btn" id="btnQR">▦ Badge QR</button>
@@ -209,7 +217,7 @@
         <label class="check"><input type="checkbox" name="consentEmail" checked> Visitor OK to receive follow-up emails</label>
         <label class="check"><input type="checkbox" name="consentWA" checked> Visitor OK to receive WhatsApp messages</label>
       </div>
-      <div class="save-bar"><button class="btn" type="submit">💾 Save lead</button></div>
+      <div class="save-bar"><button class="btn" type="submit" id="btnSave">💾 Save lead</button></div>
     </form>
   </section>
 
@@ -254,8 +262,12 @@
       <div class="card">
         <h2><span class="step">1</span> Who gets it</h2>
         <div class="seg" id="chanSeg"><button class="sel" data-c="email">✉ Email</button><button data-c="wa">💬 WhatsApp</button></div>
-        <label>Exhibition / event</label>
-        <select id="outEvent"></select>
+        <label>Exhibitions / events <button type="button" class="linkbtn" id="evAll" style="padding:0 4px">select all</button><button type="button" class="linkbtn" id="evNone" style="padding:0 4px">none</button></label>
+        <div class="evpick" id="outEvents"><div class="hint">Loading…</div></div>
+        <div class="row">
+          <div><label>Day</label><select id="fDay"><option value="">All days</option></select></div>
+          <div><label>Met by</label><select id="fRep"><option value="">Every rep</option></select></div>
+        </div>
         <label>Priority</label>
         <div class="chips" id="fPriority" data-mode="single" data-radio>
           <button type="button" class="chip sm sel" data-v="">All</button><button type="button" class="chip sm" data-v="Hot">Hot</button>
@@ -264,7 +276,7 @@
         <label>Status</label>
         <div class="chips" id="fStatus" data-mode="single" data-radio>
           <button type="button" class="chip sm sel" data-v="">Everyone</button><button type="button" class="chip sm" data-v="not_contacted">Not contacted yet</button>
-          <button type="button" class="chip sm" data-v="no_reply">No reply to last message</button>
+          <button type="button" class="chip sm" data-v="no_reply">No reply to last message</button><button type="button" class="chip sm" data-v="replied">Replied</button>
         </div>
         <div class="row">
           <div><label>Product</label><select id="fProduct"><option value="">Any</option><option>Humidity &amp; Temp</option><option>CO₂ / Air Quality</option><option>Air Velocity / Flow</option><option>Dew Point</option><option>Moisture in Oil</option><option>Calibration</option></select></div>
@@ -304,7 +316,7 @@
         <textarea id="msgBody" style="min-height:200px" placeholder="Write or generate a message. Use the tags below for personal details."></textarea>
         <div class="tags" id="tagBtns">
           <button data-t="first_name">first name</button><button data-t="company">company</button><button data-t="products">products</button>
-          <button data-t="event">event</button><button data-t="rep_name">rep name</button><button data-t="product_links" class="email-only">product links</button>
+          <button data-t="event">event</button><button data-t="rep_name">rep name</button><button data-t="rep_phone">rep mobile</button><button data-t="product_links" class="email-only">product links</button>
         </div>
         <div id="cloudBox" hidden>
           <label>Approved template name (from Meta WhatsApp Manager)</label><input id="waTemplate" placeholder="e.g. expo_thank_you">
@@ -314,6 +326,8 @@
           </div>
           <p class="hint">Meta only allows pre-approved templates for the first message. Use the AI draft above as your template text, submit it in WhatsApp Manager, and enter its name here once approved. Variables {{1}}, {{2}}… get filled in this order.</p>
         </div>
+        <label>Signed by</label>
+        <select id="signAs"><option value="me">Me — my name &amp; mobile on every message</option><option value="owner">The rep who met each lead — their name &amp; mobile</option></select>
         <label class="check email-only"><input type="checkbox" id="msgPersonal"> AI personalises each email using the visit notes (slower)</label>
       </div>
 
@@ -322,6 +336,14 @@
         <button class="btn sec" id="btnPreview">👁 Preview for 3 leads</button>
         <div id="previewBox"></div>
         <div class="btns email-only" style="margin-top:10px"><button class="btn ghost" id="btnTest">✉ Send test to me</button><span></span></div>
+        <div id="gapBox">
+          <label>Time between messages <span class="hint">(avoids spam filters)</span></label>
+          <select id="msgGap">
+            <option value="0">No gap — send as fast as possible</option><option value="1">1 minute</option><option value="2">2 minutes</option>
+            <option value="3">3 minutes</option><option value="5" selected>5 minutes (recommended)</option><option value="10">10 minutes</option><option value="15">15 minutes</option>
+          </select>
+          <p class="hint" id="gapInfo"></p>
+        </div>
         <label class="check" style="margin-top:14px"><input type="checkbox" id="approveChk"> I have reviewed this message and approve sending</label>
         <button class="btn" id="btnSend" disabled>🚀 Approve &amp; send</button>
         <p class="hint" id="sendInfo"></p>
@@ -345,11 +367,21 @@
   <section class="view" id="view-settings">
     <div class="card">
       <h2>This event</h2>
-      <label>Event / exhibition name</label>
-      <input id="setEvent" placeholder="e.g. Acrex 2027 – Hall 3">
+      <label>Event / exhibition</label>
+      <select id="setEventSel"></select>
+      <input id="setEvent" placeholder="Type the event name, e.g. Acrex 2027" style="margin-top:8px" hidden>
+      <p class="hint" id="evHint">Pick the event from the list. The day (Day 1, Day 2…) is worked out automatically — don't add your name or the day to the event name.</p>
+      <details id="addEvBox" hidden style="margin-top:8px"><summary style="font-weight:700;color:var(--brand)">➕ Add a new event (manager)</summary>
+        <label>Official event name</label><input id="neName" placeholder="e.g. Acrex India 2027">
+        <div class="row"><div><label>Start date</label><input type="date" id="neStart"></div><div><label>End date</label><input type="date" id="neEnd"></div></div>
+        <label>City</label><input id="neCity" placeholder="e.g. Mumbai">
+        <button class="btn sec" id="neAdd" type="button" style="margin-top:10px">Add event for the whole team</button>
+      </details>
       <label>Your name</label>
       <input id="setBy" autocapitalize="words">
-      <p class="hint">Stamped on every lead from this phone and used as the sender name in messages.</p>
+      <label>Your mobile</label>
+      <input id="setPhone" type="tel" inputmode="tel" placeholder="+91 …">
+      <p class="hint">Stamped on every lead from this phone. Your name and mobile go in the signature of messages you send.</p>
     </div>
     <div class="card">
       <h2>Connection</h2>
@@ -433,9 +465,11 @@ function readJSON(k, fb){ try { const v = JSON.parse(localStorage.getItem(k)); r
 function writeJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ toast('⚠ Phone storage full — export CSV and remove synced leads'); return false; } }
 
 let leads = readJSON(LS_LEADS, []);
-let settings = Object.assign({ scriptUrl:'', syncKey:'', adminKey:'', event:'', capturedBy:'', device:'', waApp:'business' }, readJSON(LS_SET, {}));
+let settings = Object.assign({ scriptUrl:'', syncKey:'', adminKey:'', event:'', capturedBy:'', repPhone:'', device:'', waApp:'business' }, readJSON(LS_SET, {}));
 if (!settings.device) { settings.device = 'D-' + Math.random().toString(36).slice(2,7).toUpperCase(); writeJSON(LS_SET, settings); }
 const saveLeads = () => writeJSON(LS_LEADS, leads);
+let evCache = readJSON('expo_events_v1', { events: [], team: [] });
+let editingId = null;
 let syncing = false, lastSyncAt = localStorage.getItem('expo_last_sync') || '', lastError = '';
 
 // ---------- UI helpers ----------
@@ -464,14 +498,48 @@ function bindChips(root){
 $$('.chips[data-group]').forEach(bindChips);
 const chipVals = grp => $$(`.chips[data-group="${grp}"] .chip.sel`).map(c => c.textContent.trim());
 
+function dayLabel(){
+  const ev = evCache.events.find(e => e.name === settings.event);
+  if (!ev || !ev.start) return '';
+  const diff = Math.round((Date.parse(today() + 'T00:00:00Z') - Date.parse(ev.start + 'T00:00:00Z')) / 864e5);
+  return diff >= 0 && diff < 31 ? 'Day ' + (diff + 1) : '';
+}
+async function loadEventList(){
+  try { const d = await api('eventList', {}, { timeout: 20000 }); evCache = { events: d.events || [], team: d.team || [] }; writeJSON('expo_events_v1', evCache); }
+  catch {}
+  fillSetEvent(); renderHeader();
+}
+function fillSetEvent(){
+  const sel = $('#setEventSel'), evs = evCache.events, cur = settings.event;
+  const known = evs.some(e => e.name === cur);
+  sel.innerHTML = (evs.length ? '' : '<option value="">— no events yet: type one below —</option>') +
+    evs.map(e => `<option value="${esc(e.name)}">${esc(e.name)}${e.start ? ' · ' + esc(e.start.slice(5).split('-').reverse().join('/')) : ''}${e.city ? ' · ' + esc(e.city) : ''}</option>`).join('') +
+    '<option value="__other">✏ Other — type a name</option>';
+  if (known) sel.value = cur; else if (cur || !evs.length) sel.value = '__other'; else sel.value = evs[0].name;
+  $('#setEvent').hidden = sel.value !== '__other';
+  if (!known) $('#setEvent').value = cur || '';
+  $('#addEvBox').hidden = !settings.adminKey;
+}
+$('#setEventSel').addEventListener('change', () => { $('#setEvent').hidden = $('#setEventSel').value !== '__other'; if (!$('#setEvent').hidden) $('#setEvent').focus(); });
+$('#neAdd').addEventListener('click', async () => {
+  const name = $('#neName').value.trim(); if (!name){ toast('Enter the event name'); return; }
+  try {
+    const d = await api('addEvent', { name, start: $('#neStart').value, end: $('#neEnd').value, city: $('#neCity').value.trim() }, { admin: true });
+    evCache.events = d.events; writeJSON('expo_events_v1', evCache);
+    settings.event = name; writeJSON(LS_SET, settings); fillSetEvent(); renderHeader();
+    ['#neName', '#neStart', '#neEnd', '#neCity'].forEach(id => $(id).value = ''); $('#addEvBox').open = false;
+    toast('✓ Event added — team phones see it after their next refresh');
+  } catch(e){ toast(e.message); }
+});
 function renderHeader(){
-  const pend = leads.filter(l => !l.synced).length;
+  const pend = leads.filter(l => !l.synced || l.editPending).length;
   const p = $('#hdrPend'); p.textContent = pend + ' to sync'; p.style.display = pend ? 'inline-block' : 'none';
   const n = $('#hdrNet');
   if (syncing){ n.className = 'pill sync'; n.textContent = 'Syncing…'; }
   else if (navigator.onLine){ n.className = 'pill on'; n.textContent = 'Online'; }
   else { n.className = 'pill off'; n.textContent = 'Offline'; }
-  $('#hdrEvent').textContent = settings.event ? settings.event + (settings.capturedBy ? ' · ' + settings.capturedBy : '') : 'Set event name in Settings';
+  const day = dayLabel();
+  $('#hdrEvent').textContent = settings.event ? settings.event + (day ? ' · ' + day : '') + (settings.capturedBy ? ' · ' + settings.capturedBy : '') : 'Set event name in Settings';
 }
 
 // ---------- Server API ----------
@@ -482,8 +550,10 @@ async function api(action, payload = {}, opt = {}){
   try {
     const body = Object.assign({ action, key: settings.syncKey }, opt.admin ? { adminKey: settings.adminKey } : {}, payload);
     const res = await fetch(settings.scriptUrl, { method:'POST', body: JSON.stringify(body), signal: ctrl.signal });
-    const d = await res.json();
+    const txt = await res.text();
+    let d; try { d = JSON.parse(txt); } catch { throw new Error('The URL in Settings is not the Apps Script web app (check it ends in /exec and access is "Anyone")'); }
     if (!d.ok) throw new Error(d.error || 'Server error');
+    if (action !== 'sync' && action !== 'extract' && d.synced && !('admin' in d) && !d.leads && !d.events) throw new Error('Your Apps Script URL points to an old version of the script (no CRM). In Settings, paste the NEW web app URL from the new sheet ▸ Deploy ▸ Manage deployments.');
     return d;
   } catch(e){ if (e.name === 'AbortError') throw new Error('Timed out — slow network'); throw e; }
   finally { clearTimeout(to); }
@@ -509,6 +579,8 @@ $('#leadForm').addEventListener('submit', async e => {
     nextFollowUp: v('nextFollowUp')
   };
   if (scan.busy){ toast('Wait — AI is still reading the card'); return; }
+  rec.eventDay = dayLabel();
+  if (editingId) return saveEdit(rec);
   const cardOnly = !!scan.photo;
   if (!cardOnly){
     if (!rec.name){ toast('Enter the name (or scan the card)'); f.elements.name.focus(); return; }
@@ -533,11 +605,49 @@ $('#leadForm').addEventListener('submit', async e => {
   renderHeader(); sync(false);
 });
 
+// ---------- Edit a saved lead ----------
+const EDIT_KEYS = ['name','company','designation','phone','email','city','industry','products','priority','followUp','notes','consentEmail','consentWA','nextFollowUp'];
+function setChips(grp, values){
+  const want = String(values || '').split(';').map(x => x.trim()).filter(Boolean);
+  $$(`.chips[data-group="${grp}"] .chip`).forEach(c => c.classList.toggle('sel', want.includes(c.textContent.trim())));
+}
+function startEdit(id){
+  const l = leads.find(x => x.id === id); if (!l) return;
+  show('new'); clearScan();
+  const f = $('#leadForm'); f.reset();
+  ['name','company','designation','phone','email','city','notes','nextFollowUp'].forEach(k => f.elements[k].value = l[k] || '');
+  setChips('industry', l.industry); setChips('products', l.products); setChips('priority', l.priority); setChips('followUp', l.followUp);
+  f.elements.consentEmail.checked = l.consentEmail !== 'No'; f.elements.consentWA.checked = l.consentWA !== 'No';
+  editingId = id;
+  $('#editName').textContent = l.name || 'business card'; $('#editBanner').classList.add('show');
+  $('#scanCard').hidden = true; $('#btnSave').textContent = '💾 Save changes';
+}
+function exitEdit(){
+  editingId = null; $('#leadForm').reset(); $$('#leadForm .chip.sel').forEach(c => c.classList.remove('sel'));
+  $('#editBanner').classList.remove('show'); $('#scanCard').hidden = false; $('#btnSave').textContent = '💾 Save lead';
+}
+$('#editCancel').addEventListener('click', () => { exitEdit(); show('leads'); });
+function saveEdit(rec){
+  const l = leads.find(x => x.id === editingId); if (!l){ exitEdit(); return; }
+  if (rec.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rec.email)){ toast('Email looks wrong'); return; }
+  const changes = {};
+  EDIT_KEYS.forEach(k => { if (String(rec[k] ?? '') !== String(l[k] ?? '')) { changes[k] = rec[k]; l[k] = rec[k]; } });
+  if (!Object.keys(changes).length){ toast('No changes'); exitEdit(); show('leads'); return; }
+  if (l.synced){ l.editChanges = Object.assign(l.editChanges || {}, changes); l.editPending = true; }
+  saveLeads(); exitEdit(); show('leads');
+  toast(l.synced ? (navigator.onLine ? '✓ Changes saved — updating the sheet…' : '✓ Changes saved — sheet updates when online') : '✓ Changes saved');
+  renderHeader(); sync(false);
+}
+function applyServerEdit(lead){        // keep this phone's copy in step after a CRM edit
+  const l = leads.find(x => x.id === lead.id); if (!l) return;
+  EDIT_KEYS.forEach(k => { if (lead[k] !== undefined) l[k] = lead[k]; }); saveLeads();
+}
+
 // ---------- Sync to Google Sheet ----------
 const toRow = l => { const o = {}; FIELDS.forEach(([k]) => o[k] = l[k] ?? ''); return o; };
 async function sync(manual){
-  const pending = leads.filter(l => !l.synced);
-  if (!pending.length){ if (manual) toast('Everything is already synced ✓'); return; }
+  const pending = leads.filter(l => !l.synced), edits = () => leads.filter(l => l.synced && l.editPending);
+  if (!pending.length && !edits().length){ if (manual) toast('Everything is already synced ✓'); return; }
   if (!settings.scriptUrl){ if (manual) toast('Add the Google Sheet link in Settings first'); return; }
   if (!navigator.onLine){ if (manual) toast('No internet — leads are safe, will sync later'); return; }
   if (syncing) return;
@@ -547,7 +657,7 @@ async function sync(manual){
     for (let i = 0; i < pending.length; i += BATCH){
       const records = [];
       for (const l of pending.slice(i, i + BATCH)){
-        const r = toRow(l); r.needAI = !!l.needAI;
+        const r = toRow(l); r.needAI = !!l.needAI; r.repPhone = settings.repPhone || '';
         if (l.hasPhoto && !l.cardPhoto){ try { const b = await photoDB.get(l.id); if (b) r.photoData = await blobToB64(b); } catch {} }
         records.push(r);
       }
@@ -564,8 +674,13 @@ async function sync(manual){
       });
       saveLeads();
     }
+    for (const l of edits()){
+      try { await api('updateLead', { id: l.id, changes: l.editChanges || {}, by: settings.capturedBy }); }
+      catch(e){ if (!/not found/i.test(e.message)) throw e; }
+      l.editPending = false; delete l.editChanges; saveLeads(); done++;
+    }
     lastSyncAt = stamp(); localStorage.setItem('expo_last_sync', lastSyncAt); lastError = '';
-    if (manual || done) toast(`✓ ${done} lead${done === 1 ? '' : 's'} synced to Google Sheet`);
+    if (manual || done) toast(`✓ ${done} update${done === 1 ? '' : 's'} synced to Google Sheet`);
   } catch(err){
     lastError = err.message || String(err);
     if (manual) toast('Sync failed: ' + lastError);
@@ -594,7 +709,7 @@ function renderList(){
       <div class="top">
         <div class="who"><div class="nm">${l.name ? esc(l.name) : '📇 Business card'}</div><div class="co">${l.company ? esc(l.company) : (l.synced ? esc(l.aiStatus || '') : 'Details will be read by AI on sync')}${l.city ? ' · ' + esc(l.city) : ''}</div></div>
         ${l.priority ? `<span class="badge b-${l.priority.toLowerCase()}">${esc(l.priority)}</span>` : ''}
-        <span class="badge ${l.synced ? 'b-ok' : 'b-pend'}">${l.synced ? '✓ Synced' : '⏳ Pending'}</span>
+        <span class="badge ${l.synced && !l.editPending ? 'b-ok' : 'b-pend'}">${!l.synced ? '⏳ Pending' : l.editPending ? '✏ Edit pending' : '✓ Synced'}</span>
       </div>
       <div class="meta">${esc(l.capturedAt)}${l.phone ? ' · ' + esc(l.phone) : ''}${l.source && l.source !== 'Manual' ? ' · ' + esc(l.source) : ''}</div>
       <div class="det">
@@ -608,11 +723,13 @@ function renderList(){
         ${l.aiStatus ? `<div><b>AI:</b> ${esc(l.aiStatus)}</div>` : ''}
         <div><b>Event:</b> ${esc(l.event || '—')} · <b>By:</b> ${esc(l.capturedBy || '—')} · <b>Opt-in:</b> ✉ ${esc(l.consentEmail || 'Yes')} 💬 ${esc(l.consentWA || 'Yes')}</div>
         ${l.hasPhoto ? `<div class="ph" data-id="${esc(l.id)}"></div>` : ''}
+        <button class="btn sm sec" data-edit="${esc(l.id)}" style="margin-top:8px">✏ Edit</button>
       </div>
     </div>`).join('');
 }
 $('#search').addEventListener('input', renderList);
 $('#list').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-edit]'); if (ed){ startEdit(ed.dataset.edit); return; }
   const c = e.target.closest('.lead'); if (!c) return;
   c.classList.toggle('open');
   const ph = c.querySelector('.ph');
@@ -637,7 +754,8 @@ function download(blob, name){ const a = document.createElement('a'); a.href = U
 
 // ---------- Settings ----------
 function renderSettings(){
-  $('#setEvent').value = settings.event; $('#setBy').value = settings.capturedBy;
+  fillSetEvent(); if (navigator.onLine && settings.scriptUrl) loadEventList();
+  $('#setBy').value = settings.capturedBy; $('#setPhone').value = settings.repPhone || '';
   $('#setUrl').value = settings.scriptUrl; $('#setKey').value = settings.syncKey; $('#setAdmin').value = settings.adminKey || '';
   $('#setWA').value = settings.waApp || 'business';
   let kb = 0; try { kb = Math.round((localStorage.getItem(LS_LEADS) || '').length / 1024); } catch {}
@@ -645,9 +763,11 @@ function renderSettings(){
   $('#storeInfo').innerHTML = `Leads on this phone: <b>${leads.length}</b> (${pend} not synced) · ${kb} KB<br>Card photos: <b>${leads.filter(l => l.hasPhoto).length}</b> · Device ID: <b>${esc(settings.device)}</b>`;
 }
 $('#btnSaveSet').addEventListener('click', () => {
-  settings.event = $('#setEvent').value.trim(); settings.capturedBy = $('#setBy').value.trim();
+  settings.event = $('#setEventSel').value === '__other' || !$('#setEventSel').value ? $('#setEvent').value.trim() : $('#setEventSel').value;
+  settings.capturedBy = $('#setBy').value.trim(); settings.repPhone = $('#setPhone').value.trim();
   settings.scriptUrl = $('#setUrl').value.trim(); settings.syncKey = $('#setKey').value.trim();
   settings.adminKey = $('#setAdmin').value.trim(); settings.waApp = $('#setWA').value;
+  if (/_|day\s*\d/i.test(settings.event) && $('#setEventSel').value === '__other') toast('Tip: no need to add your name or the day to the event name — the app records both automatically', 4500);
   if (settings.scriptUrl && !/^https:\/\/script\.google(usercontent)?\.com\//.test(settings.scriptUrl) && !/127\.0\.0\.1|localhost/.test(settings.scriptUrl)) toast('URL should start with https://script.google.com/');
   else toast('Settings saved');
   writeJSON(LS_SET, settings); renderHeader(); sync(false);
@@ -812,27 +932,35 @@ function handleQR(raw){
 
 // ======================= CRM =======================
 let crm = { leads: [], filter: 'all', loadedAt: '', events: [] };
-const stageBadge = s => `<span class="badge b-stage">${esc(s || 'New')}</span>`;
+const stageBadge = s => `<span class="badge b-stage ${s === 'Replied' ? 'b-Replied' : ''}">${esc(s || 'New')}</span>`;
 async function loadCRM(force){
   if (!settings.scriptUrl){ $('#crmInfo').innerHTML = '<span class="err">Add the Apps Script URL in Settings.</span>'; return; }
   const cached = readJSON(LS_CRM, null);
-  if (!force && cached && !crm.leads.length){ crm.leads = cached.leads; crm.loadedAt = cached.at; renderCRM(); }
+  if (!force && cached && Array.isArray(cached.leads) && !crm.leads.length){ crm.leads = cached.leads; crm.loadedAt = cached.at; renderCRM(); }
   try {
-    if (!crm.events.length || force){ const ev = await api('events'); crm.events = ev.events; fillEventSelect($('#crmEvent'), true); }
+    if (!crm.events.length || force){ const ev = await api('events'); crm.events = ev.events || []; fillEventSelect($('#crmEvent'), true); }
     $('#crmInfo').textContent = 'Loading…';
     const d = await api('listLeads', { event: $('#crmEvent').value });
-    crm.leads = d.leads; crm.loadedAt = stamp();
+    crm.leads = d.leads || []; crm.loadedAt = stamp();
     try { localStorage.setItem(LS_CRM, JSON.stringify({ leads: crm.leads, at: crm.loadedAt })); } catch {}
     renderCRM();
+    if (!force) checkRepliesNow(false);
   } catch(e){ $('#crmInfo').innerHTML = (crm.leads.length ? 'Showing saved copy from ' + esc(crm.loadedAt) + ' · ' : '') + `<span class="err">${esc(e.message)}</span>`; }
 }
 function fillEventSelect(sel, withAll){
-  const cur = sel.value || settings.event;
+  const cur = sel.dataset.touched ? sel.value : (sel.value || settings.event);
   sel.innerHTML = (withAll ? '<option value="">All events</option>' : '') + crm.events.map(e => `<option value="${esc(e.name)}">${esc(e.name)} (${e.leads})</option>`).join('');
   if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
 }
-$('#crmEvent').addEventListener('change', () => loadCRM());
-$('#crmRefresh').addEventListener('click', () => loadCRM(true));
+$('#crmEvent').addEventListener('change', () => { $('#crmEvent').dataset.touched = '1'; loadCRM(); });
+$('#crmRefresh').addEventListener('click', async () => { await loadCRM(true); checkRepliesNow(true); });
+let lastReplyCheck = 0;
+async function checkRepliesNow(manual){
+  if (!manual && Date.now() - lastReplyCheck < 5 * 60000) return;
+  lastReplyCheck = Date.now();
+  try { const d = await api('checkReplies', {}, { timeout: 90000 }); if (d.replies){ toast(`💬 ${d.replies} new repl${d.replies === 1 ? 'y' : 'ies'} — moved to Replied`); await loadCRM(); } else if (manual) toast('No new replies'); }
+  catch(e){ if (manual) toast('Reply check: ' + e.message); }
+}
 $('#crmSearch').addEventListener('input', renderCRM);
 $('#crmFilters').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#crmFilters .chip').forEach(x => x.classList.toggle('sel', x === c)); crm.filter = c.dataset.f; renderCRM(); });
 
@@ -885,8 +1013,11 @@ function renderLead(){
       <div class="kv">${esc(l.designation)}${l.designation ? ' · ' : ''}<b>${esc(l.company)}</b>${l.city ? ' · ' + esc(l.city) : ''}</div>
       <div class="kv" style="margin-top:6px">${esc(l.phone)}${l.email ? ' · ' + esc(l.email) : ''}</div>
       ${l.companySize || l.companyIndustry ? `<div class="kv">🏢 ${esc(l.companySize ? l.companySize + ' employees' : '')} ${esc(l.companyIndustry)}</div>` : ''}
-      <div class="kv" style="margin-top:6px">📍 ${esc(l.event)} · ${esc(l.capturedAt)} · by ${esc(l.capturedBy)}${l.source ? ' · ' + esc(l.source) : ''}</div>
+      <div class="kv" style="margin-top:6px">📍 ${esc(l.event)}${l.eventDay ? ' · ' + esc(l.eventDay) : ''} · ${esc(l.capturedAt)} · by ${esc(l.capturedBy)}${l.source ? ' · ' + esc(l.source) : ''}</div>
       ${l.duplicateOf ? `<div class="err">Possible duplicate of ${esc(l.duplicateOf)}</div>` : ''}
+      ${l.repliedAt ? `<div class="reply">💬 <b>Replied ${esc(l.repliedAt.slice(0, 16))}</b>${l.replyText ? '<br>' + esc(l.replyText) : ''}</div>` : ''}
+      <button class="btn sm sec" id="lpEditBtn" style="margin-top:10px">✏ Edit details</button>
+      <div id="lpEdit"></div>
     </div>
     <div class="actions">
       <a href="${ph ? 'tel:+' + (ph.length === 10 ? '91' + ph : ph) : '#'}" data-act="call"><span class="ic">📞</span>Call</a>
@@ -921,6 +1052,7 @@ function renderLead(){
     <div class="card"><h2>Activity</h2><div class="timeline">${esc(l.activity || 'No activity yet.').split('\n').reverse().join('\n')}</div></div>`;
   ['#lpStage', '#lpPri'].forEach(id => { const g = $(id); g.dataset.mode = 'single'; bindChips(g); }); $('#lpStage').setAttribute('data-radio', '');
   $('#lpSave').addEventListener('click', saveLead);
+  $('#lpEditBtn').addEventListener('click', editDetails);
   $('#lpAIbtn').addEventListener('click', aiCoach);
 }
 $('#lpBody').addEventListener('click', e => {
@@ -932,8 +1064,40 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'mail') sendMailOne(cur, `Following up from ${cur.event}`, `Dear ${firstName(cur.name)},\n\n`);
   if (act === 'enrich') enrichOne();
 });
+const repSig = () => (settings.capturedBy || '') + (settings.repPhone ? '|' + settings.repPhone : '');
 const firstName = n => { const w = String(n || '').replace(/^(mr|mrs|ms|dr|er)\.?\s+/i, '').trim().split(/\s+/)[0]; return w && w.length > 1 ? w : 'Sir/Madam'; };
 
+function editDetails(){
+  const l = cur, box = $('#lpEdit');
+  if (box.innerHTML){ box.innerHTML = ''; return; }
+  const inp = (k, label, type) => `<label>${label}</label><input data-k="${k}" type="${type || 'text'}" value="${esc(l[k])}">`;
+  const prods = ['Humidity & Temp','CO₂ / Air Quality','Air Velocity / Flow','Dew Point','Moisture in Oil','Calibration','Other'];
+  const evNames = [...new Set(evCache.events.map(e => e.name).concat(crm.events.map(e => e.name)).concat([l.event]).filter(n => n && n !== '(no event)'))];
+  box.innerHTML = `<div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:4px">
+    ${inp('name','Name')}${inp('company','Company')}
+    <div class="row"><div>${inp('designation','Designation')}</div><div>${inp('city','City')}</div></div>
+    ${inp('phone','Mobile','tel')}${inp('email','Email','email')}
+    <div class="row"><div><label>Industry</label><select data-k="industry">${['','Data Centre','HVAC / BMS','Pharma','Industrial','OEM','Other'].map(x => `<option ${x === l.industry ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+    <div><label>Event</label><select data-k="event">${evNames.map(x => `<option ${x === l.event ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
+    <label>Products</label><div class="chips" id="edProds" data-mode="multi">${prods.map(p => `<button type="button" class="chip sm ${String(l.products).includes(p) ? 'sel' : ''}">${esc(p)}</button>`).join('')}</div>
+    <label>Notes</label><textarea data-k="notes">${esc(l.notes)}</textarea>
+    <label class="check"><input type="checkbox" id="edCE" ${l.consentEmail !== 'No' ? 'checked' : ''}> OK to email</label>
+    <label class="check"><input type="checkbox" id="edCW" ${l.consentWA !== 'No' ? 'checked' : ''}> OK to WhatsApp</label>
+    <div class="btns"><button class="btn" id="edSave">Save details</button><button class="btn ghost" id="edCancel">Cancel</button></div></div>`;
+  bindChips($('#edProds'));
+  $('#edCancel').onclick = () => { box.innerHTML = ''; };
+  $('#edSave').onclick = async () => {
+    const ch = {};
+    box.querySelectorAll('[data-k]').forEach(el => { const v = el.value.trim(); if (v !== String(l[el.dataset.k] || '')) ch[el.dataset.k] = v; });
+    const pv = $$('#edProds .chip.sel').map(c => c.textContent.trim()).join('; '); if (pv !== String(l.products || '')) ch.products = pv;
+    const ce = $('#edCE').checked ? 'Yes' : 'No', cw = $('#edCW').checked ? 'Yes' : 'No';
+    if (ce !== (l.consentEmail || 'Yes')) ch.consentEmail = ce; if (cw !== (l.consentWA || 'Yes')) ch.consentWA = cw;
+    if (ch.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ch.email)){ toast('Email looks wrong'); return; }
+    if (!Object.keys(ch).length){ box.innerHTML = ''; return; }
+    try { const d = await api('updateLead', { id: l.id, changes: ch, by: settings.capturedBy }); Object.assign(cur, d.lead); applyServerEdit(d.lead); renderLead(); renderCRM(); toast('✓ Details updated'); }
+    catch(e){ toast('Could not save: ' + e.message); }
+  };
+}
 async function saveLead(){
   const changes = {
     stage: $('#lpStage .sel') ? $('#lpStage .sel').textContent : cur.stage,
@@ -957,7 +1121,7 @@ async function aiCoach(){
       <h4>Email draft</h4><div class="preview"><div class="sub" id="aiES" contenteditable>${esc(a.email_subject)}</div><div id="aiEB" contenteditable>${esc(a.email_body)}</div></div>
       <button class="btn sm" id="aiMailsend" style="margin-top:8px">✉ Open in Gmail</button></div>`;
     $('#aiWAsend').onclick = () => sendWAOne(cur, $('#aiWA').innerText);
-    $('#aiMailsend').onclick = () => sendMailOne(cur, $('#aiES').innerText, $('#aiEB').innerText + '\n\nBest regards,\n' + (settings.capturedBy || ''));
+    $('#aiMailsend').onclick = () => sendMailOne(cur, $('#aiES').innerText, $('#aiEB').innerText + '\n\nBest regards,\n' + (settings.capturedBy || '') + (settings.repPhone ? '\n' + settings.repPhone : '') + '\nE+E Elektronik India Pvt. Ltd.');
   } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 }
 async function enrichOne(){
@@ -983,7 +1147,7 @@ function sendWAOne(l, text){
 function sendMailOne(l, subject, body){
   if (!l.email){ toast('No email address'); return; }
   location.href = 'mailto:' + encodeURIComponent(l.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  setTimeout(() => quickLog('Email opened in Gmail: ' + subject), 800);
+  setTimeout(() => api('logOutreach', { leadId: l.id, channel: 'email', by: settings.capturedBy, text: subject }).then(() => { l.emailsSent = String((+l.emailsSent || 0) + 1); }).catch(() => {}), 800);
 }
 
 // ======================= OUTREACH =======================
@@ -993,11 +1157,28 @@ function openOutreach(){
   $('#outLocked').hidden = isAdmin; $('#outMain').hidden = !isAdmin;
   if (!isAdmin) return;
   api('whoami', {}, { admin: true }).then(d => { out.who = d; if (!d.admin){ $('#outLocked').hidden = false; $('#outMain').hidden = true; $('#outLocked').innerHTML = '🔒 The manager key in Settings is not correct.'; } updateChannelUI(); }).catch(e => toast(e.message));
-  (crm.events.length ? Promise.resolve() : api('events').then(d => { crm.events = d.events; })).then(() => { fillEventSelect($('#outEvent'), false); refreshAudience(); }).catch(e => toast(e.message));
+  api('events').then(d => { crm.events = d.events || []; fillEventPicker(); refreshAudience(); }).catch(e => toast(e.message));
   loadCampaigns();
 }
 ['#fPriority', '#fStatus'].forEach(id => { const g = $(id); bindChips(g); g.addEventListener('chipchange', refreshAudience); });
-['#outEvent', '#fProduct', '#fGrade'].forEach(id => $(id).addEventListener('change', refreshAudience));
+['#fProduct', '#fGrade', '#fDay', '#fRep'].forEach(id => $(id).addEventListener('change', refreshAudience));
+$('#signAs').addEventListener('change', invalidateApproval);
+const selectedEvents = () => $$('#outEvents input:checked').map(i => i.value);
+function fillEventPicker(){
+  const prev = selectedEvents();
+  const def = prev.length ? prev : (crm.events.some(e => e.name === settings.event) ? [settings.event] : crm.events.slice(0, 1).map(e => e.name));
+  $('#outEvents').innerHTML = crm.events.length ? crm.events.map(e => `<label><input type="checkbox" value="${esc(e.name)}" ${def.includes(e.name) ? 'checked' : ''}> ${esc(e.name)}<span class="n">${e.leads}</span></label>`).join('') : '<div class="hint">No leads yet.</div>';
+  fillDayRep();
+}
+function fillDayRep(){
+  const sel = crm.events.filter(e => selectedEvents().includes(e.name)), days = {}, reps = {};
+  sel.forEach(e => { Object.entries(e.days || {}).forEach(([k, v]) => days[k] = (days[k] || 0) + v); Object.entries(e.reps || {}).forEach(([k, v]) => reps[k] = (reps[k] || 0) + v); });
+  const keep = (id, map, all) => { const cur = $(id).value; $(id).innerHTML = `<option value="">${all}</option>` + Object.keys(map).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(k => `<option value="${esc(k)}">${esc(k)} (${map[k]})</option>`).join(''); if (map[cur]) $(id).value = cur; };
+  keep('#fDay', days, 'All days'); keep('#fRep', reps, 'Every rep');
+}
+$('#outEvents').addEventListener('change', () => { fillDayRep(); refreshAudience(); invalidateApproval(); });
+$('#evAll').addEventListener('click', () => { $$('#outEvents input').forEach(i => i.checked = true); fillDayRep(); refreshAudience(); invalidateApproval(); });
+$('#evNone').addEventListener('click', () => { $$('#outEvents input').forEach(i => i.checked = false); fillDayRep(); refreshAudience(); invalidateApproval(); });
 $('#chanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#chanSeg button').forEach(x => x.classList.toggle('sel', x === b)); out.channel = b.dataset.c; updateChannelUI(); refreshAudience(); });
 $('#waModeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#waModeSeg button').forEach(x => x.classList.toggle('sel', x === b)); out.waMode = b.dataset.m; updateChannelUI(); });
 function updateChannelUI(){
@@ -1014,17 +1195,31 @@ function updateChannelUI(){
     if (!cloudOK) $('#waModeHint').innerHTML += '<br><i>Cloud API not configured in Code.gs — see setup guide.</i>';
   }
   $('#cloudBox').hidden = email || out.waMode !== 'cloud';
+  $('#gapBox').hidden = !(out.who && out.who.spaced) || (!email && out.waMode !== 'cloud');
+  gapInfo();
   $('#btnSend').textContent = email ? '🚀 Approve & send emails' : out.waMode === 'cloud' ? '🚀 Approve & send WhatsApp' : '💬 Approve & start WhatsApp sending';
 }
-const outFilter = () => ({ priority: ($('#fPriority .sel') || {}).dataset?.v || '', status: ($('#fStatus .sel') || {}).dataset?.v || '', product: $('#fProduct').value, grade: $('#fGrade').value });
+const outFilter = () => ({ priority: ($('#fPriority .sel') || {}).dataset?.v || '', status: ($('#fStatus .sel') || {}).dataset?.v || '', product: $('#fProduct').value, grade: $('#fGrade').value, day: $('#fDay').value, rep: $('#fRep').value });
+const evSel = () => ({ events: selectedEvents(), signAs: $('#signAs').value });
+function gapInfo(){
+  const n = parseInt($('#audCount').textContent, 10) || 0, g = +$('#msgGap').value;
+  const w = out.who && out.who.sendWindow ? out.who.sendWindow : '9:00–19:00, Mon–Sat';
+  if (!g){ $('#gapInfo').innerHTML = `All ${n} go out within minutes (only during sending hours: ${esc(w)}).`; return; }
+  const mins = n * g, h = Math.floor(mins / 60), m = mins % 60;
+  $('#gapInfo').innerHTML = `≈ <b>${h ? h + ' h ' : ''}${m} min</b> of sending for ${n} leads, one every ~${g} min (randomised ±15%). ` +
+    `Sends only ${esc(w)} — outside those hours it pauses and continues automatically. You can close the app.`;
+}
+$('#msgGap').addEventListener('change', gapInfo);
 function refreshAudience(){
   clearTimeout(out.audTimer);
   out.audTimer = setTimeout(async () => {
     $('#audCount').textContent = '…';
     try {
-      const d = await api('audience', { event: $('#outEvent').value, channel: out.channel, filter: outFilter() }, { admin: true });
-      $('#audCount').textContent = d.count;
+      const d = await api('audience', Object.assign(evSel(), { channel: out.channel, filter: outFilter() }), { admin: true });
+      $('#audCount').textContent = d.count; gapInfo();
+      const be = Object.entries(d.byEvent || {});
       $('#audNote').innerHTML = out.channel === 'email' ? `· from <b>${esc(d.sender)}</b> · ${d.emailQuota} emails left today${d.count > d.emailQuota ? ' <span class="err">(the rest will go tomorrow automatically)</span>' : ''}` : '';
+      if (be.length > 1) $('#audNote').innerHTML += '<br>' + be.map(([k, v]) => esc(k) + ': <b>' + v + '</b>').join(' · ');
     } catch(e){ $('#audCount').textContent = '–'; $('#audNote').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
   }, 250);
 }
@@ -1042,7 +1237,7 @@ $('#approveChk').addEventListener('change', () => { $('#btnSend').disabled = !$(
 $('#btnDraft').addEventListener('click', async () => {
   const b = $('#btnDraft'); b.disabled = true; b.textContent = '✨ Writing…';
   try {
-    const d = await api('aiDraft', { channel: out.channel === 'email' ? 'email' : 'wa', event: $('#outEvent').value, filter: outFilter(),
+    const d = await api('aiDraft', { channel: out.channel === 'email' ? 'email' : 'wa', events: selectedEvents(), filter: outFilter(),
       goal: $('#aiGoal').value, tone: $('#aiTone').value, lang: $('#aiLang').value, extra: $('#aiExtra').value }, { admin: true, timeout: 60000 });
     if (out.channel === 'email') $('#msgSubject').value = d.draft.subject;
     $('#msgBody').value = d.draft.body; invalidateApproval(); $('#previewBox').innerHTML = '';
@@ -1054,29 +1249,34 @@ $('#btnPreview').addEventListener('click', async () => {
   if (!$('#msgBody').value.trim() && !(out.channel === 'wa' && out.waMode === 'cloud')){ toast('Write or generate the message first'); return; }
   const box = $('#previewBox'); box.innerHTML = '<div class="hint">Loading…</div>';
   try {
-    const d = await api('audience', { event: $('#outEvent').value, channel: out.channel, filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, repName: settings.capturedBy }, { admin: true });
-    box.innerHTML = d.sample.length ? d.sample.map(s => `<div class="preview"><div class="to">To: ${esc(s.name)} · ${esc(s.to)}</div>${out.channel === 'email' ? `<div class="sub">${esc(s.subject)}</div>` : ''}${esc(s.body)}</div>`).join('') +
+    const d = await api('audience', Object.assign(evSel(), { channel: out.channel, filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, repName: repSig() }), { admin: true });
+    box.innerHTML = d.sample.length ? d.sample.map(s => `<div class="preview"><div class="to">To: ${esc(s.name)} · ${esc(s.to)} · ${esc(s.event || '')}</div>${out.channel === 'email' ? `<div class="sub">${esc(s.subject)}</div>` : ''}${esc(s.body)}</div>`).join('') +
       (out.channel === 'email' ? '<p class="hint">Your signature and an unsubscribe link are added automatically.' + ($('#msgPersonal').checked ? ' AI will also personalise each one using the visit notes.' : '') + '</p>' : '')
       : '<div class="hint">No leads match this audience.</div>';
   } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 });
 $('#btnTest').addEventListener('click', async () => {
-  try { const d = await api('testEmail', { event: $('#outEvent').value, filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, repName: settings.capturedBy }, { admin: true, timeout: 60000 });
+  try { const d = await api('testEmail', Object.assign(evSel(), { filter: outFilter(), subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, repName: repSig() }), { admin: true, timeout: 60000 });
         toast('✓ Test email sent to ' + d.sentTo); } catch(e){ toast('Test failed: ' + e.message); }
 });
 $('#btnSend').addEventListener('click', async () => {
   const n = $('#audCount').textContent;
   if (out.channel === 'wa' && out.waMode === 'app') return startWAQueue();
   const what = out.channel === 'email' ? `email “${$('#msgSubject').value}”` : `WhatsApp template “${$('#waTemplate').value}”`;
-  if (!confirm(`Send ${what} to ${n} leads from ${$('#outEvent').value}?\n\nThis cannot be undone.`)) return;
+  if (!selectedEvents().length && !confirm('No event is ticked — this will go to matching leads from ALL events. Continue?')) return;
+  if (!confirm(`Send ${what} to ${n} leads from ${selectedEvents().join(', ') || 'all events'}?\n\nThis cannot be undone.`)) return;
   const b = $('#btnSend'); b.disabled = true; b.textContent = 'Sending…';
   $('#sendInfo').textContent = 'Starting campaign — the first batch is going out now…';
   try {
-    const d = await api('startCampaign', { channel: out.channel === 'email' ? 'email' : 'wa_cloud', event: $('#outEvent').value, filter: outFilter(),
-      subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, by: settings.capturedBy, repName: settings.capturedBy,
-      waTemplate: $('#waTemplate').value.trim(), waLang: $('#waLang').value.trim(), waParams: $('#waParams').value.split(',').map(s => s.trim()).filter(Boolean) },
+    const d = await api('startCampaign', { channel: out.channel === 'email' ? 'email' : 'wa_cloud', events: selectedEvents(), signAs: $('#signAs').value, filter: outFilter(),
+      subject: $('#msgSubject').value, body: $('#msgBody').value, personalise: $('#msgPersonal').checked, by: settings.capturedBy, repName: repSig(),
+      waTemplate: $('#waTemplate').value.trim(), waLang: $('#waLang').value.trim(), waParams: $('#waParams').value.split(',').map(s => s.trim()).filter(Boolean), gapMin: out.who && out.who.spaced ? +$('#msgGap').value : 0 },
       { admin: true, timeout: 150000 });
-    $('#sendInfo').innerHTML = `✓ Campaign started: <b>${d.campaign ? d.campaign.sent : 0}</b> of ${d.total} sent so far. The rest continue automatically in the background — you can close the app.`;
+    const sentNow = d.campaign ? +d.campaign.sent : 0;
+    $('#sendInfo').innerHTML = sentNow >= d.total ? `✓ All <b>${d.total}</b> sent. Replies will show up in CRM ▸ 💬 Replied.`
+      : `✓ Campaign started: <b>${sentNow}</b> of ${d.total} sent so far. ` +
+        (out.who && out.who.spaced && +$('#msgGap').value ? `The rest go one every ~${$('#msgGap').value} min` : 'The rest continue') +
+        ' automatically from Google’s servers — you can close the app or switch off the phone.';
     $('#approveChk').checked = false; loadCampaigns(); pollCampaigns();
   } catch(e){ $('#sendInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
   finally { b.textContent = out.channel === 'email' ? '🚀 Approve & send emails' : '🚀 Approve & send WhatsApp'; b.disabled = !$('#approveChk').checked; }
@@ -1088,7 +1288,9 @@ async function loadCampaigns(){
     const d = await api('campaigns', {}, { admin: true });
     $('#campList').innerHTML = d.campaigns.length ? d.campaigns.map(c => {
       const pct = c.total ? Math.round((+c.sent + +c.failed) / c.total * 100) : 0;
-      const wait = /^WAIT/.test(c.error || '') ? ' · daily email limit reached, resumes automatically' : '';
+      const wait = c.status !== 'sending' ? '' : c.error === 'WAIT_WINDOW' ? ' · ⏸ outside sending hours, resumes automatically'
+        : /^WAIT /.test(c.error || '') ? ' · daily email limit reached, resumes automatically'
+        : c.nextAt ? ' · next at ' + esc(String(c.nextAt).slice(11, 16)) + (+c.gapMin ? ' (every ~' + c.gapMin + ' min)' : '') : '';
       return `<div class="camp"><div class="r"><b>${c.channel === 'email' ? '✉' : '💬'} ${esc(c.subject || c.body.slice(0, 40) || JSON.parse(c.template || '{}').name || c.id)}</b>
         <span class="badge ${c.status === 'done' ? 'b-ok' : c.status === 'sending' ? 'b-pend' : 'b-red'}">${esc(c.status)}</span></div>
         <div class="hint">${esc(c.event)} · ${esc(String(c.created).slice(0, 16))} · by ${esc(c.by)}</div>
@@ -1107,13 +1309,13 @@ $('#campList').addEventListener('click', async e => {
 $('#btnEnrichAll').addEventListener('click', async () => {
   if (!confirm('Enrich all not-yet-enriched leads of this event with Apollo? This uses Apollo credits.')) return;
   $('#apolloOut').textContent = 'Working… (up to 4 minutes)';
-  try { const d = await api('enrichEvent', { event: $('#outEvent').value }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.processed} processed, ${d.matched} matched${d.remaining ? ', ' + d.remaining + ' remaining — tap again' : ''}.`; }
+  try { const d = await api('enrichEvent', { events: selectedEvents() }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.processed} processed, ${d.matched} matched${d.remaining ? ', ' + d.remaining + ' remaining — tap again' : ''}.`; }
   catch(e){ $('#apolloOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 });
 $('#btnPushApollo').addEventListener('click', async () => {
   if (!confirm('Create Apollo contacts for all leads of this event (labelled with the event name)?')) return;
   $('#apolloOut').textContent = 'Pushing…';
-  try { const d = await api('pushApollo', { event: $('#outEvent').value }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.created} contacts created in Apollo${d.failed ? ', ' + d.failed + ' failed: ' + d.errors.join('; ') : ''}.`; }
+  try { const d = await api('pushApollo', { events: selectedEvents() }, { admin: true, timeout: 300000 }); $('#apolloOut').textContent = `✓ ${d.created} contacts created in Apollo${d.failed ? ', ' + d.failed + ' failed: ' + d.errors.join('; ') : ''}.`; }
   catch(e){ $('#apolloOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 });
 
@@ -1122,7 +1324,7 @@ const waq = { list: [], i: 0, sent: 0 };
 async function startWAQueue(){
   if (!$('#msgBody').value.trim()){ toast('Write the WhatsApp message first'); return; }
   try {
-    const d = await api('waList', { event: $('#outEvent').value, filter: outFilter(), body: $('#msgBody').value, repName: settings.capturedBy }, { admin: true });
+    const d = await api('waList', Object.assign(evSel(), { filter: outFilter(), body: $('#msgBody').value, repName: repSig() }), { admin: true });
     if (!d.list.length){ toast('No leads with a mobile number in this audience'); return; }
     Object.assign(waq, { list: d.list, i: 0, sent: 0 });
     $('#waPanel').classList.add('show'); history.pushState({ p: 'wa' }, ''); renderWA();
@@ -1154,6 +1356,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 try { localStorage.removeItem('expo_ocr_ready'); } catch {}
 
 renderHeader();
+if (navigator.onLine && settings.scriptUrl) loadEventList();
 if (!settings.event || !settings.scriptUrl) setTimeout(() => toast('Tip: fill in Settings before the show starts'), 600);
 sync(false);
 })();
