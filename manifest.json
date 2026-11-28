@@ -1,24 +1,16 @@
 {
   "name": "E+E Lead Hub",
-  "short_name": "Lead Hub",
+  "short_name": "E+E Lead Hub",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f3f5f2",
-  "theme_color": "#0b5d4b",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "icon-ee-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-ee-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-ee-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
