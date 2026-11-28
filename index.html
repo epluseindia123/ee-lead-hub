@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-ee-192.png">
 <title>E+E Lead Hub</title>
 <style>
   :root{
@@ -204,6 +204,80 @@
   .vm-dot{width:18px;height:18px;background:#d93025;border-radius:50%;margin:0 auto 8px;animation:pulse 1s infinite}
   @keyframes pulse{50%{opacity:.3}} .vm-t{font-size:30px;font-weight:700}
   .badge.ec-valid{background:var(--green-bg);color:var(--green)} .badge.ec-invalid{background:var(--red-bg);color:var(--red)} .badge.ec-risky,.badge.ec-unknown{background:var(--amber-bg);color:var(--amber)}
+  /* v11 header, drawer, splash */
+  header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+  header .title{text-align:center} header .hright{display:flex;gap:6px;align-items:center}
+  .hbtn.menu{font-size:20px}
+  .drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:44;display:none} .drawer-bg.show{display:block}
+  .drawer{position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);background:#fff;z-index:45;transform:translateX(-105%);transition:transform .2s;display:flex;flex-direction:column;overflow:auto;box-shadow:2px 0 14px rgba(0,0,0,.15)}
+  .drawer.show{transform:none}
+  .dr-head{display:flex;gap:12px;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 16px 14px;border-bottom:3px solid var(--brand-2)}
+  .dr-head img{height:34px} .dr-head b{display:block} .dr-head span{font-size:13px;color:var(--muted)}
+  .drawer .tools{padding:10px;gap:6px} .drawer .tools button{border:0;border-bottom:1px solid var(--line);padding:11px 8px}
+  .drawer .tools .dr-out b{color:var(--red)}
+  .dr-foot{margin-top:auto;padding:14px;font-size:12px;color:var(--muted);text-align:center}
+  .splash{position:fixed;inset:0;background:#fff;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s}
+  .splash img{width:min(52vw,260px)} .splash .sp-name{margin-top:18px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .splash.hide{opacity:0;pointer-events:none}
+  .lg-logo{width:150px;display:block;margin-bottom:10px}
+  .bulkbar{position:sticky;top:64px;z-index:4;background:#fff;border:1px solid var(--brand-2);padding:8px;display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .bulkbar.show{display:flex} .bulkbar select{width:auto;padding:8px}
+  table.crmt{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+  table.crmt th{position:sticky;top:64px;background:var(--brand-3);text-align:left;padding:8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+  table.crmt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top} table.crmt tr:hover td{background:#fafcf8} table.crmt tr{cursor:pointer}
+  table.crmt td.ck,table.crmt th.ck{width:34px;cursor:default}
+  #crmTable{display:none}
+  .desk-nav,.desk-only{display:none !important}
+  .dash-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .dash-kpis div{background:#fff;border:1px solid var(--line);padding:12px} .dash-kpis b{display:block;font-size:26px} .dash-kpis span{font-size:12px;color:var(--muted)}
+  .hbar{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+  .hbar i{display:block;height:18px;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px} .hbar b{text-align:right;font-weight:600}
+  .colchart{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid var(--line);padding-top:16px;position:relative}
+  .colchart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default}
+  .colchart .c i{display:block;width:min(100%,24px);background:var(--brand);border-radius:4px 4px 0 0;min-height:2px}
+  .colchart .c small{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+  .colchart .c:hover i{background:var(--brand-dark)}
+  .ctip{position:fixed;z-index:80;background:#494A49;color:#fff;font-size:12px;padding:6px 9px;pointer-events:none}
+  .board{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+  .bcol{flex:1 0 165px;background:#eef1ee;padding:8px;min-height:200px} .bcol h3{font-size:13px;margin:2px 0 8px;display:flex;justify-content:space-between}
+  .bcol.over{outline:2px dashed var(--brand-2)}
+  .bcard{background:#fff;border:1px solid var(--line);padding:8px;margin-bottom:6px;cursor:grab;font-size:13px} .bcard b{display:block;font-size:14px}
+  .bcard.dragging{opacity:.4}
+  .ed-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .ed-list{max-height:420px;overflow:auto} .ed-list .r{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+  .ed-list .r.on{background:var(--brand-3)} .ed-list .r .w{flex:1;min-width:0} .ed-list .r.x .w{opacity:.45;text-decoration:line-through}
+  .dupg{border:1px solid var(--line);background:#fff;padding:10px;margin-bottom:10px}
+  .dupg label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:6px 0} .dupg input{width:20px;height:20px;flex:none}
+  table.imp{border-collapse:collapse;font-size:12px;width:100%} table.imp td,table.imp th{border:1px solid var(--line);padding:4px 6px;white-space:nowrap}
+  .mapr{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:4px 0;font-size:14px} .mapr select{padding:8px}
+  /* ---- desktop / laptop ---- */
+  @media (min-width:1000px){
+    body{padding-left:230px}
+    header{padding-left:16px;padding-right:20px}
+    header .hbtn.menu{visibility:hidden}
+    main{max-width:1240px;padding:20px 24px 40px}
+    nav{top:0;bottom:0;left:0;right:auto;width:230px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding-top:72px;z-index:6}
+    nav button{flex:none;display:flex;gap:12px;align-items:center;padding:13px 20px;font-size:15px;text-align:left}
+    nav button .ic{display:inline;font-size:18px}
+    nav button.active{box-shadow:inset 4px 0 0 var(--brand-2);background:var(--brand-3)}
+    nav::before{content:'';display:block;position:absolute;top:14px;left:20px;width:110px;height:44px;background:url(logo-mark.png) left center/contain no-repeat}
+    .drawer{max-height:calc(100vh - 400px)}
+    .drawer{transform:none;top:auto;bottom:0;left:0;width:230px;height:auto;box-shadow:none;border-right:1px solid var(--line);border-top:1px solid var(--line);z-index:7}
+    .drawer .dr-head{display:none} .drawer .tools span:last-child{display:none} .drawer .tools button{grid-template-columns:30px 1fr;padding:9px 12px} .drawer .tools b{font-size:14px;font-weight:600}
+    .drawer .tools .ic{font-size:16px} .drawer-bg{display:none !important} .dr-foot{display:none}
+    .panel{left:auto;width:min(620px,60vw);box-shadow:-8px 0 24px rgba(0,0,0,.15)}
+    .toast{bottom:30px}
+    .save-bar .btn{max-width:420px}
+    #view-new form,#view-new #scanCard,#view-new .edit-banner{max-width:760px}
+    .wide-on #crmList{display:none} .wide-on #crmTable{display:block}
+    #view-out #outMain{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #view-out #outMain>.card{margin-bottom:0}
+    #view-settings.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #view-settings>.card{margin-bottom:0}
+    .stats{grid-template-columns:repeat(6,1fr)}
+    #map{height:460px}
+    nav .desk-nav{display:flex !important} .desk-only{display:flex !important} .mob-only{display:none !important}
+    .dash-kpis{grid-template-columns:repeat(5,1fr)} .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .dash-grid .card{margin:0}
+    .panel.wide{width:min(1300px,calc(100vw - 230px))} .panel.wide .pb{max-width:none} .ed-grid{grid-template-columns:1.1fr .8fr 1.1fr}
+  }
   /* login */
   .login{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:flex-start;justify-content:center;overflow:auto}
   .lg-box{width:100%;max-width:420px;padding:calc(48px + env(safe-area-inset-top)) 24px 40px}
@@ -223,15 +297,18 @@
 </style>
 </head>
 <body>
+<div class="splash" id="splash"><img src="logo-full.png" alt="E+E Elektronik — your partner in sensor technology"><div class="sp-name">Lead Hub</div></div>
 <header>
+  <button class="hbtn menu" id="hdrTools" type="button" aria-label="Menu" title="Menu">☰</button>
   <div class="title">
     <h1><b>E+E</b> Lead Hub</h1>
     <div class="ev" id="hdrEvent">Set event name in Settings</div>
   </div>
-  <span class="pend" id="hdrPend">0</span>
-  <span class="pill" id="hdrNet">…</span>
-  <button class="hbtn" id="hdrTools" type="button" aria-label="Tools" title="Tools">⋯</button>
-  <button class="hbtn" id="hdrRefresh" type="button" aria-label="Refresh this tab" title="Refresh">⟳</button>
+  <div class="hright">
+    <span class="pend" id="hdrPend">0</span>
+    <span class="pill" id="hdrNet">…</span>
+    <button class="hbtn" id="hdrRefresh" type="button" aria-label="Refresh this tab" title="Refresh">⟳</button>
+  </div>
 </header>
 
 <main>
@@ -344,6 +421,19 @@
   </section>
 
   <!-- ================= MY LEADS (this phone) ================= -->
+  <!-- ================= DASHBOARD ================= -->
+  <section class="view" id="view-dash">
+    <div class="dash-kpis" id="dKpis"></div>
+    <div class="dash-grid">
+      <div class="card"><h2>Pipeline by stage</h2><div id="dPipe"></div></div>
+      <div class="card"><h2>New leads per day — last 14 days</h2><div id="dDaily" class="colchart"></div></div>
+      <div class="card"><h2>⏰ Follow-ups due</h2><div id="dDue"></div></div>
+      <div class="card"><h2>Team activity</h2><div id="dPeople"></div><p class="hint">Captured = leads entered (7 / 30 days) · Emails = sent in the last 30 days · Replied & Due = on leads assigned to them.</p></div>
+      <div class="card"><h2>Where leads came from — last 30 days</h2><div id="dSrc"></div></div>
+    </div>
+    <div class="ctip" id="cTip" hidden></div>
+  </section>
+
   <section class="view" id="view-leads">
     <div class="stats">
       <div class="stat"><b id="stTotal">0</b><span>On this phone</span></div>
@@ -362,7 +452,8 @@
   <!-- ================= CRM ================= -->
   <section class="view" id="view-crm">
     <div style="margin-bottom:10px">
-      <select id="crmEvent"><option value="">All events</option></select>
+      <div style="display:flex;gap:8px"><select id="crmEvent"><option value="">All events</option></select>
+      <div class="seg desk-only" id="crmMode" style="margin:0;flex:none"><button class="sel" data-m="table" type="button">☰ Table</button><button data-m="board" type="button">▦ Board</button></div></div>
       <button id="crmRefresh" hidden></button>
     </div>
     <div class="stats" id="crmStats"></div>
@@ -375,6 +466,12 @@
     </div>
     <input id="crmSearch" type="search" placeholder="Search…" style="margin-bottom:10px">
     <p class="hint" id="crmInfo" style="margin:0 0 8px"></p>
+    <div class="bulkbar" id="bulkBar"><b id="bulkN"></b>
+      <select id="bkOwner" class="mgr-only"></select><select id="bkStage" class="mgr-only"></select>
+      <button class="btn sm sec mgr-only" id="bkHot" type="button">🔥 Mark Hot</button><button class="btn sm sec mgr-only" id="bkCall" type="button">🤖 AI call</button>
+      <button class="btn sm sec" id="bkCsv" type="button">⬇ Export CSV</button><button class="btn sm ghost" id="bkClear" type="button">Clear</button></div>
+    <div id="crmTable"></div>
+    <div id="crmBoard" class="board" hidden></div>
     <div id="crmList"></div>
   </section>
 
@@ -481,7 +578,9 @@
 
       <div class="card">
         <h2><span class="step">3</span> Preview &amp; approve</h2>
-        <button class="btn sec" id="btnPreview">👁 Preview for 3 leads</button>
+        <button class="btn" id="btnEditor" type="button">📝 Edit &amp; preview every email</button>
+        <button class="btn sec" id="btnPreview" style="margin-top:8px">👁 Quick preview (3 leads)</button>
+        <p class="hint" id="exclInfo"></p>
         <div id="previewBox"></div>
         <div class="btns email-only" style="margin-top:10px"><button class="btn ghost" id="btnTest">✉ Send test to me</button><span></span></div>
         <div id="gapBox">
@@ -647,10 +746,11 @@
 </main>
 
 <nav>
+  <button data-view="dash" class="desk-nav"><span class="ic">📈</span>Dashboard</button>
   <button data-view="new" class="active"><span class="ic">＋</span>Capture</button>
   <button data-view="leads"><span class="ic">☰</span>My leads</button>
   <button data-view="crm"><span class="ic">📊</span>CRM</button>
-  <button data-view="find"><span class="ic">🗺</span>Find</button>
+  <button data-view="find"><span class="ic">🗺</span>Nearby</button>
   <button data-view="out"><span class="ic">📣</span>Outreach</button>
   <button data-view="settings"><span class="ic">⚙</span>Settings</button>
 </nav>
@@ -704,17 +804,25 @@
   <div class="pb" id="dpBody"></div>
 </div>
 <!-- WhatsApp one-by-one sender -->
-<div class="panel" id="toolsPanel">
-  <div class="ph"><button data-back>←</button><div class="t">Tools</div></div>
-  <div class="pb">
-    <div class="tools">
-      <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth QR poster, pre-event invitation link, passes, reminders</span></button>
-      <button data-tool="results" data-mgr><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics — per event &amp; person</span></button>
-      <button data-tool="gst"><span class="ic">🧾</span><b>GST number lookup</b><span>Company name, address and state from a GSTIN</span></button>
-      <button data-tool="person"><span class="ic">👤</span><b>Find a person or company (Apollo)</b><span>Search by name and/or company, check LinkedIn, then get email &amp; mobile</span></button>
-      <button data-tool="im" data-mgr><span class="ic">📥</span><b>IndiaMART enquiries</b><span>Status and “pull now”</span></button>
-    </div>
+<div class="drawer-bg" id="drawerBg"></div>
+<div class="drawer" id="toolsPanel">
+  <div class="dr-head"><img src="logo-mark.png" alt="E+E"><div><b id="drName"></b><span id="drRole"></span></div></div>
+  <div class="tools">
+    <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
+    <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
+    <button data-tool="results" data-mgr><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics</span></button>
+    <button data-tool="calls" data-mgr><span class="ic">🤖</span><b>AI calls</b><span>Voice agent calls, results, auto-assignment</span></button>
+    <button data-tool="im" data-mgr><span class="ic">📥</span><b>IndiaMART enquiries</b><span>Status, pull now, auto-reply</span></button>
+    <button data-tool="dash" class="mob-only"><span class="ic">📈</span><b>Dashboard</b><span>Pipeline, follow-ups due, team activity</span></button>
+    <button data-tool="import" data-mgr><span class="ic">⬆</span><b>Import leads (CSV / Excel)</b><span>Old lead lists, Excel sheets, other CRMs</span></button>
+    <button data-tool="dupes" data-mgr><span class="ic">⧉</span><b>Duplicates</b><span>Find and merge the same person entered twice</span></button>
+    <button data-tool="portals" data-mgr><span class="ic">🌐</span><b>Other portals</b><span>TradeIndia, ExportersIndia, Justdial enquiries</span></button>
+    <button data-tool="gst"><span class="ic">🧾</span><b>GST number lookup</b><span>Company name, address and state from a GSTIN</span></button>
+    <button data-tool="settings"><span class="ic">⚙</span><b>Settings</b><span>Event, profile, users, lists</span></button>
+    <button data-tool="update"><span class="ic">⟳</span><b>Check for update</b><span id="drVer"></span></button>
+    <button data-tool="logout" class="dr-out"><span class="ic">⎋</span><b>Sign out</b><span>Unsynced leads stay safely on this phone</span></button>
   </div>
+  <div class="dr-foot">App designed by : Ankush Bhandari</div>
 </div>
 <div class="panel" id="qrToolPanel">
   <div class="ph"><button data-back>←</button><div class="t">Event QR &amp; visitor passes</div></div>
@@ -768,7 +876,7 @@
   </div>
 </div>
 <div class="panel" id="apPanel">
-  <div class="ph"><button data-back>←</button><div class="t">Find a person or company</div></div>
+  <div class="ph"><button data-back>←</button><div class="t">Search Person or Company</div></div>
   <div class="pb">
     <div class="card">
       <label style="margin-top:0">Person's name <span class="hint">(optional)</span></label><input id="apName" autocapitalize="words" placeholder="e.g. Rahul Sharma">
@@ -783,9 +891,53 @@
       <div id="apList2"></div>
       <label class="check" style="margin-top:10px"><input type="checkbox" id="apPhones"> Also find mobile numbers <span class="hint">(+8 credits each · arrives in 1–5 min)</span></label>
       <button class="btn" id="apEnrich" type="button" disabled>⚡ Get contact details &amp; save</button>
+      <button class="btn sec" id="apHunter" type="button" hidden style="margin-top:8px">🔎 Also try Hunter for this company</button>
       <p class="hint">Saved as leads in Lead Hub <b>and</b> in Apollo (contacts labelled “Lead Hub”).</p></div>
+    <div class="card" id="apHunterCard" hidden><h2>Hunter results <span class="hint" style="margin-left:auto;text-transform:none;letter-spacing:0" id="hnInfo"></span></h2><div id="hnList"></div>
+      <button class="btn" id="hnSave" type="button" style="margin-top:8px">💾 Save selected as leads</button></div>
     <div class="card" id="apDone" hidden><h2>✓ Saved</h2><div id="apDoneList"></div></div>
   </div>
+</div>
+<div class="panel wide" id="editorPanel">
+  <div class="ph"><button data-back>←</button><div class="t">Edit &amp; preview every email</div><span class="hint" id="edCount" style="color:var(--muted)"></span></div>
+  <div class="pb"><div class="ed-grid">
+    <div class="card"><h2>Message</h2>
+      <label style="margin-top:0">Subject</label><input id="edSubj">
+      <label>Message</label><textarea id="edBody" style="min-height:300px"></textarea>
+      <div class="tags" id="edTags"><button data-t="first_name">first name</button><button data-t="company">company</button><button data-t="how_we_met">how we met</button><button data-t="interest">models / products</button><button data-t="model_links">datasheet links</button><button data-t="event">event</button><button data-t="rep_name">rep name</button></div>
+      <p class="hint">Changes are copied back to Outreach. The preview updates as you type.</p></div>
+    <div class="card"><h2>Recipients <span class="hint" style="margin-left:auto;text-transform:none;letter-spacing:0" id="edInc"></span></h2>
+      <div class="ed-list" id="edList"></div></div>
+    <div class="card"><h2>Preview <span class="hint" style="margin-left:auto;text-transform:none;letter-spacing:0" id="edWho"></span></h2>
+      <div class="preview" id="edPrev"><div class="hint">Pick a recipient.</div></div>
+      <label class="check"><input type="checkbox" id="edAI"> Show the AI-personalised version for this person</label></div>
+  </div></div>
+</div>
+<div class="panel" id="importPanel">
+  <div class="ph"><button data-back>←</button><div class="t">Import leads</div></div>
+  <div class="pb">
+    <div class="card"><label style="margin-top:0">CSV or Excel file</label><input type="file" id="impFile" accept=".csv,.xlsx,.xls,text/csv">
+      <p class="hint">First row = column names. Excel files need internet (a reader is loaded once).</p></div>
+    <div class="card" id="impMapCard" hidden><h2>Match the columns</h2><div id="impMap"></div>
+      <div class="row"><div><label>Save to list / event</label><input id="impList" list="impLists"><datalist id="impLists"></datalist></div>
+      <div><label>Assign to</label><select id="impOwner"></select></div></div>
+      <div class="row"><div><label>Priority</label><select id="impPri"><option value="">—</option><option>Hot</option><option>Warm</option><option>Cold</option></select></div>
+      <div><label>Email / WhatsApp consent</label><select id="impConsent"><option value="Yes">They agreed (customers, enquiries)</option><option value="Cold">Cold list (not contacted before)</option></select></div></div>
+      <h2 style="margin-top:14px">Preview</h2><div id="impPrev" style="overflow:auto"></div>
+      <button class="btn" id="impGo" type="button" style="margin-top:12px">⬆ Import</button><p class="hint" id="impOut"></p></div>
+  </div>
+</div>
+<div class="panel" id="dupPanel">
+  <div class="ph"><button data-back>←</button><div class="t">Duplicates</div></div>
+  <div class="pb" id="dupBody"><div class="hint">Loading…</div></div>
+</div>
+<div class="panel" id="portalPanel">
+  <div class="ph"><button data-back>←</button><div class="t">Other portals</div></div>
+  <div class="pb"><div class="card" id="portalBody"><div class="hint">Loading…</div></div></div>
+</div>
+<div class="panel" id="callsPanel">
+  <div class="ph"><button data-back>←</button><div class="t">AI calls</div></div>
+  <div class="pb" id="callsBody"><div class="hint">Loading…</div></div>
 </div>
 <div class="panel" id="imPanel">
   <div class="ph"><button data-back>←</button><div class="t">IndiaMART enquiries</div></div>
@@ -848,7 +1000,8 @@
 </div>
 <div class="login" id="login" hidden>
   <div class="lg-box">
-    <div class="lg-brand"><b>E+E</b> Lead Hub</div>
+    <img class="lg-logo" src="logo-full.png" alt="E+E Elektronik">
+    <div class="lg-brand">Lead Hub</div>
     <div class="lg-bar"></div>
     <div class="lg-sub">E+E Elektronik India · lead capture &amp; engagement</div>
     <form id="lgForm" autocomplete="on" novalidate>
@@ -879,7 +1032,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v10.0';
+const APP_VERSION = 'v12.1';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -947,6 +1100,7 @@ function show(view){
   if (view === 'crm') loadCRM();
   if (view === 'out') openOutreach();
   if (view === 'find') openFind();
+  if (view === 'dash') loadDash();
   window.scrollTo(0,0);
 }
 $$('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
@@ -1463,7 +1617,9 @@ function renderCRM(){
   const rows = all.filter(F[crm.filter] || F.all)
     .filter(l => !q || [l.name,l.company,l.phone,l.email,l.city,l.notes,l.owner].join(' ').toLowerCase().includes(q))
     .sort((a, b) => (due(b) - due(a)) || ((+b.score || 0) - (+a.score || 0)));
-  $('#crmInfo').textContent = rows.length + ' shown' + (crm.loadedAt ? ' · updated ' + crm.loadedAt.slice(11, 16) : '');
+  $('#crmInfo').textContent = rows.length + ' shown' + (crm.loadedAt ? ' · updated ' + crm.loadedAt.slice(11, 16) : '') + (isDesktop() ? ' · tick rows for bulk actions, click a column to sort' : '');
+  if (crm.stageOnly) $('#crmInfo').innerHTML += ` · stage <b>${esc(crm.stageOnly)}</b> highlighted`;
+  if (isDesktop()) { renderCRMTable(rows); renderBoard(rows); }
   $('#crmList').innerHTML = rows.length ? rows.map(l => `
     <div class="lead" data-id="${esc(l.id)}">
       <div class="top">
@@ -1487,9 +1643,9 @@ async function openLead(id){
   if (!cur){ toast('Lead not found — refresh the CRM'); return; }
   $('#lpTitle').textContent = cur.name || (cur.leadType === 'Prospect' ? '🧭 ' + cur.company : 'Business card');
   $('#lpGrade').innerHTML = cur.grade ? `<span class="badge b-${cur.grade}">${cur.grade} · ${esc(cur.score)}</span>` : '';
-  renderLead(); $('#leadPanel').classList.add('show'); history.pushState({ p: 'lead' }, '');
+  renderLead(); $('#leadPanel').classList.add('show'); history.pushState({ p: 'lead' }, ''); rememberPanel('lead', id);
 }
-function closePanel(){ $$('.panel').forEach(p => p.classList.remove('show')); closeQR(); }
+function closePanel(){ $$('.panel').forEach(p => p.classList.remove('show')); closeQR(); if (typeof closeDrawer === 'function') closeDrawer(); forgetPanel(); }
 $('#lpBack').addEventListener('click', () => history.back());
 window.addEventListener('popstate', closePanel);
 
@@ -1505,6 +1661,7 @@ function renderLead(){
       ${l.emailCheck ? `<div class="kv">✉ Email check: <span class="badge ec-${esc(l.emailCheck)}">${esc(l.emailCheck)}</span></div>` : ''}
       ${l.passId ? `<div class="kv">🎫 Pass ${esc(l.passId)} · ${l.passStatus === 'Visited' ? '✅ visited ' + esc(String(l.visitedAt).slice(0, 16)) : 'pre-registered, not visited yet'}${l.visitSlot ? ' · planned ' + esc(l.visitSlot) : ''}</div>` : ''}
       ${modelsHtml(l)}
+      ${l.aiCallStatus ? `<div class="kv">🤖 AI call: <b>${esc(l.aiCallStatus)}</b>${l.aiCallAt ? ' · ' + esc(String(l.aiCallAt).slice(0, 16)) : ''}</div>${l.aiCallResult ? `<div class="why">${esc(l.aiCallResult)}</div>` : ''}` : ''}
       ${l.gstin ? `<div class="kv">🧾 GSTIN ${esc(l.gstin)}</div>` : ''}
       ${l.voiceNote ? `<div class="kv"><a href="${esc(l.voiceNote)}" target="_blank" rel="noopener">🎤 Latest voice note</a></div>` : ''}
       ${l.duplicateOf ? `<div class="err">Possible duplicate of ${esc(l.duplicateOf)}</div>` : ''}
@@ -1521,6 +1678,9 @@ function renderLead(){
       ${l.website ? `<a href="${esc(/^http/.test(l.website) ? l.website : 'https://' + l.website)}" target="_blank" rel="noopener"><span class="ic">🌐</span>Website</a>` : `<button data-act="editsite"><span class="ic">🌐</span>Add site</button>`}
       ${l.lat && l.lng ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat)},${esc(l.lng)}" target="_blank" rel="noopener"><span class="ic">🧭</span>Directions</a>` : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((l.company || '') + ' ' + (l.city || ''))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Map</a>`}
       <button data-act="voice"><span class="ic">🎤</span>Voice note</button>
+      ${out.who && out.who.exotel && ph ? '<button data-act="office"><span class="ic">☎</span>Office call</button>' : ''}
+      ${out.who && out.who.hunter && !l.email ? '<button data-act="hunter"><span class="ic">✉</span>Find email</button>' : ''}
+      ${isMgr() && out.who && out.who.voice ? '<button data-act="aicall"><span class="ic">🤖</span>AI call</button>' : ''}
       <button data-act="dyn" class="${l.dynStatus ? 'on' : ''}"><span class="ic">➡</span>${l.dynStatus === 'Exported' ? 'In Dynamics' : l.dynStatus === 'Ready' ? 'Dyn. ready' : 'Dynamics'}</button>
     </div>
     <div class="card">
@@ -1614,12 +1774,15 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'wa') sendWAOne(cur, `Hi ${firstName(cur.name)}, this is ${settings.capturedBy || 'E+E'} from E+E Elektronik India — great meeting you at ${cur.event}. `);
   if (act === 'mail') sendMailOne(cur, `Following up from ${cur.event}`, `Dear ${firstName(cur.name)},\n\n`);
   if (act === 'enrich') enrichOne();
+  if (act === 'office') officeCall();
+  if (act === 'hunter') hunterOne();
   if (act === 'ideal') toggleIdeal();
   if (act === 'people') openDeepDive([{ name: cur.company, domain: domainOf(cur.website) || (/@/.test(cur.email || '') && !/gmail|yahoo|hotmail|outlook|rediff/i.test(cur.email) ? cur.email.split('@')[1] : ''),
     website: cur.website, address: cur.address, lat: cur.lat, lng: cur.lng, placeId: cur.placeId, fit: cur.fitScore, city: cur.city, event: cur.event }]);
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
   if (act === 'dyn') markDynamics();
   if (act === 'voice') leadVoice();
+  if (act === 'aicall') startAICall([cur.id]);
   if (act === 'research') doResearch(a);
   if (act === 'draft' || act === 'redraft') doDraft(a);
   if (act === 'sendDraft') doSendDraft(a);
@@ -1885,7 +2048,7 @@ function fillDayRep(){
   const keep = (id, map, all) => { const cur = $(id).value; $(id).innerHTML = `<option value="">${all}</option>` + Object.keys(map).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(k => `<option value="${esc(k)}">${esc(k)} (${map[k]})</option>`).join(''); if (map[cur]) $(id).value = cur; };
   keep('#fDay', days, 'All days'); keep('#fRep', reps, 'Every rep');
 }
-$('#outEvents').addEventListener('change', () => { fillDayRep(); refreshAudience(); invalidateApproval(); });
+$('#outEvents').addEventListener('change', () => { if (out.exclude) { out.exclude.clear(); exclNote(); } fillDayRep(); refreshAudience(); invalidateApproval(); });
 $('#evAll').addEventListener('click', () => { $$('#outEvents input').forEach(i => i.checked = true); fillDayRep(); refreshAudience(); invalidateApproval(); });
 $('#evNone').addEventListener('click', () => { $$('#outEvents input').forEach(i => i.checked = false); fillDayRep(); refreshAudience(); invalidateApproval(); });
 $('#chanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#chanSeg button').forEach(x => x.classList.toggle('sel', x === b)); out.channel = b.dataset.c; updateChannelUI(); refreshAudience(); });
@@ -1908,7 +2071,7 @@ function updateChannelUI(){
   gapInfo();
   $('#btnSend').textContent = email ? '🚀 Approve & send emails' : out.waMode === 'cloud' ? '🚀 Approve & send WhatsApp' : '💬 Approve & start WhatsApp sending';
 }
-const outFilter = () => ({ priority: ($('#fPriority .sel') || {}).dataset?.v || '', status: ($('#fStatus .sel') || {}).dataset?.v || '', product: $('#fProduct').value, grade: $('#fGrade').value, day: $('#fDay').value, rep: $('#fRep').value, ctype: $('#fCtype').value });
+const outFilter = () => ({ exclude: out.exclude ? [...out.exclude] : [], priority: ($('#fPriority .sel') || {}).dataset?.v || '', status: ($('#fStatus .sel') || {}).dataset?.v || '', product: $('#fProduct').value, grade: $('#fGrade').value, day: $('#fDay').value, rep: $('#fRep').value, ctype: $('#fCtype').value });
 const evSel = () => ({ events: selectedEvents(), signAs: $('#signAs').value });
 function gapInfo(){
   const n = parseInt($('#audCount').textContent, 10) || 0, g = +$('#msgGap').value;
@@ -2329,6 +2492,7 @@ function signedOut(msg){
   showLogin(); if (msg) $('#lgErr').textContent = msg;
 }
 function applyUser(u){
+  setTimeout(() => { try { fillDrawer(); } catch {} }, 0);
   settings.user = u; settings.capturedBy = u.name || ''; settings.repPhone = u.phone || '';
   writeJSON(LS_SET, settings); renderHeader();
 }
@@ -2376,7 +2540,7 @@ $('#lgChange').addEventListener('submit', async e => {
 });
 function afterLogin(){
   hideLogin(); renderHeader(); renderMasters();
-  loadEventList(); sync(false);
+  loadEventList(); sync(false); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates();
   const v = localStorage.getItem('expo_tab') || 'new'; show(v);
   toast('Signed in as ' + me().name);
 }
@@ -2629,12 +2793,18 @@ $('#btnShowQR').addEventListener('click', async () => {
 });
 
 // ---------- Tools menu ----------
-$('#hdrTools').addEventListener('click', () => { $$('#toolsPanel [data-mgr]').forEach(b => b.hidden = !isMgr()); openPanel('#toolsPanel'); });
+$('#hdrTools').addEventListener('click', () => { fillDrawer(); $('#toolsPanel').classList.add('show'); $('#drawerBg').classList.add('show'); history.pushState({ p: 'menu' }, ''); });
 $('#toolsPanel').addEventListener('click', e => {
   const b = e.target.closest('[data-tool]'); if (!b) return;
-  const t = b.dataset.tool; $('#toolsPanel').classList.remove('show');
-  history.replaceState({ p: t }, '');
+  const t = b.dataset.tool, wasOpen = $('#toolsPanel').classList.contains('show') && !isDesktop();
+  closeDrawer(); closePanel();
+  if (t === 'settings' || t === 'update' || t === 'logout' || t === 'dash'){ if (wasOpen) history.back();
+    if (t === 'dash') show('dash'); if (t === 'settings') show('settings'); if (t === 'update') $('#btnUpdate').click(); if (t === 'logout') $('#btnLogout').click(); return; }
+  if (wasOpen) history.replaceState({ p: t }, ''); else history.pushState({ p: t }, '');
+  rememberPanel(t);
+  if (t === 'calls') openCalls();
   if (t === 'person') openPerson(); if (t === 'qr') openQRTool(); if (t === 'results') openResults(); if (t === 'gst') { $('#gstPanel').classList.add('show'); setTimeout(() => $('#gstIn').focus(), 100); } if (t === 'im') openIM();
+  if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
 
 // ---------- Event QR & passes ----------
@@ -2791,7 +2961,7 @@ async function openIM(){
   const render = s => {
     $('#imBody').innerHTML = !s.configured ? '<h2>Not set up yet</h2><p class="hint">Add your IndiaMART Pull API key as INDIAMART_KEY in Code.gs (see the v9 guide), run setup and deploy a new version.</p>'
       : `<h2>IndiaMART → Lead Hub</h2><div class="kv">Enquiries in Lead Hub: <b>${s.total}</b><br>Last check: ${esc(s.last)}<br>New in last check: <b>${s.lastAdded}</b><br>
-         List: <b>${esc(s.event)}</b> · Assigned to: ${s.assign && s.assign.length ? esc(s.assign.join(', ')) + ' (in turn)' : 'nobody (unassigned)'}</div>
+         List: <b>${esc(s.event)}</b> · Assigned by: ${s.routing && s.routing.rules ? `<b>${s.routing.rules} routing rule${s.routing.rules === 1 ? '' : 's'}</b> (sheet tab “Lead Routing”), otherwise ` : ''}${s.routing && s.routing.fallback ? esc(s.routing.fallback) : s.assign && s.assign.length ? esc(s.assign.join(', ')) + ' (in turn)' : 'nobody (unassigned)'}</div>
          <p class="hint">Checked automatically every 5 minutes (the fastest IndiaMART allows).</p>
          <div class="btns"><button class="btn" id="imPull" type="button">⟳ Pull now</button><button class="btn sec" id="imOpen" type="button">Open in CRM</button></div><p class="hint" id="imOut"></p>`;
     if (s.autoReply) $('#imBody').insertAdjacentHTML('beforeend', `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
@@ -3100,7 +3270,7 @@ async function searchPeople(){
       <div class="tags">${p.hasEmail ? '<span class="tag y">✉ email</span>' : '<span class="tag">no email</span>'}${p.hasPhone ? '<span class="tag y">📱 mobile</span>' : p.maybePhone ? '<span class="tag b">📱 maybe</span>' : ''}${p.inLeadHub ? '<span class="tag b">already in Lead Hub</span>' : ''}</div></div>
       <a class="btn sm ghost" href="${esc(li(p))}" target="_blank" rel="noopener" title="${p.linkedin ? 'LinkedIn profile' : 'Search on LinkedIn'}">in ${p.linkedin ? '✓' : '🔎'}</a></div>`).join('')
       : '<div class="hint">Nobody found. Try fewer words in the name, remove the titles, or check the company.</div>';
-    updApBtn();
+    updApBtn(); $('#apHunter').hidden = !(out.who && out.who.hunter) || !((ap.org && ap.org.domain) || looksDomain(co)); $('#apHunterCard').hidden = true;
   } catch(e){ $('#apInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 }
 const apSel = () => $$('#apList2 input[data-pi]:checked').map(i => ap.people[+i.dataset.pi]);
@@ -3127,6 +3297,364 @@ $('#apEnrich').addEventListener('click', async () => {
 });
 $('#apDoneList').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b){ loadCRM(true).then(() => openLead(b.dataset.open)); } });
 
+
+// ================= v12: dashboard, pipeline board, import, duplicates, portals, bulk editor, Exotel, Hunter =================
+// ---------- Dashboard ----------
+async function loadDash(){
+  if (!settings.token) return;
+  $('#dKpis').innerHTML = '<div><b>…</b><span>Loading</span></div>';
+  try { renderDash(await api('dashboard', {}, { timeout: 90000 })); }
+  catch(e){ $('#dKpis').innerHTML = `<div style="grid-column:1/-1"><span class="err">${esc(e.message)}</span></div>`; }
+}
+function renderDash(d){
+  $('#dKpis').innerHTML = [['Leads', d.total], ['New — last 7 days', d.new7], ['🔥 Hot, still open', d.hot], ['⏰ Follow-ups due', d.dueCount], ['💬 Replied — 30 days', d.replied30]]
+    .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
+  const maxS = Math.max(1, ...d.stages.map(s => s.n));
+  $('#dPipe').innerHTML = d.stages.map(s => `<div class="hbar" data-stage="${esc(s.stage)}" style="cursor:pointer" title="Open ${esc(s.stage)} in the CRM"><span>${esc(s.stage)}</span><div><i style="width:${(s.n / maxS * 100).toFixed(1)}%"></i></div><b>${s.n}</b></div>`).join('');
+  const maxD = Math.max(1, ...d.daily.map(x => x.n));
+  const dn = x => new Date(x.d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  $('#dDaily').innerHTML = d.daily.map((x, i) => `<div class="c" data-tip="${esc(dn(x))}: ${x.n} lead${x.n === 1 ? '' : 's'}"><i style="height:${(x.n / maxD * 100).toFixed(1)}%"></i><small>${i % 2 ? '' : x.d.slice(8) + '/' + x.d.slice(5, 7)}</small></div>`).join('');
+  $('#dDue').innerHTML = d.due.length ? d.due.map(x => `<div class="item" data-open="${esc(x.id)}" style="cursor:pointer"><div class="w"><b>${esc(x.name || x.company)}</b>${x.priority === 'Hot' ? ' 🔥' : ''}<br><span class="hint">${esc(x.company)} · ${esc(x.owner || '—')} · ${esc(x.stage || 'New')}</span></div><span class="badge b-red">${esc(x.due)}</span></div>`).join('')
+    + (d.dueCount > d.due.length ? `<p class="hint">Showing the oldest ${d.due.length} of ${d.dueCount}.</p>` : '') : '<div class="hint">Nothing due — well done.</div>';
+  $('#dPeople').innerHTML = d.people.length ? `<div style="overflow:auto"><table class="imp"><tr><th>Person</th><th>Captured 7d</th><th>Captured 30d</th><th>Assigned</th><th>Emails 30d</th><th>Replied 30d</th><th>Qualified</th><th>Due</th></tr>
+    ${d.people.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${p.captured7}</td><td>${p.captured30}</td><td>${p.owned}</td><td>${p.emails30}</td><td>${p.replied30}</td><td>${p.qualified}</td><td>${p.due ? '<b class="err">' + p.due + '</b>' : 0}</td></tr>`).join('')}</table></div>` : '<div class="hint">No activity yet.</div>';
+  const src = Object.entries(d.sources30 || {}).sort((a, b) => b[1] - a[1]), maxR = Math.max(1, ...src.map(x => x[1]));
+  $('#dSrc').innerHTML = src.length ? src.map(([k, v]) => `<div class="hbar"><span>${esc(k)}</span><div><i style="width:${(v / maxR * 100).toFixed(1)}%"></i></div><b>${v}</b></div>`).join('') : '<div class="hint">No new leads in the last 30 days.</div>';
+}
+$('#dDue').addEventListener('click', e => { const r = e.target.closest('[data-open]'); if (r) loadCRM().then(() => openLead(r.dataset.open)); });
+$('#dPipe').addEventListener('click', e => { const r = e.target.closest('[data-stage]'); if (!r) return; show('crm'); $('#crmSearch').value = ''; crm.stageOnly = r.dataset.stage; if (isDesktop()) setCrmMode('board'); });
+$('#dDaily').addEventListener('mousemove', e => { const c = e.target.closest('.c'), t = $('#cTip'); if (!c){ t.hidden = true; return; } t.textContent = c.dataset.tip; t.hidden = false; t.style.left = (e.clientX + 12) + 'px'; t.style.top = (e.clientY - 30) + 'px'; });
+$('#dDaily').addEventListener('mouseleave', () => $('#cTip').hidden = true);
+
+// ---------- Pipeline board (desktop) ----------
+let crmMode = localStorage.getItem('expo_crm_mode') || 'table';
+function setCrmMode(m){ crmMode = m; try { localStorage.setItem('expo_crm_mode', m); } catch {} $$('#crmMode button').forEach(b => b.classList.toggle('sel', b.dataset.m === m)); renderCRM(); }
+$('#crmMode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b){ crm.stageOnly = ''; setCrmMode(b.dataset.m); } });
+$$('#crmMode button').forEach(b => b.classList.toggle('sel', b.dataset.m === crmMode));
+function renderBoard(rows){
+  const board = isDesktop() && crmMode === 'board';
+  $('#crmBoard').hidden = !board; $('#crmTable').style.display = board ? 'none' : '';
+  if (board) $('#bulkBar').classList.remove('show');
+  if (!board) return;
+  const by = {}; STAGES.forEach(s => by[s] = []); rows.forEach(l => (by[l.stage] || by.New).push(l));
+  $('#crmBoard').innerHTML = STAGES.map(s => `<div class="bcol" data-col="${esc(s)}" ${crm.stageOnly && crm.stageOnly !== s ? 'style="opacity:.45"' : ''}><h3><span>${esc(s)}</span><span class="hint">${by[s].length}</span></h3>
+    ${by[s].slice(0, 150).map(l => `<div class="bcard" draggable="true" data-id="${esc(l.id)}"><b>${esc(l.name || l.company || '—')}</b>${esc(l.company)}<div class="hint">${l.priority === 'Hot' ? '🔥 ' : ''}${l.grade ? l.grade + ' ' + esc(l.score) + ' · ' : ''}${esc(l.owner || l.capturedBy || '')}${l.nextFollowUp ? ' · ⏰ ' + esc(l.nextFollowUp) : ''}</div></div>`).join('')}
+    ${by[s].length > 150 ? `<div class="hint">+${by[s].length - 150} more — use search to narrow</div>` : ''}</div>`).join('');
+}
+$('#crmBoard').addEventListener('dragstart', e => { const c = e.target.closest('.bcard'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+$('#crmBoard').addEventListener('dragend', e => { const c = e.target.closest('.bcard'); if (c) c.classList.remove('dragging'); $$('.bcol.over').forEach(x => x.classList.remove('over')); });
+$('#crmBoard').addEventListener('dragover', e => { const col = e.target.closest('.bcol'); if (!col) return; e.preventDefault(); $$('.bcol.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
+$('#crmBoard').addEventListener('drop', async e => {
+  const col = e.target.closest('.bcol'); if (!col) return; e.preventDefault(); col.classList.remove('over');
+  const id = e.dataTransfer.getData('text/plain'), l = crm.leads.find(x => x.id === id), st = col.dataset.col;
+  if (!l || l.stage === st) return;
+  const old = l.stage; l.stage = st; renderCRM();
+  try { const d = await api('updateLead', { id, changes: { stage: st }, by: settings.capturedBy }); Object.assign(l, d.lead || {}); toast(`✓ ${l.name || l.company} → ${st}`); }
+  catch(err){ l.stage = old; renderCRM(); toast('Could not move: ' + err.message); }
+});
+$('#crmBoard').addEventListener('click', e => { const c = e.target.closest('.bcard'); if (c) openLead(c.dataset.id); });
+
+// ---------- Import CSV / Excel ----------
+const imp = { rows: [], head: [], map: {} };
+const IMP_FIELDS = [['', '— skip —'], ['name', 'Name'], ['firstName', 'First name'], ['lastName', 'Last name'], ['company', 'Company'], ['designation', 'Designation'], ['phone', 'Mobile / phone'],
+  ['email', 'Email'], ['city', 'City'], ['state', 'State'], ['pincode', 'PIN code'], ['country', 'Country'], ['industry', 'Industry'], ['website', 'Website'], ['products', 'Products'],
+  ['models', 'Models'], ['notes', 'Notes'], ['priority', 'Priority'], ['gstin', 'GSTIN'], ['owner', 'Assigned to'], ['customerType', 'Customer type'], ['potential', 'Potential']];
+const IMP_GUESS = [[/^(full )?name$|contact (person|name)|^person/i, 'name'], [/first/i, 'firstName'], [/last|surname/i, 'lastName'], [/company|organi[sz]ation|firm|account/i, 'company'],
+  [/designation|title|position|role/i, 'designation'], [/mobile|phone|cell|contact no|whatsapp/i, 'phone'], [/e-?mail/i, 'email'], [/city|town/i, 'city'], [/state|region/i, 'state'],
+  [/pin|zip|postal/i, 'pincode'], [/country/i, 'country'], [/industry|segment|sector/i, 'industry'], [/web|url|site/i, 'website'], [/model|part/i, 'models'], [/product|interest|requirement/i, 'products'],
+  [/note|remark|comment|description/i, 'notes'], [/priority|rating|temperature/i, 'priority'], [/gst/i, 'gstin'], [/owner|assigned|sales ?person|rep/i, 'owner'], [/customer type|type/i, 'customerType'], [/potential|value|budget/i, 'potential']];
+function parseCSV(t){
+  t = t.replace(/^﻿/, ''); const sep = (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : (t.split('\n')[0].includes('\t') && !t.split('\n')[0].includes(',') ? '\t' : ',');
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++){ const c = t[i];
+    if (q){ if (c === '"'){ if (t[i + 1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === sep){ row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c; }
+  if (f || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim()));
+}
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load the Excel reader — check internet')); document.head.appendChild(s); }); }
+function openImport(){
+  $('#importPanel').classList.add('show');
+  const lists = [...new Set(['Imported leads'].concat(evCache.events.map(e => e.name)))];
+  $('#impLists').innerHTML = lists.map(n => `<option value="${esc(n)}">`).join(''); if (!$('#impList').value) $('#impList').value = 'Imported leads';
+  api('users').then(d => { $('#impOwner').innerHTML = '<option value="">Keep the file’s value / nobody</option>' + (d.users || []).filter(x => x.active !== false).map(x => `<option>${esc(x.name)}</option>`).join(''); })
+    .catch(() => { $('#impOwner').innerHTML = `<option value="">Keep the file’s value / nobody</option><option>${esc(settings.capturedBy)}</option>`; });
+}
+$('#impFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('#impOut').textContent = '';
+  try {
+    let rows;
+    if (/\.xlsx?$/i.test(f.name)){
+      if (!window.XLSX) await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+      rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }).filter(r => r.some(x => String(x).trim()));
+    } else rows = parseCSV(await f.text());
+    if (rows.length < 2){ toast('The file has no rows under the header'); return; }
+    imp.head = rows[0].map(h => String(h).trim()); imp.rows = rows.slice(1); imp.map = {};
+    const used = new Set();
+    imp.head.forEach((h, i) => { const g = IMP_GUESS.find(([re, k]) => re.test(h) && !used.has(k)); if (g){ imp.map[i] = g[1]; used.add(g[1]); } });
+    $('#impMap').innerHTML = imp.head.map((h, i) => `<div class="mapr"><span>${esc(h || 'Column ' + (i + 1))} <span class="hint">${esc(String(imp.rows[0][i] || '').slice(0, 30))}</span></span>
+      <select data-col="${i}">${IMP_FIELDS.map(([k, t]) => `<option value="${k}" ${imp.map[i] === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`).join('');
+    $('#impMapCard').hidden = false; impPreview();
+  } catch(err){ toast(err.message, 4000); }
+});
+$('#impMap').addEventListener('change', e => { const s = e.target.closest('[data-col]'); if (s){ imp.map[s.dataset.col] = s.value; impPreview(); } });
+function impRecords(){
+  const list = $('#impList').value.trim() || 'Imported leads', owner = $('#impOwner').value, pri = $('#impPri').value, cons = $('#impConsent').value;
+  return imp.rows.map((r, n) => {
+    const o = {}; Object.entries(imp.map).forEach(([i, k]) => { if (k && String(r[i] || '').trim()) o[k] = (o[k] ? o[k] + ' ' : '') + String(r[i]).trim(); });
+    if (!o.name && (o.firstName || o.lastName)) o.name = [o.firstName, o.lastName].filter(Boolean).join(' ');
+    delete o.firstName; delete o.lastName;
+    if (!o.name && !o.company && !o.email && !o.phone) return null;
+    const p = /^h/i.test(o.priority || '') ? 'Hot' : /^w/i.test(o.priority || '') ? 'Warm' : /^c/i.test(o.priority || '') ? 'Cold' : '';
+    return Object.assign(o, { id: 'I' + Date.now().toString(36) + n.toString(36) + Math.random().toString(36).slice(2, 5), capturedAt: stamp(), event: list, capturedBy: settings.capturedBy,
+      owner: owner || o.owner || '', priority: pri || p, source: 'Import', consentEmail: cons, consentWA: cons, email: (o.email || '').toLowerCase() });
+  }).filter(Boolean);
+}
+function impPreview(){
+  const recs = impRecords(), cols = ['name', 'company', 'designation', 'phone', 'email', 'city', 'products'];
+  $('#impPrev').innerHTML = `<p class="hint">${recs.length} lead${recs.length === 1 ? '' : 's'} ready (rows without name, company, email and phone are skipped). First 5:</p>
+    <table class="imp"><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${recs.slice(0, 5).map(r => `<tr>${cols.map(c => `<td>${esc(r[c] || '')}</td>`).join('')}</tr>`).join('')}</table>`;
+  $('#impGo').textContent = `⬆ Import ${recs.length} lead${recs.length === 1 ? '' : 's'}`;
+}
+['#impList', '#impOwner', '#impPri', '#impConsent'].forEach(id => $(id).addEventListener('change', impPreview));
+$('#impGo').addEventListener('click', async () => {
+  const recs = impRecords(); if (!recs.length){ toast('Nothing to import'); return; }
+  if (!confirm(`Import ${recs.length} leads into “${$('#impList').value || 'Imported leads'}”?`)) return;
+  const b = $('#impGo'); b.disabled = true; let done = 0;
+  try {
+    for (let i = 0; i < recs.length; i += 40){
+      b.textContent = `Importing… ${done} / ${recs.length}`;
+      const d = await api('sync', { records: recs.slice(i, i + 40) }, { timeout: 180000 }); done += (d.synced || []).length;
+    }
+    $('#impOut').innerHTML = `✓ ${done} imported. Rows with an email or mobile already in Lead Hub are marked as possible duplicates — <button class="linkbtn" id="impDup" type="button">review duplicates</button>`;
+    crm.loadedAt = ''; $('#impFile').value = ''; $('#impMapCard').hidden = false;
+  } catch(e){ $('#impOut').innerHTML = `<span class="err">Stopped after ${done}: ${esc(e.message)} — import the file again; already imported rows are not affected.</span>`; }
+  finally { b.disabled = false; impPreview(); }
+});
+$('#impOut').addEventListener('click', e => { if (e.target.id === 'impDup'){ closePanel(); openDupes(); history.pushState({ p: 'dupes' }, ''); } });
+
+// ---------- Duplicates ----------
+async function openDupes(){
+  $('#dupPanel').classList.add('show'); $('#dupBody').innerHTML = '<div class="hint">Looking for the same email or mobile…</div>';
+  try {
+    const d = await api('dupes', {}, { timeout: 90000 }); dupState.groups = d.groups;
+    $('#dupBody').innerHTML = d.groups.length ? `<p class="hint">${d.groups.length} group${d.groups.length === 1 ? '' : 's'} share an email or mobile. Choose the lead to <b>keep</b> — the others are merged into it (notes, products, email history are combined; empty fields are filled) and then deleted.</p>` +
+      d.groups.map((g, gi) => `<div class="dupg" data-g="${gi}">${g.map((o, i) => `<label><input type="radio" name="dk${gi}" value="${esc(o.id)}" ${i ? '' : 'checked'}><span><b>${esc(o.name || '—')}</b> · ${esc(o.company || '')}<br>
+        <span class="hint">${esc([o.email, o.phone].filter(Boolean).join(' · '))}<br>${esc(o.event || '')} · ${esc(String(o.capturedAt).slice(0, 10))} · ${esc(o.stage || 'New')}${+o.emailsSent ? ' · ✉' + o.emailsSent : ''}${o.repliedAt ? ' · replied' : ''}${o.owner ? ' · ' + esc(o.owner) : ''} · ${esc(o.id)}</span></span></label>`).join('')}
+        <div class="btns"><button class="btn sm" data-merge="${gi}" type="button">⧉ Merge ${g.length} into the ticked one</button><button class="btn sm ghost" data-skip="${gi}" type="button">Not duplicates — hide</button></div></div>`).join('')
+      : '<div class="card"><p class="ok">✓ No duplicates found.</p></div>';
+  } catch(e){ $('#dupBody').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+const dupState = { groups: [] };
+$('#dupBody').addEventListener('click', async e => {
+  const s = e.target.closest('[data-skip]'); if (s){ s.closest('.dupg').remove(); return; }
+  const b = e.target.closest('[data-merge]'); if (!b) return;
+  const gi = +b.dataset.merge, box = b.closest('.dupg'), keep = box.querySelector('input:checked').value, rem = dupState.groups[gi].map(o => o.id).filter(id => id !== keep);
+  if (!confirm(`Merge ${rem.length} lead(s) into ${keep}? The merged copies are deleted from the sheet.`)) return;
+  b.disabled = true; b.textContent = 'Merging…';
+  try { const d = await api('merge', { keep, remove: rem }, { timeout: 90000 }); box.innerHTML = `<p class="ok">✓ Merged ${d.removed} into ${esc(d.lead.name || keep)}.</p>`; crm.leads = crm.leads.filter(l => !rem.includes(l.id)); crm.loadedAt = ''; }
+  catch(err){ toast(err.message, 4000); b.disabled = false; b.textContent = 'Merge'; }
+});
+
+// ---------- Other portals ----------
+async function openPortals(){
+  $('#portalPanel').classList.add('show'); const box = $('#portalBody'); box.innerHTML = '<div class="hint">Loading…</div>';
+  try { renderPortals(await api('portalStatus')); } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function renderPortals(d){
+  $('#portalBody').innerHTML = `<h2>Enquiries from other portals</h2>
+    <div class="kv"><b>TradeIndia:</b> ${d.tradeindia ? 'connected · last check ' + esc(d.tiStatus) : 'not set up (needs a paid TradeIndia membership — see the v12 guide)'}</div>
+    <div class="kv" style="margin-top:6px"><b>Enquiry emails</b> (ExportersIndia, Justdial, your website…): Gmail search <code>${esc(d.mailQuery || '—')}</code></div>
+    <p class="hint">Checked automatically every 15 minutes. New enquiries go to the list <b>${esc(d.event)}</b>, get the “thank you for your enquiry” email sequence, and are assigned in turn to the team. ${d.total} portal leads so far.</p>
+    <div class="btns"><button class="btn" id="ptPull" type="button">⟳ Check now</button><button class="btn sec" id="ptOpen" type="button">Open in CRM</button></div><p class="hint" id="ptOut"></p>`;
+  $('#ptPull').onclick = async () => { $('#ptOut').textContent = 'Checking…'; try { const x = await api('portalPull', {}, { timeout: 180000 }); renderPortals(x); $('#ptOut').textContent = `✓ ${x.added} new enquir${x.added === 1 ? 'y' : 'ies'}`; } catch(e){ $('#ptOut').innerHTML = `<span class="err">${esc(e.message)}</span>`; } };
+  $('#ptOpen').onclick = () => { history.back(); setTimeout(() => { show('crm'); $('#crmEvent').dataset.touched = '1'; $('#crmEvent').value = d.event; loadCRM(); }, 50); };
+}
+
+// ---------- Bulk email editor with preview for every lead ----------
+out.exclude = new Set(); out.focus = '';
+function exclNote(){ $('#exclInfo').textContent = out.exclude.size ? `${out.exclude.size} lead${out.exclude.size === 1 ? '' : 's'} left out by you (in the editor).` : ''; }
+$('#btnEditor').addEventListener('click', () => {
+  if (out.channel !== 'email'){ toast('The editor is for email campaigns — switch the channel to Email'); return; }
+  $('#edSubj').value = $('#msgSubject').value; $('#edBody').value = $('#msgBody').value;
+  $('#editorPanel').classList.add('show'); history.pushState({ p: 'editor' }, ''); edLoad();
+});
+let edTimer = null;
+function edSync(){ $('#msgSubject').value = $('#edSubj').value; $('#msgBody').value = $('#edBody').value; invalidateApproval(); clearTimeout(edTimer); edTimer = setTimeout(() => edLoad(true), 600); }
+['#edSubj', '#edBody'].forEach(id => $(id).addEventListener('input', edSync));
+$('#edAI').addEventListener('change', () => edLoad(true));
+$('#edTags').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const ta = $('#edBody'), tag = '{{' + b.dataset.t + '}}', s = ta.selectionStart ?? ta.value.length;
+  ta.value = ta.value.slice(0, s) + tag + ta.value.slice(ta.selectionEnd ?? s); ta.focus(); ta.selectionStart = ta.selectionEnd = s + tag.length; edSync();
+});
+async function edLoad(previewOnly){
+  if (!previewOnly) $('#edList').innerHTML = '<div class="hint">Loading recipients…</div>';
+  $('#edPrev').innerHTML = '<div class="hint">' + ($('#edAI').checked ? 'AI is personalising…' : 'Loading…') + '</div>';
+  try {
+    const d = await api('previewMany', Object.assign(evSel(), { channel: 'email', filter: outFilter(), subject: $('#edSubj').value, body: $('#edBody').value, focus: out.focus, ai: $('#edAI').checked, repName: repSig(), limit: 200 }), { admin: true, timeout: 90000 });
+    out.edList = d.list;
+    if (!previewOnly || !$('#edList').children.length) renderEdList(d);
+    const p = d.preview;
+    if (p){ out.focus = p.id; $$('#edList .r').forEach(r => r.classList.toggle('on', r.dataset.id === p.id));
+      const l = d.list.find(x => x.id === p.id) || {};
+      $('#edWho').textContent = (l.name || '') + (l.company ? ' · ' + l.company : '');
+      const ai = $('#edAI').checked && p.aiBody;
+      $('#edPrev').innerHTML = `<div class="to">To: ${esc(l.to || '')}</div><div class="sub">${esc(ai ? p.aiSubject : p.subject)}</div>${esc(ai ? p.aiBody : p.body)}
+        <p class="hint" style="margin-top:10px">${ai ? '✨ AI-personalised from the visit notes, products and how you met. ' : ''}${p.aiError ? '<span class="err">AI: ' + esc(p.aiError) + '</span> ' : ''}How we met: ${esc(String(l.how || '—').replace(/\.$/, ''))}${l.models ? ' · Models: ' + esc(l.models) : ''}. Signature and unsubscribe link are added when sending.</p>`;
+    } else $('#edPrev').innerHTML = '<div class="hint">' + ($('#edBody').value.trim() ? 'No leads match this audience.' : 'Write the message first.') + '</div>';
+  } catch(e){ $('#edPrev').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function renderEdList(d){
+  const inc = d.list.filter(x => !out.exclude.has(x.id)).length;
+  $('#edCount').textContent = `${d.total} in this audience`;
+  $('#edInc').textContent = `${inc} will get it${d.total > d.list.length ? ' (first ' + d.list.length + ' shown)' : ''}`;
+  $('#edList').innerHTML = d.list.map(x => `<div class="r ${out.exclude.has(x.id) ? 'x' : ''} ${x.id === out.focus ? 'on' : ''}" data-id="${esc(x.id)}"><input type="checkbox" data-inc="${esc(x.id)}" ${out.exclude.has(x.id) ? '' : 'checked'} title="Include">
+    <div class="w"><b>${esc(x.name || '—')}</b> · ${esc(x.company || '')}<div class="hint">${esc(x.to)} · ${esc(x.event || '')}${x.source ? ' · ' + esc(x.source) : ''}</div></div></div>`).join('') || '<div class="hint">No leads match.</div>';
+}
+$('#edList').addEventListener('click', e => {
+  const r = e.target.closest('.r'); if (!r) return;
+  if (e.target.matches('[data-inc]')){ const id = e.target.dataset.inc; e.target.checked ? out.exclude.delete(id) : out.exclude.add(id); r.classList.toggle('x', !e.target.checked);
+    $('#edInc').textContent = `${out.edList.filter(x => !out.exclude.has(x.id)).length} will get it`; exclNote(); refreshAudience(); invalidateApproval(); return; }
+  out.focus = r.dataset.id; edLoad(true);
+});
+
+// ---------- Office call (Exotel) & Hunter on the lead ----------
+async function officeCall(){
+  if (!confirm(`Call ${cur.name || cur.company} from the office number?\n\nYour mobile rings first — pick up and you are connected. The call is recorded and summarised in the lead.`)) return;
+  try { const d = await api('clickCall', { id: cur.id }, { timeout: 30000 }); toast('📞 ' + d.message, 5000); }
+  catch(e){ toast(e.message, 5000); }
+}
+async function hunterOne(){
+  toast('Looking for the email with Hunter…');
+  try { const d = await api('hunterFind', { leadId: cur.id }, { timeout: 45000 });
+    if (!d.found){ toast('Hunter did not find an email for this person'); return; }
+    Object.assign(cur, d.lead || { email: d.email }); renderLead(); renderCRM(); toast(`✓ ${d.email} (confidence ${d.score}%)`, 4000); }
+  catch(e){ toast(e.message, 4500); }
+}
+// ---------- Hunter in Search Person ----------
+const hn = { people: [], domain: '' };
+$('#apHunter').addEventListener('click', () => hunterSearch());
+async function hunterSearch(){
+  const dom = (ap.org && ap.org.domain) || (looksDomain($('#apCo').value) ? $('#apCo').value.trim() : '');
+  if (!dom){ toast('Hunter needs the company website — select the company or type its website'); return; }
+  $('#apHunterCard').hidden = false; $('#hnList').innerHTML = '<div class="hint">Searching Hunter…</div>';
+  const dep = (/sales|purchase|procure/i.test($('#apTitles').value) ? 'sales' : /maint|plant|engineer|operation|project/i.test($('#apTitles').value) ? 'operations' : /it\b|data cent/i.test($('#apTitles').value) ? 'it' : /director|ceo|md|owner/i.test($('#apTitles').value) ? 'executive' : '');
+  try {
+    const d = await api('hunterFind', { domain: dom, department: dep }, { timeout: 45000 }); hn.people = d.people; hn.domain = d.domain; hn.org = d.organization;
+    $('#hnInfo').textContent = `${d.people.length} at ${d.domain}${d.pattern ? ' · pattern ' + d.pattern + '@' + d.domain : ''}${dep ? ' · ' + dep : ''}`;
+    $('#hnList').innerHTML = d.people.length ? d.people.map((p, i) => `<div class="person"><input type="checkbox" data-hi="${i}"><div class="w"><b>${esc(p.firstName)} ${esc(p.lastName)}</b><div class="t">${esc(p.title || p.department || '')}</div>
+      <div class="tags"><span class="tag y">✉ ${esc(p.email)}</span><span class="tag">${p.confidence}% sure</span>${p.phone ? '<span class="tag y">📱</span>' : ''}</div></div>
+      ${p.linkedin ? `<a class="btn sm ghost" href="${esc(p.linkedin)}" target="_blank" rel="noopener">in ✓</a>` : ''}</div>`).join('') : '<div class="hint">Hunter has no addresses for this company.</div>';
+  } catch(e){ $('#hnList').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+$('#hnSave').addEventListener('click', async () => {
+  const sel = $$('#hnList input[data-hi]:checked').map(i => hn.people[+i.dataset.hi]); if (!sel.length){ toast('Tick at least one person'); return; }
+  try { const d = await api('hunterSave', { people: sel, domain: hn.domain, company: (ap.org && ap.org.name) || hn.org || hn.domain, event: $('#apList').value }, { timeout: 60000 });
+    toast(`✓ ${d.added} saved as leads in “${$('#apList').value}”`, 4000); crm.loadedAt = ''; $$('#hnList input[data-hi]:checked').forEach(i => { i.checked = false; i.disabled = true; }); }
+  catch(e){ toast(e.message, 4500); }
+});
+
+// ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
+setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
+const isDesktop = () => matchMedia('(min-width:1000px)').matches;
+function fillDrawer(){ $('#drName').textContent = me().name || 'Not signed in'; $('#drRole').textContent = me().role ? me().role + ' · ' + (me().username || '') : ''; $('#drVer').textContent = 'Version ' + APP_VERSION;
+  $$('#toolsPanel [data-mgr]').forEach(b => b.hidden = !isMgr()); }
+fillDrawer();
+function closeDrawer(){ $('#toolsPanel').classList.remove('show'); $('#drawerBg').classList.remove('show'); }
+$('#drawerBg').addEventListener('click', () => history.back());
+// remember which panel is open, so ⟳ / reopening the app comes back to it
+function rememberPanel(p, id){ try { localStorage.setItem('expo_panel', JSON.stringify({ p, id: id || '' })); } catch {} }
+function forgetPanel(){ try { localStorage.removeItem('expo_panel'); } catch {} }
+function restorePanel(){
+  const r = readJSON('expo_panel', null); if (!r || !settings.token) return;
+  if (r.p === 'lead' && r.id) openLead(r.id);
+  else if (r.p === 'person') { openPerson(); history.pushState({ p: 'person' }, ''); }
+  else if (r.p === 'qr') { openQRTool(); history.pushState({ p: 'qr' }, ''); }
+  else if (r.p === 'results' && isMgr()) { openResults(); history.pushState({ p: 'results' }, ''); }
+  else if (r.p === 'im' && isMgr()) { openIM(); history.pushState({ p: 'im' }, ''); }
+  else if (r.p === 'calls' && isMgr()) { openCalls(); history.pushState({ p: 'calls' }, ''); }
+  else if (['import', 'dupes', 'portals'].includes(r.p) && isMgr()) { ({ import: openImport, dupes: openDupes, portals: openPortals })[r.p](); history.pushState({ p: r.p }, ''); }
+  else if (r.p === 'gst') { $('#gstPanel').classList.add('show'); history.pushState({ p: 'gst' }, ''); }
+}
+async function openCalls(){
+  $('#callsPanel').classList.add('show'); $('#callsBody').innerHTML = '<div class="hint">Loading…</div>';
+  try {
+    const d = await api('aiCalls', {}, { timeout: 90000 });
+    $('#callsBody').innerHTML = !d.ready ? `<div class="card"><h2>Not set up yet</h2><p class="hint">Add BOLNA_API_KEY and at least one voice agent in BOLNA_AGENTS in Code.gs, run setup and deploy a new version (see the v11 guide).</p></div>`
+      : `<div class="card"><h2>🤖 AI voice calls</h2><div class="kv">Voice agents (one is picked at random per call): <b>${esc(d.agents.join(', '))}</b><br>Calling hours: <b>${esc(d.window)}</b>, Mon–Sat ${d.inWindow ? '· <b class="ok">open now</b>' : '· closed now'}<br>
+          Auto-call new IndiaMART enquiries: <b>${d.autoIndiamart ? 'ON' : 'off'}</b></div>
+          <p class="hint">Start a call from a lead (🤖 AI call) or select leads in the CRM on a laptop. Qualified leads become Hot, are assigned automatically and the owner gets an email.</p></div>
+        <div class="card"><h2>Recent calls</h2>${d.calls.length ? d.calls.map(c => `<div class="item" style="align-items:flex-start"><div class="w"><b>${esc(c.name || c.company)}</b> · ${esc(c.company)}<br>
+          <span class="hint">${esc(c.at.slice(5, 16))} · ${esc(c.agent)} · ${c.done ? esc(c.status || c.done) : '⏳ running'}</span>${c.result ? `<div class="why">${esc(c.result)}</div>` : ''}</div>
+          <button class="btn sm sec" data-open="${esc(c.leadId)}">Open</button></div>`).join('') : '<div class="hint">No calls yet.</div>'}</div>`;
+    $('#callsBody').onclick = e => { const b = e.target.closest('[data-open]'); if (b) openLead(b.dataset.open); };
+  } catch(e){ $('#callsBody').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+async function startAICall(ids){
+  if (!ids.length) return;
+  if (!confirm(`Start an AI voice call to ${ids.length} lead${ids.length > 1 ? 's' : ''}?\n\nA voice agent calls on behalf of E+E, asks the qualifying questions and writes the result back to Lead Hub.`)) return;
+  try { const d = await api('aiCall', { ids }, { timeout: 120000 });
+    toast(`🤖 ${d.started} call${d.started === 1 ? '' : 's'} started` + (d.skipped.length ? ' · skipped: ' + d.skipped.join('; ') : ''), 6000); }
+  catch(e){ toast(e.message, 5000); }
+}
+
+// ---------- Desktop CRM: table + bulk actions ----------
+const crmSel = new Set(); let crmSort = { k: '', dir: 1 };
+function wideCRM(){ $('#view-crm').classList.toggle('wide-on', isDesktop()); }
+matchMedia('(min-width:1000px)').addEventListener('change', () => { wideCRM(); if ($('#view-crm').classList.contains('active')) renderCRM(); });
+wideCRM();
+function renderCRMTable(rows){
+  const cols = [['name', 'Name'], ['company', 'Company'], ['event', 'Event / list'], ['stage', 'Stage'], ['score', 'Score'], ['priority', 'Priority'], ['owner', 'Assigned to'],
+    ['nextFollowUp', 'Next follow-up'], ['lastEmailAt', 'Last email'], ['models', 'Products / models'], ['aiCallStatus', 'AI call']];
+  if (crmSort.k) rows = rows.slice().sort((a, b) => { const x = String(a[crmSort.k] || ''), y = String(b[crmSort.k] || ''); return (crmSort.k === 'score' ? (+x - +y) : x.localeCompare(y)) * crmSort.dir; });
+  const allSel = rows.length && rows.every(l => crmSel.has(l.id));
+  $('#crmTable').innerHTML = `<table class="crmt"><tr><th class="ck"><input type="checkbox" id="ckAll" ${allSel ? 'checked' : ''}></th>${cols.map(([k, t]) => `<th data-sort="${k}">${t}${crmSort.k === k ? (crmSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr>
+    ${rows.map(l => `<tr data-id="${esc(l.id)}"><td class="ck"><input type="checkbox" data-ck="${esc(l.id)}" ${crmSel.has(l.id) ? 'checked' : ''}></td>
+      <td><b>${esc(l.name || '—')}</b><div class="hint">${esc(l.designation || '')}</div></td><td>${esc(l.company)}<div class="hint">${esc([l.city, l.state].filter(Boolean).join(', '))}</div></td>
+      <td>${esc(l.event)}</td><td>${stageBadge(l.stage)}</td><td>${l.grade ? `<span class="badge b-${l.grade}">${l.grade} ${esc(l.score)}</span>` : ''}</td>
+      <td>${l.priority ? `<span class="badge b-${l.priority.toLowerCase()}">${esc(l.priority)}</span>` : ''}</td><td>${esc(l.owner || l.capturedBy || '')}</td>
+      <td>${esc(l.nextFollowUp || '')}</td><td>${esc(String(l.lastEmailAt || '').slice(0, 10))}${l.repliedAt ? ' <b class="ok">💬</b>' : ''}</td>
+      <td>${esc(l.models || l.products || '')}</td><td>${esc(l.aiCallStatus || '')}</td></tr>`).join('')}</table>`;
+  updBulk(rows);
+}
+function updBulk(rows){
+  const n = crmSel.size, bar = $('#bulkBar'); bar.classList.toggle('show', n > 0 && isDesktop());
+  $('#bulkN').textContent = n + ' selected';
+  $$('#bulkBar .mgr-only').forEach(e => e.hidden = !isMgr());
+  $('#bkOwner').innerHTML = '<option value="">Assign to…</option>' + masters.assignTo.map(v => `<option>${esc(v)}</option>`).join('');
+  $('#bkStage').innerHTML = '<option value="">Set stage…</option>' + STAGES.map(v => `<option>${esc(v)}</option>`).join('');
+}
+$('#crmTable').addEventListener('click', e => {
+  const th = e.target.closest('[data-sort]'); if (th){ const k = th.dataset.sort; crmSort = { k, dir: crmSort.k === k ? -crmSort.dir : 1 }; renderCRM(); return; }
+  if (e.target.id === 'ckAll'){ const on = e.target.checked; $$('#crmTable [data-ck]').forEach(c => { c.checked = on; on ? crmSel.add(c.dataset.ck) : crmSel.delete(c.dataset.ck); }); updBulk(); return; }
+  const ck = e.target.closest('[data-ck]'); if (ck){ ck.checked ? crmSel.add(ck.dataset.ck) : crmSel.delete(ck.dataset.ck); updBulk(); return; }
+  if (e.target.closest('td.ck')) return;
+  const tr = e.target.closest('tr[data-id]'); if (tr) openLead(tr.dataset.id);
+});
+async function bulk(changes, label){
+  const ids = [...crmSel]; if (!ids.length) return;
+  if (!confirm(`${label} for ${ids.length} lead(s)?`)) return;
+  try { const d = await api('bulkUpdate', { ids, changes }, { timeout: 120000 }); toast(`✓ ${d.changed} lead(s) updated`); crmSel.clear(); await loadCRM(true); }
+  catch(e){ toast(e.message); }
+}
+$('#bkOwner').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (v) bulk({ owner: v }, 'Assign to ' + v); });
+$('#bkStage').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (v) bulk({ stage: v }, 'Set stage “' + v + '”'); });
+$('#bkHot').addEventListener('click', () => bulk({ priority: 'Hot' }, 'Mark as Hot'));
+$('#bkCall').addEventListener('click', () => startAICall([...crmSel]));
+$('#bkClear').addEventListener('click', () => { crmSel.clear(); renderCRM(); });
+$('#bkCsv').addEventListener('click', () => {
+  const rows = crm.leads.filter(l => crmSel.has(l.id)); if (!rows.length) return;
+  const keys = ['name','designation','company','phone','email','city','state','pincode','country','industry','customerType','products','models','event','stage','priority','grade','score','owner','nextFollowUp','notes','source','leadSource','capturedAt','capturedBy','linkedin','website','aiCallStatus'];
+  const cell = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [keys, ...rows.map(l => keys.map(k => l[k]))].map(r => r.map(cell).join(',')).join('\r\n');
+  download(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }), `leads_${today()}.csv`);
+});
+
 // ---------- Install / offline ----------
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#btnInstall').style.display = ''; });
@@ -3147,13 +3675,14 @@ if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controlle
 $('#lgVer').textContent = APP_VERSION;
 renderMasters(); renderModelPick(); restoreDraft();
 renderHeader();
-show(['new','leads','crm','find','out','settings'].includes(localStorage.getItem('expo_tab')) ? localStorage.getItem('expo_tab') : 'new');
+show(['dash','new','leads','crm','find','out','settings'].includes(localStorage.getItem('expo_tab')) ? localStorage.getItem('expo_tab') : 'new');
 if (!settings.token) showLogin();
 else if (settings.user && settings.user.mustChange) showLogin(true);
 else {
   if (navigator.onLine && settings.scriptUrl) { loadEventList(); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates(); }
   if (!settings.event) setTimeout(() => toast('Tip: pick the event in Settings before the show starts'), 600);
   sync(false);
+  setTimeout(restorePanel, 300);
 }
 })();
 </script>
