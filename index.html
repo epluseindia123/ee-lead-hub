@@ -2792,7 +2792,7 @@ async function openIM(){
     $('#imBody').innerHTML = !s.configured ? '<h2>Not set up yet</h2><p class="hint">Add your IndiaMART Pull API key as INDIAMART_KEY in Code.gs (see the v9 guide), run setup and deploy a new version.</p>'
       : `<h2>IndiaMART → Lead Hub</h2><div class="kv">Enquiries in Lead Hub: <b>${s.total}</b><br>Last check: ${esc(s.last)}<br>New in last check: <b>${s.lastAdded}</b><br>
          List: <b>${esc(s.event)}</b> · Assigned to: ${s.assign && s.assign.length ? esc(s.assign.join(', ')) + ' (in turn)' : 'nobody (unassigned)'}</div>
-         <p class="hint">Checked automatically every 15 minutes. IndiaMART allows one check every 5 minutes.</p>
+         <p class="hint">Checked automatically every 5 minutes (the fastest IndiaMART allows).</p>
          <div class="btns"><button class="btn" id="imPull" type="button">⟳ Pull now</button><button class="btn sec" id="imOpen" type="button">Open in CRM</button></div><p class="hint" id="imOut"></p>`;
     if (s.autoReply) $('#imBody').insertAdjacentHTML('beforeend', `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
       <h2>🔁 Automatic reply to every enquiry ${s.autoReply.status === 'active' ? '<span class="badge st-active">● ON</span>' : '<span class="badge st-paused">OFF</span>'}</h2>
