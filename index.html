@@ -473,6 +473,7 @@
         <button class="btn danger" id="btnClear">Remove synced leads</button>
       </div>
       <p class="hint">Only removes leads already safe in the Google Sheet. Unsynced leads are never removed.</p>
+      <p class="hint" style="margin-top:10px">App version: <b id="appVer"></b> · <button class="linkbtn" id="btnUpdate" style="padding:0">Check for update</button></p>
     </div>
   </section>
 </main>
@@ -543,6 +544,7 @@
 <script>
 (() => {
 'use strict';
+const APP_VERSION = 'v7 (Apollo deep dive)';
 const LS_LEADS = 'expo_leads_v1', LS_SET = 'expo_settings_v1', LS_CRM = 'expo_crm_cache_v1';
 // Capture columns sent to the sheet (server adds the CRM columns)
 const FIELDS = [
@@ -1892,6 +1894,15 @@ $('#btnInstall').addEventListener('click', async () => { if (!deferredPrompt) re
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 try { localStorage.removeItem('expo_ocr_ready'); } catch {}
+$('#appVer').textContent = APP_VERSION;
+$('#btnUpdate').addEventListener('click', async () => {
+  if (!navigator.onLine){ toast('Connect to the internet first'); return; }
+  toast('Checking for updates…');
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch {}
+  setTimeout(() => location.reload(), 800);
+});
+const hadSW = !!(navigator.serviceWorker && navigator.serviceWorker.controller);   // reload only when an UPDATE takes over, not on first install
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !sessionStorage.getItem('swReloaded')){ sessionStorage.setItem('swReloaded', '1'); location.reload(); } });
 
 renderHeader();
 if (navigator.onLine && settings.scriptUrl) loadEventList();
