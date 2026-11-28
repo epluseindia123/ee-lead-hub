@@ -15,6 +15,7 @@
     --green:#1f8a4c; --green-bg:#e4f5ea; --red:#b3261e; --red-bg:#fdecea; --blue:#2e6da4; --blue-bg:#e1edf8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
   html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   button{font:inherit;color:inherit}
   header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
@@ -142,6 +143,20 @@
   .dstat{font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px}
   .ds-Draft{background:var(--amber-bg);color:var(--amber)}.ds-Approved{background:var(--green-bg);color:var(--green)}.ds-Failed{background:var(--red-bg);color:var(--red)}
   .b-pros{background:#e1edf8;color:var(--blue)}
+  .selbar{position:sticky;bottom:80px;z-index:4;margin-top:8px;display:none}
+  .selbar.show{display:block}
+  .selbar .btn{box-shadow:0 6px 16px rgba(11,93,75,.25)}
+  .pros .ck{width:22px;height:22px;margin-top:2px}
+  .person{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+  .person:last-child{border-bottom:0}
+  .person .w{flex:1;min-width:0}.person .t{font-size:13px;color:var(--muted)}
+  .person .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+  .tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#eef1ee;color:#55605a}
+  .tag.y{background:var(--green-bg);color:var(--green)}.tag.b{background:var(--blue-bg);color:var(--blue)}
+  .coprof{background:#f7f8f6;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+  .ddco{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+  .ddco .h{display:flex;gap:8px;align-items:center}.ddco .h b{flex:1}
+  .ddco input{padding:8px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -287,6 +302,7 @@
     </div>
     <div id="map" hidden></div>
     <div id="findList"></div>
+    <div class="selbar" id="findSelBar"><button class="btn" id="findDeep">👥 Find people at <span id="findSelN">0</span> selected companies</button></div>
   </section>
 
   <!-- ================= OUTREACH ================= -->
@@ -479,6 +495,38 @@
 <div class="panel" id="qrPanel">
   <div class="ph"><button id="qrBack">✕</button><div class="t">Scan badge / card QR</div></div>
   <div class="pb"><div class="qr-frame"><video id="qrVideo" playsinline muted></video></div><p class="hint" id="qrMsg">Point at the QR code on the visitor's badge or digital card.</p></div>
+</div>
+<!-- Apollo deep dive -->
+<div class="panel" id="ddPanel">
+  <div class="ph"><button id="ddBack">←</button><div class="t" id="ddTitle">People (Apollo)</div></div>
+  <div class="pb" id="ddBody">
+    <div id="ddCos"></div>
+    <div class="card">
+      <h2>1 · Who are you looking for?</h2>
+      <label>Department / job titles <span class="hint">(comma separated)</span></label>
+      <input id="ddTitles" placeholder="e.g. design engineer, maintenance manager, purchase">
+      <div class="chips" id="ddSen" data-mode="multi" style="margin-top:8px">
+        <button type="button" class="chip sm" data-v="manager">Manager</button><button type="button" class="chip sm" data-v="senior">Senior</button>
+        <button type="button" class="chip sm" data-v="head">Head / Director</button><button type="button" class="chip sm" data-v="vp">VP / CXO / Owner</button>
+      </div>
+      <label class="check"><input type="checkbox" id="ddStrict"> Exact titles only</label>
+      <div class="btns"><button class="btn" id="ddSearch">🔍 Find people (free)</button><a class="btn ghost" id="ddLinkedIn" target="_blank" rel="noopener">in LinkedIn search</a></div>
+      <p class="hint" id="ddInfo">Apollo's people search is free — it shows who exists and whether an email/phone is available. Contact details are revealed in step 2.</p>
+    </div>
+    <div class="card" id="ddResCard" hidden>
+      <h2>2 · Select people <span style="margin-left:auto" class="hint" id="ddCount"></span></h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sec" id="ddAll">Select all</button><button class="btn sm sec" id="ddAllEmail">All with email</button><button class="btn sm ghost" id="ddNone">None</button></div>
+      <div id="ddList"></div>
+      <button class="btn sm ghost" id="ddMore" hidden style="margin-top:8px;width:100%">Load more</button>
+      <label class="check" style="margin-top:10px"><input type="checkbox" id="ddPhones"> Also find mobile numbers <span class="hint">(+8 credits for each mobile found · arrives in 1–5 min)</span></label>
+      <label class="check"><input type="checkbox" id="ddSave" checked> Save them to my Apollo contacts (label “Lead Hub”)</label>
+    </div>
+    <div class="card" id="ddDone" hidden><h2>✓ Enriched — saved as leads</h2><div id="ddDoneList"></div><p class="hint" id="ddPhoneInfo"></p></div>
+    <div style="height:70px"></div>
+  </div>
+  <div style="position:sticky;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)">
+    <button class="btn" id="ddEnrich" disabled>⚡ Enrich selected</button>
+  </div>
 </div>
 <!-- Draft review -->
 <div class="panel" id="draftPanel">
@@ -1096,6 +1144,11 @@ function renderLead(){
       <div id="lpResearch">${researchHtml(l)}</div>
     </div>
     <div class="card">
+      <h2>👥 People at ${esc(l.company || 'this company')}</h2>
+      <p class="hint" style="margin-top:0">Find more contacts here via Apollo — by department or title — then reveal their email, LinkedIn and mobile.</p>
+      <button class="btn sec sm" data-act="people">👥 Find people (Apollo)</button>
+    </div>
+    <div class="card">
       <h2>✉ Personalised first email ${l.draftStatus ? `<span class="dstat ds-${esc(l.draftStatus)}">${esc(l.draftStatus)}</span>` : ''}</h2>
       <div id="lpDraft"></div>
     </div>
@@ -1176,6 +1229,8 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'mail') sendMailOne(cur, `Following up from ${cur.event}`, `Dear ${firstName(cur.name)},\n\n`);
   if (act === 'enrich') enrichOne();
   if (act === 'ideal') toggleIdeal();
+  if (act === 'people') openDeepDive([{ name: cur.company, domain: domainOf(cur.website) || (/@/.test(cur.email || '') && !/gmail|yahoo|hotmail|outlook|rediff/i.test(cur.email) ? cur.email.split('@')[1] : ''),
+    website: cur.website, address: cur.address, lat: cur.lat, lng: cur.lng, placeId: cur.placeId, fit: cur.fitScore, city: cur.city, event: cur.event }]);
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
   if (act === 'dyn') markDynamics();
   if (act === 'research') doResearch(a);
@@ -1608,7 +1663,7 @@ async function runFind(pos){
   try {
     const d = await api('prospects', { lat: pos.lat, lng: pos.lng, area: $('#findArea').value.trim(), radiusKm: +$('#findRadius').value,
       query: fnd.mode === 'kw' ? $('#findKw').value.trim() : '' }, { timeout: 180000 });
-    fnd.results = d.results; fnd.center = d.center;
+    fnd.results = d.results; fnd.center = d.center; updateSelBar();
     const fresh = d.results.filter(x => !x.inCrm).length;
     $('#findInfo').innerHTML = `${d.results.length} found (${fresh} new) · searched: ${d.queries.map(esc).join(', ')}`;
     renderFind(); await drawMap();
@@ -1617,12 +1672,13 @@ async function runFind(pos){
 function renderFind(){
   $('#findList').innerHTML = fnd.results.length ? fnd.results.map((x, i) => `
     <div class="pros" data-i="${i}" id="pros${i}">
-      <div class="t"><div class="w"><b>${esc(x.name)}</b><div class="hint" style="margin:2px 0">${esc(x.type)}${x.distanceKm != null ? ' · ' + x.distanceKm + ' km' : ''} · ${esc(x.address)}</div></div>
+      <div class="t"><input type="checkbox" class="ck" data-sel="${i}" ${x.sel ? 'checked' : ''}><div class="w"><b>${esc(x.name)}</b><div class="hint" style="margin:2px 0">${esc(x.type)}${x.distanceKm != null ? ' · ' + x.distanceKm + ' km' : ''} · ${esc(x.address)}</div></div>
         ${x.inCrm ? '<span class="fit x">in Lead Hub</span>' : x.fit != null ? fitBadge(x.fit) : ''}</div>
       ${x.reason ? `<div style="font-size:14px">🤖 ${esc(x.reason)}${x.product ? ' · <b>' + esc(x.product) + '</b>' : ''}</div>` : ''}
       <div class="row3">
         ${x.inCrm ? `<button class="btn sm sec" data-f="open">Open (${esc(x.inCrm.stage || 'New')})</button>` : x.added ? `<button class="btn sm sec" data-f="open">✓ Added — open</button>` : `<button class="btn sm" data-f="add">＋ Add as prospect</button>`}
-        ${x.website ? `<a class="btn sm ghost" href="${esc(x.website)}" target="_blank" rel="noopener">🌐 Site</a>` : ''}
+        <button class="btn sm sec" data-f="people">👥 People</button>
+        ${x.website ? `<a class="btn sm ghost" href="${esc(x.website)}" target="_blank" rel="noopener">🌐</a>` : ''}
         ${x.phone ? `<a class="btn sm ghost" href="tel:${esc(x.phone.replace(/\s/g, ''))}">📞</a>` : ''}
         <a class="btn sm ghost" href="${esc(x.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name + ' ' + x.address))}" target="_blank" rel="noopener">🧭</a>
       </div>
@@ -1649,9 +1705,19 @@ async function drawMap(){
     bounds.push([x.lat, x.lng]); });
   setTimeout(() => { fnd.map.invalidateSize(); fnd.map.fitBounds(bounds, { padding: [24, 24], maxZoom: 13 }); }, 50);
 }
+$('#findList').addEventListener('change', e => {
+  const c = e.target.closest('[data-sel]'); if (!c) return;
+  fnd.results[+c.dataset.sel].sel = c.checked; updateSelBar();
+});
+function updateSelBar(){ const n = fnd.results.filter(x => x.sel).length; $('#findSelN').textContent = n; $('#findSelBar').classList.toggle('show', n > 0); }
+$('#findDeep').addEventListener('click', () => openDeepDive(fnd.results.filter(x => x.sel).map(placeToCo)));
+const placeToCo = x => ({ name: x.name, domain: domainOf(x.website), website: x.website || '', address: x.address, lat: x.lat, lng: x.lng, placeId: x.placeId,
+  fit: x.fit, city: (String(x.address).split(',').map(s => s.trim()).slice(-3, -2)[0] || '').replace(/\d{6}/, '').trim() });
+const domainOf = u => String(u || '').toLowerCase().trim().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#:]/)[0];
 $('#findList').addEventListener('click', async e => {
   const b = e.target.closest('[data-f]'); if (!b) return;
   const x = fnd.results[+b.closest('[data-i]').dataset.i];
+  if (b.dataset.f === 'people'){ openDeepDive([placeToCo(x)]); return; }
   if (b.dataset.f === 'add'){
     b.disabled = true; b.textContent = 'Adding…';
     try { const d = await api('addProspect', { place: x, by: settings.capturedBy }); x.added = d.lead; renderFind(); toast(d.existed ? 'Already in Lead Hub' : '✓ Added as prospect — research & write the first email from the lead page'); }
@@ -1662,6 +1728,134 @@ $('#findList').addEventListener('click', async e => {
     show('crm'); openLead(id);
   }
 });
+
+// ======================= APOLLO DEEP DIVE =======================
+const dd = { cos: [], people: [], page: 1, total: 0, pollT: null, pollUntil: 0 };
+bindChips($('#ddSen'));
+function openDeepDive(cos){
+  if (!cos.length) return;
+  dd.cos = cos.map(c => Object.assign({ profile: null }, c)); dd.people = []; dd.page = 1; dd.total = 0;
+  $('#ddTitle').textContent = cos.length === 1 ? '👥 ' + cos[0].name : `👥 ${cos.length} companies`;
+  $('#ddResCard').hidden = true; $('#ddDone').hidden = true; $('#ddList').innerHTML = ''; $('#ddDoneList').innerHTML = ''; $('#ddPhoneInfo').textContent = ''; $('#ddEnrich').disabled = true; $('#ddEnrich').textContent = '⚡ Enrich selected';
+  $('#ddInfo').textContent = "Apollo's people search is free — it shows who exists and whether an email/phone is available. Contact details are revealed in step 2.";
+  renderDdCos(); updateLinkedIn();
+  $('#ddPanel').classList.add('show'); history.pushState({ p: 'dd' }, '');
+}
+$('#ddBack').addEventListener('click', () => history.back());
+function renderDdCos(){
+  $('#ddCos').innerHTML = `<div class="card"><h2>Compan${dd.cos.length > 1 ? 'ies' : 'y'}</h2>` + dd.cos.map((c, i) => `
+    <div class="ddco" data-c="${i}">
+      <div class="h"><b>${esc(c.name)}</b>${c.fit != null && c.fit !== '' ? fitBadge(+c.fit) : ''}</div>
+      <input data-dom="${i}" value="${esc(c.domain)}" placeholder="website domain, e.g. zenlifepharma.in" style="margin-top:6px">
+      ${!c.domain ? '<div class="hint err" style="margin-top:4px">Type the company website domain — Apollo searches people by domain.</div>' : ''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn sm ghost" data-prof="${i}">🏢 Company profile <span class="hint">(1 credit)</span></button>
+        ${c.profile && c.profile.linkedin ? `<a class="btn sm ghost" href="${esc(c.profile.linkedin)}" target="_blank" rel="noopener">in Company page</a>` : ''}
+      </div>
+      ${c.profile ? `<div class="coprof">${c.profile.found === false ? 'Not found in Apollo for this domain.' :
+        `<b>${esc(c.profile.name)}</b> · ${esc(c.profile.employees ? c.profile.employees + ' employees' : '')} ${esc(c.profile.industry)}${c.profile.city ? ' · ' + esc(c.profile.city) : ''}
+        ${c.profile.phone ? '<br>📞 <a href="tel:' + esc(c.profile.phone) + '">' + esc(c.profile.phone) + '</a>' : ''}${c.profile.description ? '<br>' + esc(c.profile.description) : ''}`}</div>` : ''}
+    </div>`).join('') + '</div>';
+}
+$('#ddCos').addEventListener('input', e => { const d = e.target.closest('[data-dom]'); if (d){ dd.cos[+d.dataset.dom].domain = domainOf(d.value); } });
+$('#ddCos').addEventListener('click', async e => {
+  const b = e.target.closest('[data-prof]'); if (!b) return;
+  const c = dd.cos[+b.dataset.prof];
+  if (!c.domain){ toast('Type the website domain first'); return; }
+  if (!confirm('Look up this company in Apollo? Uses 1 Apollo credit.')) return;
+  b.disabled = true; b.textContent = 'Loading…';
+  try { const d = await api('apCompany', { domain: c.domain }, { timeout: 30000 }); c.profile = d.found ? d.company : { found: false }; renderDdCos(); }
+  catch(err){ toast(err.message); b.disabled = false; b.textContent = '🏢 Company profile'; }
+});
+function updateLinkedIn(){
+  const t = $('#ddTitles').value.split(',')[0].trim(), co = dd.cos.length === 1 ? dd.cos[0].name : '';
+  $('#ddLinkedIn').href = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent([t, co].filter(Boolean).join(' '));
+  $('#ddLinkedIn').style.display = dd.cos.length === 1 ? '' : 'none';
+}
+$('#ddTitles').addEventListener('input', updateLinkedIn);
+$('#ddSearch').addEventListener('click', () => ddSearch(1));
+$('#ddMore').addEventListener('click', () => ddSearch(dd.page + 1));
+async function ddSearch(page){
+  const domains = dd.cos.map(c => c.domain).filter(Boolean);
+  if (!domains.length){ toast('Add the website domain of the company first'); return; }
+  const missing = dd.cos.filter(c => !c.domain).length;
+  $('#ddInfo').textContent = '🔍 Searching Apollo…';
+  try {
+    const d = await api('apPeople', { domains, titles: $('#ddTitles').value, strict: $('#ddStrict').checked,
+      seniorities: $$('#ddSen .chip.sel').map(c => c.dataset.v), page }, { timeout: 45000 });
+    if (page === 1) dd.people = [];
+    d.people.forEach(p => { if (!dd.people.some(x => x.id === p.id)) dd.people.push(p); });
+    dd.page = d.page; dd.total = d.total;
+    $('#ddInfo').innerHTML = `Found <b>${d.total}</b> ${d.total === 1 ? 'person' : 'people'}${d.titles.length ? ' matching “' + d.titles.map(esc).join(', ') + '”' : ''}${missing ? ` · <span class="err">${missing} compan${missing > 1 ? 'ies' : 'y'} skipped (no domain)</span>` : ''}.`;
+    renderDdPeople();
+  } catch(e){ $('#ddInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function renderDdPeople(){
+  $('#ddResCard').hidden = false;
+  const groups = {};
+  dd.people.forEach((p, i) => { const k = p.company || 'Other'; (groups[k] = groups[k] || []).push([p, i]); });
+  $('#ddList').innerHTML = dd.people.length ? Object.entries(groups).map(([co, arr]) => `
+    ${Object.keys(groups).length > 1 ? `<div style="font-weight:800;margin-top:10px">${esc(co)} <span class="hint">(${arr.length})</span></div>` : ''}
+    ${arr.map(([p, i]) => `<label class="person"><input type="checkbox" data-pp="${i}" ${p.sel ? 'checked' : ''} ${p.done ? 'disabled' : ''}>
+      <div class="w"><b>${esc(p.firstName)} ${esc(p.lastName)}</b><div class="t">${esc(p.title || '—')}</div>
+      <div class="tags">${p.hasEmail ? '<span class="tag y">✉ email available</span>' : '<span class="tag">no email</span>'}
+        ${p.hasPhone ? '<span class="tag y">📞 phone</span>' : p.maybePhone ? '<span class="tag">📞 maybe</span>' : ''}
+        ${p.inLeadHub ? '<span class="tag b">already in Lead Hub</span>' : ''}${p.done ? '<span class="tag b">✓ enriched</span>' : ''}</div></div></label>`).join('')}`).join('')
+    : '<div class="empty">No one found — try broader titles, fewer filters, or check the domain.</div>';
+  $('#ddMore').hidden = dd.people.length >= dd.total || !dd.people.length;
+  $('#ddCount').textContent = dd.people.length + ' of ' + dd.total;
+  updateEnrichBtn();
+}
+$('#ddList').addEventListener('change', e => { const c = e.target.closest('[data-pp]'); if (!c) return; dd.people[+c.dataset.pp].sel = c.checked; updateEnrichBtn(); });
+$('#ddAll').addEventListener('click', () => { dd.people.forEach(p => { if (!p.done) p.sel = true; }); renderDdPeople(); });
+$('#ddAllEmail').addEventListener('click', () => { dd.people.forEach(p => { p.sel = !p.done && p.hasEmail; }); renderDdPeople(); });
+$('#ddNone').addEventListener('click', () => { dd.people.forEach(p => p.sel = false); renderDdPeople(); });
+$('#ddPhones').addEventListener('change', updateEnrichBtn);
+function updateEnrichBtn(){
+  const n = dd.people.filter(p => p.sel && !p.done).length, ph = $('#ddPhones').checked;
+  $('#ddEnrich').disabled = !n;
+  $('#ddEnrich').textContent = n ? `⚡ Enrich ${n} selected · ≈ ${n}${ph ? '–' + n * 9 : ''} credit${n === 1 && !ph ? '' : 's'}` : '⚡ Enrich selected';
+}
+$('#ddEnrich').addEventListener('click', async () => {
+  const sel = dd.people.filter(p => p.sel && !p.done), ph = $('#ddPhones').checked;
+  if (!sel.length) return;
+  if (!confirm(`Reveal contact details for ${sel.length} people?\n\nUses about ${sel.length} Apollo credit(s)${ph ? ' + 8 for each mobile number found' : ''}. Each person is saved as a lead in Lead Hub.`)) return;
+  const b = $('#ddEnrich'); b.disabled = true; b.textContent = 'Enriching…';
+  try {
+    const d = await api('apEnrich', { people: sel.map(p => ({ id: p.id, firstName: p.firstName, lastName: p.lastName, company: p.company })),
+      companies: dd.cos.map(c => ({ name: c.name, domain: c.domain, address: c.address, lat: c.lat, lng: c.lng, placeId: c.placeId, fit: c.fit, city: c.city, event: c.event })),
+      phones: ph, saveToApollo: $('#ddSave').checked, by: settings.capturedBy }, { timeout: 180000 });
+    sel.forEach(p => { p.sel = false; p.done = true; });
+    renderDdPeople();
+    $('#ddDone').hidden = false;
+    $('#ddDoneList').innerHTML += d.people.map(x => x.matched ? `
+      <div class="person"><div class="w"><b>${esc(x.name)}</b> ${x.isNew ? '<span class="tag y">new lead</span>' : '<span class="tag b">updated</span>'}
+        <div class="t">${esc(x.title)} · ${esc(x.company)}</div>
+        <div class="t">${x.email ? '✉ ' + esc(x.email) + (x.emailStatus ? ' <span class="tag ' + (x.emailStatus === 'verified' ? 'y' : '') + '">' + esc(x.emailStatus) + '</span>' : '') : 'no email found'}</div>
+        <div class="tags">${x.linkedin ? `<a class="tag b" href="${esc(x.linkedin)}" target="_blank" rel="noopener">in LinkedIn</a>` : ''}<button class="btn sm sec" data-open="${esc(x.leadId)}" style="padding:4px 10px">Open lead</button></div></div></div>`
+      : `<div class="person"><div class="w"><b>${esc(x.name)}</b><div class="t err">No match in Apollo — no credit used.</div></div></div>`).join('');
+    const msg = [`${d.added} new lead(s)`, d.updated ? d.updated + ' updated' : '', d.unmatched ? d.unmatched + ' not matched' : '', d.savedToApollo ? d.savedToApollo + ' saved to Apollo' : ''].filter(Boolean).join(' · ');
+    toast('✓ ' + msg, 4000);
+    if (d.errors.length) $('#ddPhoneInfo').innerHTML = `<span class="err">${esc(d.errors.join(' · '))}</span>`;
+    if (d.phonesPending){ dd.pollUntil = Date.now() + 6 * 60000; $('#ddPhoneInfo').textContent = `📞 Looking for mobile numbers for ${d.phonesPending} ${d.phonesPending === 1 ? 'person' : 'people'} — they usually arrive within a few minutes (you can leave this screen).`; pollPhones(); }
+    crm.loadedAt = ''; // refresh CRM next time
+  } catch(e){ toast('Enrichment failed: ' + e.message); }
+  finally { updateEnrichBtn(); }
+});
+$('#ddDoneList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  history.back(); setTimeout(() => { show('crm'); openLead(b.dataset.open); }, 250);
+});
+function pollPhones(){
+  clearTimeout(dd.pollT);
+  dd.pollT = setTimeout(async () => {
+    try { const d = await api('apPhones', {}, { timeout: 60000 });
+      if (d.updated){ toast(`📞 ${d.updated} phone number(s) added to leads`); $('#ddPhoneInfo').textContent = `📞 ${d.updated} phone number(s) received and saved.` + (d.pending ? ' Still waiting for some…' : ''); }
+      if (d.pending && Date.now() < dd.pollUntil) pollPhones();
+      else if (d.pending) $('#ddPhoneInfo').textContent = '📞 Some phone numbers are still on the way — they will be added automatically within 10 minutes.';
+    } catch { if (Date.now() < dd.pollUntil) pollPhones(); }
+  }, 20000);
+}
 
 // ---------- WhatsApp one-by-one sender (WhatsApp Business app) ----------
 const waq = { list: [], i: 0, sent: 0 };
