@@ -254,6 +254,15 @@
   .dupg label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:6px 0} .dupg input{width:20px;height:20px;flex:none}
   table.imp{border-collapse:collapse;font-size:12px;width:100%} table.imp td,table.imp th{border:1px solid var(--line);padding:4px 6px;white-space:nowrap}
   .mapr{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:4px 0;font-size:14px} .mapr select{padding:8px}
+  #fvBlack{position:fixed;inset:0;z-index:10000;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:none}
+  #fvBlackT{position:absolute;font-size:13px;color:#3a1010;font-weight:700;transition:top 1s,left 1s}
+  #fvBlackH{position:absolute;left:0;right:0;bottom:18%;text-align:center;color:#555;font-size:14px;transition:opacity 1.5s}
+  #fvBlackH.fade{opacity:0}
+  .rec-pill{border:0;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:2px;animation:recblink 1.6s infinite}
+  @keyframes recblink{50%{opacity:.6}}
+  .fvi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)} .fvi input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}
+  .fvi .w{flex:1;min-width:0} .fvi input[type=date]{width:140px;flex:none;padding:6px;font-size:13px} .fvi.done .w>div:first-child{text-decoration:line-through;opacity:.55}
+  h3.mh{font-size:14px;margin:14px 0 4px;color:var(--brand)} ul.mom{margin:0;padding-left:20px} ul.mom li{margin:3px 0}
   /* ---- desktop / laptop ---- */
   @media (min-width:1000px){
     body{padding-left:230px}
@@ -309,6 +318,7 @@
     <div class="ev" id="hdrEvent">Set event name in Settings</div>
   </div>
   <div class="hright">
+    <button class="rec-pill" id="hdrRec" type="button" hidden>● REC <span>0:00</span></button>
     <span class="pend" id="hdrPend">0</span>
     <span class="pill" id="hdrNet">…</span>
     <button class="hbtn" id="hdrRefresh" type="button" aria-label="Refresh this tab" title="Refresh">⟳</button>
@@ -812,6 +822,7 @@
 <div class="drawer" id="toolsPanel">
   <div class="dr-head"><img src="logo-mark.png" alt="E+E"><div><b id="drName"></b><span id="drRole"></span></div></div>
   <div class="tools">
+    <button data-tool="visits"><span class="ic">🎙</span><b>Field visits</b><span>Record a customer meeting → AI minutes (MOM) &amp; action items</span></button>
     <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
     <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
     <button data-tool="results" data-mgr><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics</span></button>
@@ -939,6 +950,10 @@
   <div class="ph"><button data-back>←</button><div class="t">Other portals</div></div>
   <div class="pb"><div class="card" id="portalBody"><div class="hint">Loading…</div></div></div>
 </div>
+<div class="panel" id="visitPanel">
+  <div class="ph"><button data-back>←</button><div class="t">Field visits</div></div>
+  <div class="pb" id="vpBody"></div>
+</div>
 <div class="panel" id="callsPanel">
   <div class="ph"><button data-back>←</button><div class="t">AI calls</div></div>
   <div class="pb" id="callsBody"><div class="hint">Loading…</div></div>
@@ -1025,10 +1040,11 @@
       <label>Apps Script web app URL</label><input id="lgUrl" autocapitalize="off" placeholder="https://script.google.com/macros/s/…/exec">
     </details>
     <button class="btn sec" id="lgInstall" type="button" hidden style="margin-top:14px">📲 Install Lead Hub on this phone</button>
-    <p class="hint" id="lgIOS" hidden style="margin-top:14px">📲 <b>iPhone / iPad:</b> tap <b>Share</b> (square with ↑ arrow) ▸ <b>Add to Home Screen</b> ▸ Add. Then open Lead Hub from the home screen and sign in there.</p>
+    <p class="hint" id="lgIOS" hidden style="margin-top:14px">📲 <b>iPhone / iPad:</b> tap <b>Share</b> (square with ↑ arrow — at the bottom in Safari, at the top right in Chrome) ▸ scroll down ▸ <b>Add to Home Screen</b> ▸ Add. Then open Lead Hub from the home screen and sign in there.</p>
     <div class="lg-foot">Only for the E+E team — ask your administrator for a login.<br>App designed by : Ankush Bhandari · <span id="lgVer"></span></div>
   </div>
 </div>
+<div id="fvBlack" hidden><div id="fvBlackT">● 0:00</div><div id="fvBlackH">Recording · hold anywhere for 2 seconds to wake</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1038,7 +1054,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v12.2';
+const APP_VERSION = 'v14.1';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -1441,7 +1457,7 @@ const photoDB = (() => {
   let dbp;
   const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('expo_photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
   const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction('photos', mode), q = fn(t.objectStore('photos')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
-  return { put:(k,v)=>tx('readwrite',s=>s.put(v,k)), get:k=>tx('readonly',s=>s.get(k)), del:k=>tx('readwrite',s=>s.delete(k)) };
+  return { put:(k,v)=>tx('readwrite',s=>s.put(v,k)), get:k=>tx('readonly',s=>s.get(k)), del:k=>tx('readwrite',s=>s.delete(k)), keys:()=>tx('readonly',s=>s.getAllKeys()) };
 })();
 const blobToB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
 
@@ -1691,6 +1707,7 @@ function renderLead(){
       ${l.website ? `<a href="${esc(/^http/.test(l.website) ? l.website : 'https://' + l.website)}" target="_blank" rel="noopener"><span class="ic">🌐</span>Website</a>` : `<button data-act="editsite"><span class="ic">🌐</span>Add site</button>`}
       ${l.lat && l.lng ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat)},${esc(l.lng)}" target="_blank" rel="noopener"><span class="ic">🧭</span>Directions</a>` : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((l.company || '') + ' ' + (l.city || ''))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Map</a>`}
       <button data-act="voice"><span class="ic">🎤</span>Voice note</button>
+      <button data-act="visit"><span class="ic">🎙</span>Record visit</button>
       ${out.who && out.who.exotel && ph ? '<button data-act="office"><span class="ic">☎</span>Office call</button>' : ''}
       ${out.who && out.who.hunter && !l.email ? '<button data-act="hunter"><span class="ic">✉</span>Find email</button>' : ''}
       ${isMgr() && out.who && out.who.voice ? '<button data-act="aicall"><span class="ic">🤖</span>AI call</button>' : ''}
@@ -1795,6 +1812,7 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
   if (act === 'dyn') markDynamics();
   if (act === 'voice') leadVoice();
+  if (act === 'visit') { const l = cur; closePanel(); history.pushState({ p: 'visits' }, ''); openVisits(fv.rec ? 'rec' : 'new', { leadId: l.id, company: l.company, contact: l.name }); }
   if (act === 'aicall') startAICall([cur.id]);
   if (act === 'research') doResearch(a);
   if (act === 'draft' || act === 'redraft') doDraft(a);
@@ -2555,7 +2573,7 @@ function afterLogin(){
   hideLogin(); renderHeader(); renderMasters();
   loadEventList(); sync(false); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates();
   const v = localStorage.getItem('expo_tab') || 'new'; show(v);
-  toast('Signed in as ' + me().name);
+  toast('Signed in as ' + me().name); fvBoot();
 }
 $('#btnLogout').addEventListener('click', () => {
   const pend = leads.filter(l => !l.synced || l.editPending).length;
@@ -2817,6 +2835,7 @@ $('#toolsPanel').addEventListener('click', e => {
   rememberPanel(t);
   if (t === 'calls') openCalls();
   if (t === 'person') openPerson(); if (t === 'qr') openQRTool(); if (t === 'results') openResults(); if (t === 'gst') { $('#gstPanel').classList.add('show'); setTimeout(() => $('#gstIn').focus(), 100); } if (t === 'im') openIM();
+  if (t === 'visits') openVisits();
   if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
 
@@ -3572,6 +3591,368 @@ $('#hnSave').addEventListener('click', async () => {
   catch(e){ toast(e.message, 4500); }
 });
 
+
+// ================= v14: Field visits — record the meeting → AI MOM + action items =================
+const FV_KEY = 'expo_visits_v1', FV_PART_SAMPLES = 16000 * 600, FV_CHUNK = 1.5 * 1024 * 1024;
+let fvLocal = readJSON(FV_KEY, []);
+const fvSave = () => writeJSON(FV_KEY, fvLocal);
+const fvGet = id => fvLocal.find(v => v.id === id);
+const fv = { rec: null, view: 'list', id: '', tab: 'visits', wl: null, up: false, upErr: '' };
+const fmtT = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const fvKey = (id, p, s) => 'fv|' + id + '|' + p + '|' + s;
+function loadLame(){ return window.lamejs ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'lame.min.js'; s.onload = ok; s.onerror = () => no(new Error('Recorder could not load — open the app once with internet')); document.head.appendChild(s); }); }
+
+// ---------- recorder: 16 kHz mono MP3, saved to the phone every 10 s, new part every 10 min ----------
+async function fvStartRec(v){
+  await loadLame();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch(e){ throw new Error('Microphone permission is needed to record the meeting'); }
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+  const part = { n: (v.parts.length ? v.parts[v.parts.length - 1].n : 0) + 1, seqs: 0, closed: false, up: false, sent: 0 };
+  v.parts.push(part); v.state = 'recording'; fvSave();
+  const R = fv.rec = { v, stream, ctx, src, proc, part, ratio: ctx.sampleRate / 16000, frac: 0, sum: 0, cnt: 0, buf: new Int16Array(1152), bi: 0,
+    enc: new lamejs.Mp3Encoder(1, 16000, 24), bytes: [], partSamples: 0, level: 0, paused: false, base: v.seconds || 0, samples: 0 };
+  proc.onaudioprocess = e => {
+    if (R.paused || R.stopping) return;
+    const x = e.inputBuffer.getChannelData(0); let e2 = 0;
+    for (let i = 0; i < x.length; i++) {
+      const s = x[i]; e2 += s * s; R.sum += s; R.cnt++; R.frac += 1;
+      if (R.frac >= R.ratio) { R.frac -= R.ratio; const y = Math.max(-1, Math.min(1, R.sum / R.cnt)); R.sum = 0; R.cnt = 0;
+        R.buf[R.bi++] = y < 0 ? y * 0x8000 : y * 0x7fff;
+        if (R.bi === 1152) { const out = R.enc.encodeBuffer(R.buf); if (out.length) R.bytes.push(new Uint8Array(out)); R.bi = 0; R.samples += 1152; R.partSamples += 1152; } }
+    }
+    R.level = Math.min(1, Math.sqrt(e2 / x.length) * 4);
+    if (R.partSamples >= FV_PART_SAMPLES) fvNextPart(R);
+  };
+  src.connect(proc); proc.connect(ctx.destination);
+  R.saveTimer = setInterval(() => fvFlush(R), 10000);
+  R.uiTimer = setInterval(fvTick, 500);
+  stream.getAudioTracks()[0].addEventListener('ended', () => { if (fv.rec === R) fvInterrupted('The microphone was taken by another app (phone call?)'); });
+  fvWake(true);
+  clearTimeout(fv.blackTimer); fv.blackTimer = setTimeout(() => { if (fv.rec === R && localStorage.getItem('expo_fv_black') !== 'off') fvBlack(true); }, 5000);
+  return R;
+}
+function fvSecs(){ const R = fv.rec; return R ? R.base + R.samples / 16000 : 0; }
+async function fvFlush(R){
+  if (!R.bytes.length) return;
+  const blob = new Blob(R.bytes, { type: 'audio/mpeg' }), p = R.part; R.bytes = [];
+  await photoDB.put(fvKey(R.v.id, p.n, p.seqs), blob); p.seqs++;
+  R.v.seconds = fvSecs(); fvSave();
+}
+async function fvNextPart(R){
+  const out = R.enc.flush(); if (out.length) R.bytes.push(new Uint8Array(out));
+  const old = R.part; R.enc = new lamejs.Mp3Encoder(1, 16000, 24); R.partSamples = 0;
+  R.part = { n: old.n + 1, seqs: 0, closed: false, up: false, sent: 0 }; R.v.parts.push(R.part);
+  const bytes = R.bytes; R.bytes = [];
+  if (bytes.length) { await photoDB.put(fvKey(R.v.id, old.n, old.seqs), new Blob(bytes, { type: 'audio/mpeg' })); old.seqs++; }
+  old.closed = true; R.v.seconds = fvSecs(); fvSave();
+  fvUpload();                                                        // upload part 1 while the meeting goes on
+}
+async function fvStopRec(final){
+  const R = fv.rec; if (!R) return;
+  R.stopping = true; clearInterval(R.saveTimer); clearInterval(R.uiTimer);
+  try { R.proc.disconnect(); R.src.disconnect(); } catch {}
+  R.stream.getTracks().forEach(t => t.stop()); try { await R.ctx.close(); } catch {}
+  if (R.bi) { const out = R.enc.encodeBuffer(R.buf.subarray(0, R.bi)); if (out.length) R.bytes.push(new Uint8Array(out)); R.samples += R.bi; R.bi = 0; }
+  const fl = R.enc.flush(); if (fl.length) R.bytes.push(new Uint8Array(fl));
+  await fvFlush(R);
+  R.part.closed = true; R.v.parts = R.v.parts.filter(p => p.seqs > 0);
+  R.v.seconds = fvSecs(); R.v.state = final ? 'stopped' : 'interrupted'; fvSave(); clearTimeout(fv.blackTimer); fvBlack(false);
+  fv.rec = null; fvWake(false); fvTick();
+  if (final) fvUpload();
+}
+function fvInterrupted(why){
+  const R = fv.rec; if (!R) return;
+  fvStopRec(false).then(() => { toast('⏸ Recording stopped: ' + why + '. Open Field visits to continue or finish.', 6000); fv.view = 'detail'; fv.id = R.v.id; fvRender(); });
+}
+async function fvWake(on){
+  try { if (on && navigator.wakeLock) fv.wl = await navigator.wakeLock.request('screen'); else if (!on && fv.wl) { await fv.wl.release(); fv.wl = null; } } catch {}
+}
+document.addEventListener('visibilitychange', () => {
+  const R = fv.rec; if (!R) return;
+  if (document.hidden) { R.hiddenAt = Date.now(); R.hiddenSamples = R.samples; return; }
+  fvWake(true); if (R.ctx.state !== 'running') R.ctx.resume().catch(() => {});
+  const away = (Date.now() - (R.hiddenAt || Date.now())) / 1000, got = (R.samples - (R.hiddenSamples || 0)) / 16000;
+  if (!R.paused && away > 8 && got < away - 5) { R.v.markers.push({ t: fmtT(fvSecs()), gap: Math.round(away - got) }); fvSave();
+    toast('⚠ About ' + Math.round((away - got) / 60 + 0.5) + ' min were not recorded while Lead Hub was in the background — keep the app open on screen', 7000); }
+  R.hiddenAt = 0;
+});
+window.addEventListener('beforeunload', e => { if (fv.rec) { fvFlush(fv.rec); e.preventDefault(); e.returnValue = ''; } });
+// ---------- "screen off": a black screen (pixels off on most phones) while the phone stays awake, so the microphone keeps running ----------
+function fvBlack(on){
+  const el = $('#fvBlack'); if (!!fv.black === !!on) return;
+  fv.black = !!on; el.hidden = !on;
+  if (on) {
+    try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch {}
+    const h = $('#fvBlackH'); h.classList.remove('fade'); clearTimeout(fv.hintT); fv.hintT = setTimeout(() => h.classList.add('fade'), 4000);
+    fvBlackMove(); clearInterval(fv.moveT); fv.moveT = setInterval(fvBlackMove, 60000); fvTick();
+  } else {
+    clearInterval(fv.moveT); clearTimeout(fv.holdT);
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch {}
+  }
+}
+function fvBlackMove(){ const t = $('#fvBlackT'); t.style.top = (8 + Math.random() * 80) + '%'; t.style.left = (8 + Math.random() * 70) + '%'; }   // avoids screen burn-in
+(() => {
+  const el = $('#fvBlack');
+  const start = e => { e.preventDefault(); clearTimeout(fv.holdT); $('#fvBlackH').classList.remove('fade');
+    fv.holdT = setTimeout(() => { fvBlack(false); if (navigator.vibrate) navigator.vibrate(40); }, 2000); };
+  const end = () => { clearTimeout(fv.holdT); clearTimeout(fv.hintT); fv.hintT = setTimeout(() => $('#fvBlackH').classList.add('fade'), 2500); };
+  el.addEventListener('pointerdown', start); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('pointerleave', end);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+})();
+function fvTick(){
+  const on = !!fv.rec, pill = $('#hdrRec');
+  pill.hidden = !on || ($('#visitPanel').classList.contains('show') && fv.view === 'rec');
+  if (on) pill.querySelector('span').textContent = fv.rec.paused ? 'paused' : fmtT(fvSecs());
+  if (on && fv.black) $('#fvBlackT').textContent = (fv.rec.paused ? '⏸ ' : '● ') + fmtT(fvSecs());
+  if (on && fv.view === 'rec' && $('#visitPanel').classList.contains('show')) {
+    $('#fvTime').textContent = fmtT(fvSecs()); $('#fvLvl').style.width = (fv.rec.paused ? 0 : fv.rec.level * 100) + '%';
+    const v = fv.rec.v, up = v.parts.filter(p => p.up).length;
+    $('#fvState').textContent = (fv.rec.paused ? '⏸ Paused' : '● Recording') + ' · part ' + fv.rec.part.n + ' · saved on this phone' + (up ? ' · ' + up + ' part' + (up === 1 ? '' : 's') + ' uploaded' : '') + (navigator.onLine ? '' : ' · offline (uploads later)');
+  }
+}
+
+// ---------- upload: parts in 1.5 MB pieces, resumable; then "visitDone" ----------
+async function fvUpload(){
+  if (fv.up || !navigator.onLine || !settings.token) return; fv.up = true; fv.upErr = '';
+  try {
+    for (const v of fvLocal.filter(x => /^(recording|stopped|interrupted)$/.test(x.state))) {
+      if (!v.started) {
+        const d = await api('visitStart', { id: v.id, leadId: v.leadId, company: v.company, contact: v.contact, phone: v.phone, attendees: v.attendees, consent: true,
+          startedAt: v.startedAt, appBase: location.origin + location.pathname });
+        v.started = true; if (d.leadId) v.leadId = d.leadId; fvSave();
+      }
+      for (const p of v.parts.filter(p => p.closed && !p.up && p.seqs > 0)) {
+        const blobs = []; for (let s = 0; s < p.seqs; s++) { const b = await photoDB.get(fvKey(v.id, p.n, s)); if (b) blobs.push(b); }
+        const all = new Blob(blobs, { type: 'audio/mpeg' }), n = Math.max(1, Math.ceil(all.size / FV_CHUNK));
+        for (let i = p.sent || 0; i < n; i++) {
+          try { await api('visitChunk', { id: v.id, part: p.n, seq: i, last: i === n - 1, data: await blobToB64(all.slice(i * FV_CHUNK, (i + 1) * FV_CHUNK)) }, { timeout: 180000 }); }
+          catch(e){ if (/missing/i.test(e.message)) { p.sent = 0; fvSave(); } throw e; }
+          p.sent = i + 1; fvSave(); fvRender(true);
+        }
+        p.up = true; fvSave(); fvRender(true);
+      }
+      if (v.state === 'stopped' && v.parts.every(p => p.up)) {
+        await api('visitDone', { id: v.id, parts: v.parts.length, seconds: v.seconds, markers: v.markers, notes: v.notes, attendees: v.attendees });
+        v.state = 'sent'; v.sentAt = Date.now(); v.justSent = true; fvSave(); fvRender(true);
+        toast('✓ Recording uploaded — the MOM arrives by email' + (out.who && out.who.visitWA ? ' and WhatsApp' : '') + ' in about 5–10 minutes', 5000);
+      }
+    }
+  } catch(e){ fv.upErr = e.message; }
+  finally { fv.up = false; fvRender(true); }
+}
+window.addEventListener('online', () => setTimeout(fvUpload, 2000));
+setInterval(() => { if (fvLocal.some(v => /^(recording|stopped)$/.test(v.state) && v.parts.some(p => p.closed && !p.up)) || fvLocal.some(v => v.state === 'stopped')) fvUpload(); }, 60000);
+async function fvCleanup(){                                          // keep recordings on the phone 7 days after upload
+  const old = fvLocal.filter(v => v.state === 'sent' && v.sentAt && Date.now() - v.sentAt > 7 * 864e5);
+  for (const v of old) for (const p of v.parts) for (let s = 0; s < p.seqs; s++) await photoDB.del(fvKey(v.id, p.n, s)).catch(() => {});
+  if (old.length) { fvLocal = fvLocal.filter(v => !old.includes(v)); fvSave(); }
+}
+async function fvLocalAudio(v){
+  const blobs = [];
+  for (const p of v.parts) for (let s = 0; s < p.seqs; s++) { const b = await photoDB.get(fvKey(v.id, p.n, s)); if (b) blobs.push(b); }
+  return blobs.length ? new Blob(blobs, { type: 'audio/mpeg' }) : null;
+}
+
+// ---------- screens ----------
+function openVisits(view, opt){
+  $('#visitPanel').classList.add('show'); rememberPanel('visits');
+  fv.view = view || (fv.rec ? 'rec' : 'list'); fv.prefill = opt || null; if (opt && opt.id) fv.id = opt.id; if (view === 'actions') { fv.view = 'list'; fv.tab = 'actions'; }
+  fvRender();
+}
+$('#hdrRec').addEventListener('click', () => { closePanel(); history.pushState({ p: 'visits' }, ''); openVisits('rec'); });
+$('#visitPanel').addEventListener('click', fvClick);
+$('#visitPanel').addEventListener('change', fvChange);
+function fvBadge(s){ const c = { Done: 'b-ok', Failed: 'b-red', Recording: 'b-pend', Queued: 'b-pend', Transcribing: 'b-pend', 'Writing MOM': 'b-pend' }[s] || ''; return `<span class="badge ${c}">${esc(s)}</span>`; }
+async function fvRender(soft){
+  if (!$('#visitPanel').classList.contains('show')) { fvTick(); return; }
+  const box = $('#vpBody');
+  if (soft && !(fv.view === 'detail' && fvGet(fv.id) && fvGet(fv.id).state !== 'sent')) { if (fv.view === 'detail' && fvGet(fv.id) && fvGet(fv.id).justSent) { fvGet(fv.id).justSent = false; } else return; }
+  if (fv.view === 'new') return fvRenderNew(box);
+  if (fv.view === 'rec') return fvRenderRec(box);
+  if (fv.view === 'detail') return fvRenderDetail(box, soft);
+  // list
+  const pend = fvLocal.filter(v => v.state !== 'sent');
+  box.innerHTML = `<div class="seg" style="margin-bottom:12px"><button class="${fv.tab === 'visits' ? 'sel' : ''}" data-fvtab="visits" type="button">🎙 Visits</button><button class="${fv.tab === 'actions' ? 'sel' : ''}" data-fvtab="actions" type="button">✅ Action items</button></div>` +
+    (fv.tab === 'actions' ? '<div id="fvItems"><div class="hint">Loading…</div></div>' :
+    `${fv.rec ? `<button class="btn" data-fv="openrec" type="button">● Recording ${esc(fv.rec.v.company || '')} — ${fmtT(fvSecs())}</button>` : `<button class="btn" data-fv="new" type="button">🎙 New field visit</button>`}
+     <p class="hint">Record the whole meeting. AI writes the minutes (MOM) and action items and sends them to you by email${out.who && out.who.visitWA ? ' and WhatsApp' : ''}.</p>
+     ${pend.length ? `<div class="card"><h2>On this phone</h2>${pend.map(v => `<div class="item" data-fvlocal="${esc(v.id)}" style="cursor:pointer"><div class="w"><b>${esc(v.company || v.contact || 'Visit')}</b><br>
+       <span class="hint">${esc(v.startedAt.slice(0, 16))} · ${fmtT(v.seconds)} · ${v.state === 'recording' ? (fv.rec && fv.rec.v === v ? 'recording now' : 'interrupted') : v.state === 'interrupted' ? 'interrupted — continue or finish' : 'waiting to upload ' + v.parts.filter(p => p.up).length + '/' + v.parts.length}</span></div></div>`).join('')}
+       ${fv.upErr ? `<p class="hint err">Upload: ${esc(fv.upErr)} — retries automatically</p>` : ''}</div>` : ''}
+     <div class="card"><h2>Recent visits</h2><div id="fvList"><div class="hint">Loading…</div></div></div>`);
+  if (fv.tab === 'actions') return fvLoadItems();
+  try {
+    const d = await api('visits', {}, { timeout: 45000 });
+    $('#fvList').innerHTML = d.visits.length ? d.visits.map(v => `<div class="item" data-fvopen="${esc(v.id)}" style="cursor:pointer"><div class="w"><b>${esc(v.title || v.company || v.contact)}</b><br>
+      <span class="hint">${esc(v.company)} · ${esc(String(v.startedAt).slice(0, 16))}${v.minutes ? ' · ' + esc(v.minutes) + ' min' : ''}${isMgr() ? ' · ' + esc(v.by) : ''}${+v.items ? ' · ' + v.items + ' action items' : ''}</span></div>${fvBadge(v.status)}</div>`).join('')
+      : '<div class="hint">No visits recorded yet.</div>';
+    d.visits.forEach(sv => { const l = fvGet(sv.id); if (l && sv.status === 'Done' && !l.momDone) { l.momDone = true; fvSave(); } });
+  } catch(e){ $('#fvList').innerHTML = `<span class="hint">${esc(e.message)}</span>`; }
+}
+function fvRenderNew(box){
+  const p = fv.prefill || {};
+  const opts = (crm.leads || []).slice(0, 3000).map(l => `<option value="${esc((l.company || '—') + ' — ' + (l.name || '') + ' · ' + l.id)}">`).join('');
+  box.innerHTML = `<div class="card"><h2>New field visit</h2>
+    <label style="margin-top:0">Customer (search your leads)</label><input id="fvLead" list="fvLeads" placeholder="Company or person…" value="${p.leadId ? esc((p.company || '') + ' — ' + (p.contact || '') + ' · ' + p.leadId) : ''}" autocomplete="off"><datalist id="fvLeads">${opts}</datalist>
+    <div id="fvNewCo" ${p.leadId ? 'hidden' : ''}><p class="hint">New customer? Type the details — a lead is created in the list “Field visits”.</p>
+      <label>Company</label><input id="fvCo"><div class="row"><div><label>Contact person</label><input id="fvCt"></div><div><label>Mobile</label><input id="fvPh" type="tel" inputmode="tel"></div></div></div>
+    <label>Who is in the meeting? <span class="hint">(optional — helps AI with names)</span></label><textarea id="fvAtt" rows="2" placeholder="e.g. Ravi – maintenance head, Meena – purchase, Suraj – E+E"></textarea>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="fvOk"> Everyone in the meeting has agreed to this recording</label>
+    <button class="btn" data-fv="start" type="button" style="margin-top:12px">● Start recording</button>
+    <p class="hint">Put the phone on the table between the speakers. Keep Lead Hub open on screen (it stays awake). Works without internet — it uploads later. Up to 2 hours.</p></div>`;
+  if (!(crm.leads || []).length) loadCRM().then(() => { if (fv.view === 'new') { const d = $('#fvLeads'); if (d) d.innerHTML = (crm.leads || []).map(l => `<option value="${esc((l.company || '—') + ' — ' + (l.name || '') + ' · ' + l.id)}">`).join(''); } }).catch(() => {});
+}
+function fvRenderRec(box){
+  if (!fv.rec) { fv.view = 'list'; return fvRender(); }
+  box.innerHTML = `<div class="card" style="text-align:center"><h2 style="justify-content:center">${esc(fv.rec.v.company || fv.rec.v.contact || 'Field visit')}</h2>
+    <div id="fvTime" style="font-size:54px;font-weight:800;letter-spacing:1px;margin:10px 0">0:00</div>
+    <div style="height:10px;background:var(--line);margin:0 10%"><i id="fvLvl" style="display:block;height:100%;width:0;background:var(--brand-2);transition:width .2s"></i></div>
+    <p class="hint" id="fvState" style="margin-top:10px"></p>
+    <div class="btns" style="justify-content:center;margin-top:10px">
+      <button class="btn sec" data-fv="pause" type="button">${fv.rec.paused ? '▶ Resume' : '⏸ Pause'}</button>
+      <button class="btn sec" data-fv="mark" type="button">⭐ Mark important</button></div>
+    <button class="btn sec" data-fv="black" type="button" style="margin-top:10px">🌙 Screen off (keeps recording)</button>
+    <label class="check" style="justify-content:center;margin-top:6px"><input type="checkbox" data-fvautoblack ${localStorage.getItem('expo_fv_black') !== 'off' ? 'checked' : ''}> Turn the screen off by itself 5 s after recording starts</label>
+    <button class="btn" data-fv="stop" type="button" style="margin-top:14px;background:var(--red,#c0392b)">■ Stop &amp; make MOM</button>
+    <p class="hint" style="margin-top:12px">You can use other Lead Hub screens while recording (● REC at the top brings you back). Don't switch to other apps — iPhones pause the microphone.</p>
+    ${fv.rec.v.markers.length ? `<p class="hint">⭐ ${fv.rec.v.markers.map(m => m.t).join(' · ')}</p>` : ''}</div>`;
+  fvTick();
+}
+async function fvRenderDetail(box, soft){
+  const lv = fvGet(fv.id);
+  if (lv && lv.state !== 'sent') {                                   // still on the phone
+    box.innerHTML = `<button class="linkbtn" data-fv="list" type="button">← All visits</button><div class="card"><h2>${esc(lv.company || lv.contact || 'Visit')}</h2>
+      <p class="kv">${esc(lv.startedAt.slice(0, 16))} · ${fmtT(lv.seconds)} recorded</p>
+      ${lv.state === 'interrupted' || (lv.state === 'recording' && !fv.rec) ? `<p class="hint">The recording stopped before you pressed Stop. Continue the same meeting, or finish and make the MOM from what was recorded.</p>
+        <div class="btns"><button class="btn" data-fv="continue" type="button">● Continue recording</button><button class="btn sec" data-fv="finish" type="button">✓ Finish &amp; make MOM</button></div>`
+      : `<p class="hint">Uploading: ${lv.parts.filter(p => p.up).length} of ${lv.parts.length} part(s) done${navigator.onLine ? '' : ' — waiting for internet'}.${fv.upErr ? ' <span class="err">' + esc(fv.upErr) + '</span>' : ''}</p><button class="btn sec" data-fv="upload" type="button">⟳ Upload now</button>`}
+      <button class="btn ghost" data-fv="share" type="button" style="margin-top:8px">🎧 Share the recording</button>
+      <button class="btn ghost" data-fv="discard" type="button" style="margin-top:8px">🗑 Delete this recording</button></div>`;
+    return;
+  }
+  if (!soft) box.innerHTML = '<div class="hint">Loading…</div>';
+  let d; try { d = await api('visitGet', { id: fv.id }, { timeout: 45000 }); } catch(e){ box.innerHTML = `<button class="linkbtn" data-fv="list" type="button">← All visits</button><p class="err">${esc(e.message)}</p>`; return; }
+  fv.d = d; const v = d.visit, m = d.mom;
+  const head = `<button class="linkbtn" data-fv="list" type="button">← All visits</button>`;
+  if (!m) {
+    box.innerHTML = head + `<div class="card"><h2>${esc(v.company || v.contact)} ${fvBadge(v.status)}</h2><p class="kv">${esc(String(v.startedAt).slice(0, 16))} · ${esc(v.minutes || '?')} min · ${esc(v.by)}</p>
+      <p class="hint">${v.status === 'Failed' ? '<span class="err">The AI could not write the MOM: ' + esc(v.error) + '</span>' : v.status === 'Recording' ? 'The recording is still being uploaded from the phone.' : 'AI is listening to the recording (' + esc(v.parts) + ' part' + (v.parts === 1 ? '' : 's') + '). This usually takes 5–10 minutes — you will get an email.'}</p>
+      <div class="btns"><button class="btn sec" data-fv="refresh" type="button">⟳ Refresh</button>${v.status === 'Failed' ? '<button class="btn" data-fv="retry" type="button">↻ Try again</button>' : ''}<a class="btn ghost" href="${esc(v.audio)}" target="_blank" rel="noopener">🎧 Recording</a></div></div>`;
+    return;
+  }
+  const L = (t, arr, f) => arr && arr.length ? `<h3 class="mh">${t}</h3><ul class="mom">${arr.map(f).join('')}</ul>` : '';
+  box.innerHTML = head + `<div class="card"><h2>${esc(m.title || v.company)}</h2>
+      <p class="kv">${esc(String(v.startedAt).slice(0, 16))} · ${esc(v.minutes)} min · ${esc(v.by)} · <span class="badge ${m.sentiment === 'Positive' ? 'b-ok' : m.sentiment === 'Negative' ? 'b-red' : ''}">${esc(m.sentiment || '')}</span></p>
+      <p style="margin:10px 0">${esc(m.summary)}</p>
+      <div class="btns"><button class="btn" data-fv="wa" type="button">📲 WhatsApp to me</button><button class="btn sec" data-fv="sharetext" type="button">📤 Share…</button>
+        <button class="btn sec" data-fv="share" type="button">🎧 Send recording</button></div>
+      <div class="btns" style="margin-top:6px"><a class="btn ghost sm" href="${esc(v.transcript)}" target="_blank" rel="noopener">📄 Transcript</a><a class="btn ghost sm" href="${esc(v.audio)}" target="_blank" rel="noopener">🎧 Recording (Drive)</a>
+        <button class="btn ghost sm" data-fv="resend" type="button">✉ Email again</button>${v.leadId ? `<button class="btn ghost sm" data-fv="lead" data-lead="${esc(v.leadId)}" type="button">👤 Lead</button>` : ''}<button class="btn ghost sm" data-fv="redo" type="button">↻ Rewrite MOM</button></div></div>
+    <div class="card"><h2>Action items</h2>${d.items.length ? d.items.map(fvItemHtml).join('') : '<div class="hint">No action items.</div>'}</div>
+    <div class="card">${L('Attendees', m.attendees, a => `<li>${esc(a.name)}${a.role ? ' – ' + esc(a.role) : ''}${a.organisation ? ' <span class="hint">(' + esc(a.organisation) + ')</span>' : ''}</li>`)}
+      ${(m.discussion || []).map(t => `<h3 class="mh">${esc(t.topic)}</h3><ul class="mom">${(t.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')}
+      ${L('Requirements', m.requirements, r => `<li>${esc([r.product, r.model, r.quantity && 'Qty ' + r.quantity, r.application].filter(Boolean).join(' · '))}</li>`)}
+      ${L('Decisions', m.decisions, x => `<li>${esc(x)}</li>`)}
+      ${m.nextSteps ? `<h3 class="mh">Next steps</h3><p>${esc(m.nextSteps)}</p>` : ''}
+      ${L('Risks / objections', m.risks, x => `<li>${esc(x)}</li>`)}
+      <p class="hint" style="margin-top:12px">Written by AI from the recording — check names, numbers and dates before forwarding to the customer.</p></div>`;
+}
+function fvItemHtml(a){
+  return `<div class="fvi ${a.status === 'Done' ? 'done' : ''}" data-ai="${esc(a.id)}"><input type="checkbox" data-aidone ${a.status === 'Done' ? 'checked' : ''} title="Done">
+    <div class="w"><div>${a.priority === 'High' ? '❗ ' : ''}${esc(a.task)}</div><div class="hint">${esc(a.company)} · ${esc(a.owner || '—')} (${esc(a.side)})${isMgr() && a.forName ? ' · for ' + esc(a.forName) : ''}${a.status === 'Done' ? ' · done ' + esc(String(a.doneAt).slice(0, 10)) : ''}</div></div>
+    <input type="date" data-aidue value="${esc(a.due)}" ${a.status === 'Done' ? 'disabled' : ''}></div>`;
+}
+async function fvLoadItems(){
+  const box = $('#fvItems'); if (!box) return;
+  try {
+    const d = await api('actionItems', { all: isMgr() && fv.team, done: fv.showDone }, { timeout: 45000 });
+    const today = new Date().toISOString().slice(0, 10), open = d.items.filter(a => a.status === 'Open');
+    box.innerHTML = `<div class="btns" style="margin-bottom:8px">${isMgr() ? `<label class="check" style="margin:0"><input type="checkbox" data-fvteam ${fv.team ? 'checked' : ''}> Whole team</label>` : ''}<label class="check" style="margin:0"><input type="checkbox" data-fvdone ${fv.showDone ? 'checked' : ''}> Show done</label></div>
+      <p class="hint">${open.length} open · ${open.filter(a => a.due < today).length} overdue. Reminders come by email${out.who && out.who.visitWA ? ' and WhatsApp' : ''} at 9:00 on the due day.</p>
+      <div class="card">${d.items.length ? d.items.map(fvItemHtml).join('') : '<div class="hint">Nothing here — well done.</div>'}</div>`;
+  } catch(e){ box.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+async function fvChange(e){
+  const it = e.target.closest('[data-ai]');
+  if (it && (e.target.matches('[data-aidone]') || e.target.matches('[data-aidue]'))) {
+    const ch = e.target.matches('[data-aidone]') ? { status: e.target.checked ? 'Done' : 'Open' } : { due: e.target.value };
+    try { await api('actionUpdate', Object.assign({ id: it.dataset.ai }, ch)); it.classList.toggle('done', ch.status === 'Done' || (!ch.status && it.classList.contains('done'))); toast(ch.status === 'Done' ? '✓ Done' : '✓ Saved'); }
+    catch(err){ toast(err.message); if (ch.status) e.target.checked = !e.target.checked; }
+    return;
+  }
+  if (e.target.matches('[data-fvautoblack]')) { try { localStorage.setItem('expo_fv_black', e.target.checked ? 'on' : 'off'); } catch {} return; }
+  if (e.target.matches('[data-fvteam]')) { fv.team = e.target.checked; fvLoadItems(); }
+  if (e.target.matches('[data-fvdone]')) { fv.showDone = e.target.checked; fvLoadItems(); }
+  if (e.target.id === 'fvLead') { const m = e.target.value.match(/·\s*([\w-]+)$/); $('#fvNewCo').hidden = !!m; }
+}
+async function fvClick(e){
+  const t = e.target.closest('[data-fvtab]'); if (t) { fv.tab = t.dataset.fvtab; return fvRender(); }
+  const o = e.target.closest('[data-fvopen],[data-fvlocal]'); if (o) { fv.id = o.dataset.fvopen || o.dataset.fvlocal; fv.view = 'detail'; return fvRender(); }
+  const b = e.target.closest('[data-fv]'); if (!b) return;
+  const a = b.dataset.fv, lv = fvGet(fv.id);
+  if (a === 'list') { fv.view = 'list'; fvRender(); }
+  if (a === 'new') { fv.view = 'new'; fv.prefill = null; fvRender(); }
+  if (a === 'openrec') { fv.view = 'rec'; fvRender(); }
+  if (a === 'refresh') fvRender();
+  if (a === 'start') {
+    if (!$('#fvOk').checked) { toast('Please confirm that everyone agreed to the recording'); return; }
+    const m = $('#fvLead').value.match(/^(.*?) — (.*?) · ([\w-]+)$/);
+    const company = m ? m[1].replace(/^—$/, '') : $('#fvCo').value.trim(), contact = m ? m[2] : $('#fvCt').value.trim();
+    if (!m && !company && !contact) { toast('Pick a lead or type the company'); return; }
+    const v = { id: 'V' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), leadId: m ? m[3] : '', company, contact, phone: m ? '' : $('#fvPh').value.trim(),
+      attendees: $('#fvAtt').value.trim(), startedAt: stampLocal(), t0: Date.now(), seconds: 0, parts: [], markers: [], notes: '', state: 'recording', started: false };
+    fvLocal.unshift(v); fvSave();
+    b.disabled = true;
+    try { await fvStartRec(v); fv.view = 'rec'; fvRender(); fvUpload(); }
+    catch(err){ fvLocal = fvLocal.filter(x => x !== v); fvSave(); toast(err.message, 5000); b.disabled = false; }
+  }
+  if (a === 'pause' && fv.rec) { fv.rec.paused = !fv.rec.paused; fvRenderRec($('#vpBody')); }
+  if (a === 'black' && fv.rec) fvBlack(true);
+  if (a === 'mark' && fv.rec) { const t = fmtT(fvSecs()); fv.rec.v.markers.push({ t }); fvSave(); toast('⭐ Marked at ' + t); fvRenderRec($('#vpBody')); }
+  if (a === 'stop' && fv.rec) { if (!confirm('Stop the recording and make the MOM?')) return; const id = fv.rec.v.id; await fvStopRec(true); fv.id = id; fv.view = 'detail'; fvRender(); }
+  if (a === 'continue' && lv) { try { await fvStartRec(lv); fv.view = 'rec'; fvRender(); } catch(err){ toast(err.message, 5000); } }
+  if (a === 'finish' && lv) { lv.state = 'stopped'; lv.parts.forEach(p => p.closed = true); lv.parts = lv.parts.filter(p => p.seqs > 0); fvSave(); if (!lv.parts.length) { toast('Nothing was recorded'); return; } fvUpload(); fvRender(); }
+  if (a === 'upload') fvUpload();
+  if (a === 'discard' && lv) { if (!confirm('Delete this recording from the phone? It cannot be recovered.')) return;
+    for (const p of lv.parts) for (let s = 0; s < p.seqs; s++) await photoDB.del(fvKey(lv.id, p.n, s)).catch(() => {});
+    fvLocal = fvLocal.filter(x => x !== lv); fvSave(); fv.view = 'list'; fvRender(); }
+  if (a === 'share') {
+    const blob = lv ? await fvLocalAudio(lv) : null;
+    if (!blob) { if (fv.d && fv.d.visit.audio) window.open(fv.d.visit.audio, '_blank'); else toast('The recording is no longer on this phone'); return; }
+    const name = ((lv.company || 'visit') + ' ' + lv.startedAt.slice(0, 10)).replace(/[^\w -]/g, '') + '.mp3', file = new File([blob], name, { type: 'audio/mpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: name }).catch(() => {});
+    else download(blob, name);
+  }
+  if ((a === 'wa' || a === 'sharetext') && fv.d) {
+    const txt = fv.d.text + (fv.d.visit.transcript ? '\n\nTranscript: ' + fv.d.visit.transcript : '');
+    if (a === 'sharetext' && navigator.share) { navigator.share({ text: txt }).catch(() => {}); return; }
+    const myNo = digits(me().phone || settings.repPhone); const n = myNo.length === 10 ? '91' + myNo : myNo;
+    window.open('https://wa.me/' + (n || '') + '?text=' + encodeURIComponent(txt), '_blank');
+  }
+  if (a === 'resend') { try { const d = await api('visitRetry', { id: fv.id, resend: true }); toast('✓ Sent again: ' + (d.sent || []).join(', ')); } catch(err){ toast(err.message); } }
+  if (a === 'retry' || a === 'redo') { if (a === 'redo' && !confirm('Listen to the recording again and rewrite the MOM? (action items you ticked stay ticked)')) return;
+    try { await api('visitRetry', { id: fv.id, redo: a === 'redo' }); toast('↻ Started — you will get an email in 5–10 minutes'); fvRender(); } catch(err){ toast(err.message); } }
+  if (a === 'lead') { const id = b.dataset.lead; history.back(); setTimeout(() => loadCRM().then(() => openLead(id)), 80); }
+}
+const stampLocal = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+function fvBoot(){                                                   // after start / sign-in
+  fvLocal.filter(v => v.state === 'recording' && !(fv.rec && fv.rec.v === v)).forEach(v => { v.state = 'interrupted'; v.parts.forEach(p => p.closed = true); v.parts = v.parts.filter(p => p.seqs > 0); });
+  fvSave(); fvCleanup(); fvUpload();
+  if (fvLocal.some(v => v.state === 'interrupted')) setTimeout(() => toast('🎙 A field-visit recording was interrupted — open ☰ ▸ Field visits to continue or finish it', 6000), 1500);
+  fvDeepLink();
+}
+window.addEventListener('hashchange', () => { if (settings.token) fvDeepLink(); });
+function fvDeepLink(){                                               // links in the MOM e-mail / WhatsApp: …#visit=ID or …#actions
+  const h = location.hash;
+  if (/^#visit=/.test(h) || h === '#actions') {
+    history.replaceState(null, '', location.pathname + location.search);
+    setTimeout(() => { closePanel(); history.pushState({ p: 'visits' }, ''); if (h === '#actions') openVisits('actions'); else openVisits('detail', { id: decodeURIComponent(h.slice(7)) }); }, 400);
+  }
+}
+
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
 setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
 const isDesktop = () => matchMedia('(min-width:1000px)').matches;
@@ -3586,6 +3967,7 @@ function forgetPanel(){ try { localStorage.removeItem('expo_panel'); } catch {} 
 function restorePanel(){
   const r = readJSON('expo_panel', null); if (!r || !settings.token) return;
   if (r.p === 'lead' && r.id) openLead(r.id);
+  else if (r.p === 'visits') { openVisits(); history.pushState({ p: 'visits' }, ''); }
   else if (r.p === 'person') { openPerson(); history.pushState({ p: 'person' }, ''); }
   else if (r.p === 'qr') { openQRTool(); history.pushState({ p: 'qr' }, ''); }
   else if (r.p === 'results' && isMgr()) { openResults(); history.pushState({ p: 'results' }, ''); }
@@ -3700,7 +4082,7 @@ else {
   if (navigator.onLine && settings.scriptUrl) { loadEventList(); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates(); }
   if (!settings.event) setTimeout(() => toast('Tip: pick the event in Settings before the show starts'), 600);
   sync(false);
-  setTimeout(restorePanel, 300);
+  setTimeout(restorePanel, 300); fvBoot();
 }
 })();
 </script>
