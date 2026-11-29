@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>E+E Elektronik – document</title>
+<meta property="og:title" content="E+E Elektronik India – product document">
+<meta property="og:description" content="Datasheet / document shared by your E+E Elektronik contact. Tap to open.">
+<link rel="icon" href="favicon.png">
+<style>
+  body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#494A49;background:#F8F9FA;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;text-align:center;padding:20px}
+  img{width:170px;margin-bottom:22px}
+  .bar{width:60px;height:4px;background:#48A42C;margin:0 auto 18px}
+  a.btn{display:inline-block;margin-top:16px;background:#48A42C;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px}
+  p{font-size:16px;max-width:420px;line-height:1.45}
+</style>
+</head>
+<body>
+<img src="logo-full.png" alt="E+E Elektronik">
+<div class="bar"></div>
+<p id="msg">Opening your document…</p>
+<a class="btn" id="go" hidden>Open the document</a>
+<script src="config.js"></script>
+<script>
+// Tracked document link from E+E Lead Hub: …/d.html?k=<token>&i=<document id>
+// 1) asks the Lead Hub server where the document is (and records that it was opened), 2) opens it.
+(async () => {
+  const q = new URLSearchParams(location.search), k = q.get('k') || '', i = q.get('i') || '';
+  const show = (url, text) => { const a = document.getElementById('go'); document.getElementById('msg').textContent = text; if (url) { a.href = url; a.hidden = false; } };
+  let server = String(window.LH_SERVER_URL || '').trim(), url = '';
+  if (server && i) {
+    try { const r = await fetch(server + '?a=open&k=' + encodeURIComponent(k) + '&i=' + encodeURIComponent(i)); const d = await r.json(); if (d && d.ok) url = d.url; } catch (e) {}
+  }
+  if (!url && /^D-[A-Z0-9]+$/i.test(i)) {                       // datasheets: fall back to the standard epluse.com address
+    const m = i.slice(2); url = 'https://www.epluse.com/fileadmin/data/product/' + m.toLowerCase() + '/datasheet_' + m.toUpperCase() + '.pdf';
+  }
+  if (url) { show(url, 'Opening your document…'); setTimeout(() => location.replace(url), 150); }
+  else show('', 'Sorry, this document link could not be opened. Please contact your E+E Elektronik India representative.');
+})();
+</script>
+</body>
+</html>

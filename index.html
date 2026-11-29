@@ -258,6 +258,7 @@
   #fvBlackT{position:absolute;font-size:13px;color:#3a1010;font-weight:700;transition:top 1s,left 1s}
   #fvBlackH{position:absolute;left:0;right:0;bottom:18%;text-align:center;color:#555;font-size:14px;transition:opacity 1.5s}
   #fvBlackH.fade{opacity:0}
+  .libi{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)} .libi .ic{font-size:20px;flex:none} .libi .w{flex:1;min-width:0} .libi .btn.sm{flex:none;width:auto;padding:6px 10px}
   .rec-pill{border:0;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:2px;animation:recblink 1.6s infinite}
   @keyframes recblink{50%{opacity:.6}}
   .fvi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)} .fvi input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}
@@ -822,7 +823,10 @@
 <div class="drawer" id="toolsPanel">
   <div class="dr-head"><img src="logo-mark.png" alt="E+E"><div><b id="drName"></b><span id="drRole"></span></div></div>
   <div class="tools">
-    <button data-tool="visits"><span class="ic">🎙</span><b>Field visits</b><span>Record a customer meeting → AI minutes (MOM) &amp; action items</span></button>
+    <button data-tool="visits"><span class="ic">🎙</span><b>Field visits &amp; calls</b><span>Meetings and phone calls → AI minutes (MOM) &amp; action items</span></button>
+    <button data-tool="call"><span class="ic">📞</span><b>Phone call report</b><span>Pick a call recording → summary, MOM, action items</span></button>
+    <button data-tool="send"><span class="ic">💬</span><b>Send on WhatsApp</b><span>Datasheets &amp; brochures to any contact — alert when opened</span></button>
+    <button data-tool="library"><span class="ic">📚</span><b>Library</b><span>All datasheets, brochures, presentations, certificates</span></button>
     <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
     <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
     <button data-tool="results" data-mgr><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics</span></button>
@@ -951,8 +955,16 @@
   <div class="pb"><div class="card" id="portalBody"><div class="hint">Loading…</div></div></div>
 </div>
 <div class="panel" id="visitPanel">
-  <div class="ph"><button data-back>←</button><div class="t">Field visits</div></div>
+  <div class="ph"><button data-back>←</button><div class="t">Field visits &amp; calls</div></div>
   <div class="pb" id="vpBody"></div>
+</div>
+<div class="panel" id="libPanel">
+  <div class="ph"><button data-back>←</button><div class="t">📚 Library</div></div>
+  <div class="pb" id="libBody"></div>
+</div>
+<div class="panel" id="sendPanel">
+  <div class="ph"><button data-back>←</button><div class="t">💬 Send on WhatsApp</div></div>
+  <div class="pb" id="sendBody"></div>
 </div>
 <div class="panel" id="callsPanel">
   <div class="ph"><button data-back>←</button><div class="t">AI calls</div></div>
@@ -1047,6 +1059,7 @@
 <div id="fvBlack" hidden><div id="fvBlackT">● 0:00</div><div id="fvBlackH">Recording · hold anywhere for 2 seconds to wake</div></div>
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script>
 /* QR Code Generator for JavaScript — Copyright (c) 2009 Kazuhiko Arase — MIT license. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
@@ -1054,11 +1067,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v14.1';
+const APP_VERSION = 'v15.0';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
-const SERVER_URL = '';   // ← paste your Apps Script /exec link here (between the quotes) so nobody has to type it
+const SERVER_URL = String(window.LH_SERVER_URL || '').trim();   // your Apps Script /exec link — set once in config.js (never changes with updates)
 const LS_LEADS = 'expo_leads_v1', LS_SET = 'expo_settings_v1', LS_CRM = 'expo_crm_cache_v1';
 // Capture columns sent to the sheet (server adds the CRM columns)
 const FIELDS = [
@@ -1708,6 +1721,7 @@ function renderLead(){
       ${l.lat && l.lng ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat)},${esc(l.lng)}" target="_blank" rel="noopener"><span class="ic">🧭</span>Directions</a>` : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((l.company || '') + ' ' + (l.city || ''))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Map</a>`}
       <button data-act="voice"><span class="ic">🎤</span>Voice note</button>
       <button data-act="visit"><span class="ic">🎙</span>Record visit</button>
+      <button data-act="docs"><span class="ic">📄</span>Send documents</button>
       ${out.who && out.who.exotel && ph ? '<button data-act="office"><span class="ic">☎</span>Office call</button>' : ''}
       ${out.who && out.who.hunter && !l.email ? '<button data-act="hunter"><span class="ic">✉</span>Find email</button>' : ''}
       ${isMgr() && out.who && out.who.voice ? '<button data-act="aicall"><span class="ic">🤖</span>AI call</button>' : ''}
@@ -1812,6 +1826,7 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
   if (act === 'dyn') markDynamics();
   if (act === 'voice') leadVoice();
+  if (act === 'docs') { const l = cur; closePanel(); history.pushState({ p: 'send' }, ''); openSend({ leadId: l.id }); }
   if (act === 'visit') { const l = cur; closePanel(); history.pushState({ p: 'visits' }, ''); openVisits(fv.rec ? 'rec' : 'new', { leadId: l.id, company: l.company, contact: l.name }); }
   if (act === 'aicall') startAICall([cur.id]);
   if (act === 'research') doResearch(a);
@@ -2836,6 +2851,9 @@ $('#toolsPanel').addEventListener('click', e => {
   if (t === 'calls') openCalls();
   if (t === 'person') openPerson(); if (t === 'qr') openQRTool(); if (t === 'results') openResults(); if (t === 'gst') { $('#gstPanel').classList.add('show'); setTimeout(() => $('#gstIn').focus(), 100); } if (t === 'im') openIM();
   if (t === 'visits') openVisits();
+  if (t === 'call') { fv.callFile = null; fv.prefill = null; openVisits('newcall'); }
+  if (t === 'send') openSend({});
+  if (t === 'library') { lib.pick = null; openLibrary(); }
   if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
 
@@ -3720,7 +3738,7 @@ async function fvUpload(){
   try {
     for (const v of fvLocal.filter(x => /^(recording|stopped|interrupted)$/.test(x.state))) {
       if (!v.started) {
-        const d = await api('visitStart', { id: v.id, leadId: v.leadId, company: v.company, contact: v.contact, phone: v.phone, attendees: v.attendees, consent: true,
+        const d = await api('visitStart', { id: v.id, type: v.type || 'Visit', srcName: v.srcName || '', leadId: v.leadId, company: v.company, contact: v.contact, phone: v.phone, attendees: v.attendees, consent: true,
           startedAt: v.startedAt, appBase: location.origin + location.pathname });
         v.started = true; if (d.leadId) v.leadId = d.leadId; fvSave();
       }
@@ -3759,7 +3777,7 @@ async function fvLocalAudio(v){
 // ---------- screens ----------
 function openVisits(view, opt){
   $('#visitPanel').classList.add('show'); rememberPanel('visits');
-  fv.view = view || (fv.rec ? 'rec' : 'list'); fv.prefill = opt || null; if (opt && opt.id) fv.id = opt.id; if (view === 'actions') { fv.view = 'list'; fv.tab = 'actions'; }
+  fv.view = view || (fv.rec ? 'rec' : fv.callFile && fv.view === 'newcall' ? 'newcall' : 'list'); fv.prefill = opt || null; if (opt && opt.id) fv.id = opt.id; if (view === 'actions') { fv.view = 'list'; fv.tab = 'actions'; }
   fvRender();
 }
 $('#hdrRec').addEventListener('click', () => { closePanel(); history.pushState({ p: 'visits' }, ''); openVisits('rec'); });
@@ -3771,13 +3789,14 @@ async function fvRender(soft){
   const box = $('#vpBody');
   if (soft && !(fv.view === 'detail' && fvGet(fv.id) && fvGet(fv.id).state !== 'sent')) { if (fv.view === 'detail' && fvGet(fv.id) && fvGet(fv.id).justSent) { fvGet(fv.id).justSent = false; } else return; }
   if (fv.view === 'new') return fvRenderNew(box);
+  if (fv.view === 'newcall') return fvRenderNewCall(box);
   if (fv.view === 'rec') return fvRenderRec(box);
   if (fv.view === 'detail') return fvRenderDetail(box, soft);
   // list
   const pend = fvLocal.filter(v => v.state !== 'sent');
-  box.innerHTML = `<div class="seg" style="margin-bottom:12px"><button class="${fv.tab === 'visits' ? 'sel' : ''}" data-fvtab="visits" type="button">🎙 Visits</button><button class="${fv.tab === 'actions' ? 'sel' : ''}" data-fvtab="actions" type="button">✅ Action items</button></div>` +
+  box.innerHTML = `<div class="seg" style="margin-bottom:12px"><button class="${fv.tab === 'visits' ? 'sel' : ''}" data-fvtab="visits" type="button">🎙 Visits &amp; calls</button><button class="${fv.tab === 'actions' ? 'sel' : ''}" data-fvtab="actions" type="button">✅ Action items</button></div>` +
     (fv.tab === 'actions' ? '<div id="fvItems"><div class="hint">Loading…</div></div>' :
-    `${fv.rec ? `<button class="btn" data-fv="openrec" type="button">● Recording ${esc(fv.rec.v.company || '')} — ${fmtT(fvSecs())}</button>` : `<button class="btn" data-fv="new" type="button">🎙 New field visit</button>`}
+    `${fv.rec ? `<button class="btn" data-fv="openrec" type="button">● Recording ${esc(fv.rec.v.company || '')} — ${fmtT(fvSecs())}</button>` : `<div class="btns"><button class="btn" data-fv="new" type="button">🎙 New field visit</button><button class="btn sec" data-fv="newcall" type="button">📞 Phone call report</button></div>`}
      <p class="hint">Record the whole meeting. AI writes the minutes (MOM) and action items and sends them to you by email${out.who && out.who.visitWA ? ' and WhatsApp' : ''}.</p>
      ${pend.length ? `<div class="card"><h2>On this phone</h2>${pend.map(v => `<div class="item" data-fvlocal="${esc(v.id)}" style="cursor:pointer"><div class="w"><b>${esc(v.company || v.contact || 'Visit')}</b><br>
        <span class="hint">${esc(v.startedAt.slice(0, 16))} · ${fmtT(v.seconds)} · ${v.state === 'recording' ? (fv.rec && fv.rec.v === v ? 'recording now' : 'interrupted') : v.state === 'interrupted' ? 'interrupted — continue or finish' : 'waiting to upload ' + v.parts.filter(p => p.up).length + '/' + v.parts.length}</span></div></div>`).join('')}
@@ -3786,7 +3805,7 @@ async function fvRender(soft){
   if (fv.tab === 'actions') return fvLoadItems();
   try {
     const d = await api('visits', {}, { timeout: 45000 });
-    $('#fvList').innerHTML = d.visits.length ? d.visits.map(v => `<div class="item" data-fvopen="${esc(v.id)}" style="cursor:pointer"><div class="w"><b>${esc(v.title || v.company || v.contact)}</b><br>
+    $('#fvList').innerHTML = d.visits.length ? d.visits.map(v => `<div class="item" data-fvopen="${esc(v.id)}" style="cursor:pointer"><div class="w"><b>${v.type === 'Call' ? '📞 ' : '🎙 '}${esc(v.title || v.company || v.contact || v.phone)}</b><br>
       <span class="hint">${esc(v.company)} · ${esc(String(v.startedAt).slice(0, 16))}${v.minutes ? ' · ' + esc(v.minutes) + ' min' : ''}${isMgr() ? ' · ' + esc(v.by) : ''}${+v.items ? ' · ' + v.items + ' action items' : ''}</span></div>${fvBadge(v.status)}</div>`).join('')
       : '<div class="hint">No visits recorded yet.</div>';
     d.visits.forEach(sv => { const l = fvGet(sv.id); if (l && sv.status === 'Done' && !l.momDone) { l.momDone = true; fvSave(); } });
@@ -3848,7 +3867,7 @@ async function fvRenderDetail(box, soft){
       <p class="kv">${esc(String(v.startedAt).slice(0, 16))} · ${esc(v.minutes)} min · ${esc(v.by)} · <span class="badge ${m.sentiment === 'Positive' ? 'b-ok' : m.sentiment === 'Negative' ? 'b-red' : ''}">${esc(m.sentiment || '')}</span></p>
       <p style="margin:10px 0">${esc(m.summary)}</p>
       <div class="btns"><button class="btn" data-fv="wa" type="button">📲 WhatsApp to me</button><button class="btn sec" data-fv="sharetext" type="button">📤 Share…</button>
-        <button class="btn sec" data-fv="share" type="button">🎧 Send recording</button></div>
+        <button class="btn sec" data-fv="share" type="button">🎧 Send recording</button><button class="btn sec" data-fv="sendwa" type="button">💬 Send info on WhatsApp</button></div>
       <div class="btns" style="margin-top:6px"><a class="btn ghost sm" href="${esc(v.transcript)}" target="_blank" rel="noopener">📄 Transcript</a><a class="btn ghost sm" href="${esc(v.audio)}" target="_blank" rel="noopener">🎧 Recording (Drive)</a>
         <button class="btn ghost sm" data-fv="resend" type="button">✉ Email again</button>${v.leadId ? `<button class="btn ghost sm" data-fv="lead" data-lead="${esc(v.leadId)}" type="button">👤 Lead</button>` : ''}<button class="btn ghost sm" data-fv="redo" type="button">↻ Rewrite MOM</button></div></div>
     <div class="card"><h2>Action items</h2>${d.items.length ? d.items.map(fvItemHtml).join('') : '<div class="hint">No action items.</div>'}</div>
@@ -3886,6 +3905,7 @@ async function fvChange(e){
   if (e.target.matches('[data-fvautoblack]')) { try { localStorage.setItem('expo_fv_black', e.target.checked ? 'on' : 'off'); } catch {} return; }
   if (e.target.matches('[data-fvteam]')) { fv.team = e.target.checked; fvLoadItems(); }
   if (e.target.matches('[data-fvdone]')) { fv.showDone = e.target.checked; fvLoadItems(); }
+  if (e.target.id === 'fvCallFile' && e.target.files[0]) { fv.callFile = e.target.files[0]; fvRender(); return; }
   if (e.target.id === 'fvLead') { const m = e.target.value.match(/·\s*([\w-]+)$/); $('#fvNewCo').hidden = !!m; }
 }
 async function fvClick(e){
@@ -3895,6 +3915,11 @@ async function fvClick(e){
   const a = b.dataset.fv, lv = fvGet(fv.id);
   if (a === 'list') { fv.view = 'list'; fvRender(); }
   if (a === 'new') { fv.view = 'new'; fv.prefill = null; fvRender(); }
+  if (a === 'newcall') { fv.view = 'newcall'; fv.prefill = null; fv.callFile = null; fvRender(); }
+  if (a === 'pickcall') $('#fvCallFile').click();
+  if (a === 'makecall') fvMakeCall(b);
+  if (a === 'contact') { const c = await pickContact(); if (c) { $('#fvCt').value = c.name; $('#fvPh').value = c.phone; } }
+  if (a === 'sendwa' && fv.d) { const v = fv.d.visit, m = fv.d.mom || {}; history.back(); setTimeout(() => openSend({ leadId: v.leadId, name: v.contact, company: v.company, phone: v.phone, models: (m.requirements || []).map(r => r.model).filter(Boolean) }), 80); }
   if (a === 'openrec') { fv.view = 'rec'; fvRender(); }
   if (a === 'refresh') fvRender();
   if (a === 'start') {
@@ -3940,7 +3965,11 @@ async function fvClick(e){
 const stampLocal = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
 function fvBoot(){                                                   // after start / sign-in
   fvLocal.filter(v => v.state === 'recording' && !(fv.rec && fv.rec.v === v)).forEach(v => { v.state = 'interrupted'; v.parts.forEach(p => p.closed = true); v.parts = v.parts.filter(p => p.seqs > 0); });
-  fvSave(); fvCleanup(); fvUpload();
+  fvSave(); fvCleanup(); fvUpload(); flushWALog();
+  if (/[?&]share=1/.test(location.search)) {                        // a call recording shared from another app
+    history.replaceState(null, '', location.pathname);
+    sharedFile().then(f => { if (!f) return; fv.callFile = f; fv.prefill = null; closePanel(); history.pushState({ p: 'visits' }, ''); openVisits('newcall'); });
+  }
   if (fvLocal.some(v => v.state === 'interrupted')) setTimeout(() => toast('🎙 A field-visit recording was interrupted — open ☰ ▸ Field visits to continue or finish it', 6000), 1500);
   fvDeepLink();
 }
@@ -3952,6 +3981,262 @@ function fvDeepLink(){                                               // links in
     setTimeout(() => { closePanel(); history.pushState({ p: 'visits' }, ''); if (h === '#actions') openVisits('actions'); else openVisits('detail', { id: decodeURIComponent(h.slice(7)) }); }, 400);
   }
 }
+
+
+// ================= v15: phone-call reports · Library · Send on WhatsApp (tracked links / PDFs) =================
+// ---------- phone call: a recording file → 16 kHz MP3 parts → same pipeline as field visits ----------
+function parseCallName(name, modified){
+  const base = String(name || '').replace(/\.[a-z0-9]{2,4}$/i, '');
+  const pm = base.replace(/[()]/g, ' ').match(/(?:^|[^\d])((?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5})(?!\d)/);
+  const phone = pm ? pm[1].replace(/\D/g, '').slice(-10) : '';
+  let nm = (pm ? base.split(pm[1]).join(' ') : base).replace(/\d{10,14}/g, ' ').replace(/call[\s_-]*rec(ording)?s?/ig, ' ').replace(/^\s*(rec(ording)?|call)(?![a-z])[\s_@-]*/i, ' ')
+    .replace(/\d{4}[-_.]\d{2}[-_.]\d{2}/g, ' ').replace(/\d{6,14}/g, ' ').replace(/\d{1,2}[-.:]\d{2}([-.:]\d{2})?/g, ' ').replace(/[_+@()\[\]]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  if (!/[a-z]{2}/i.test(nm)) nm = '';
+  let when = null;
+  const t = base.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})[-_ .T]?(\d{2})[-_.:]?(\d{2})(?:[-_.:]?(\d{2}))?/) || base.match(/(?:^|\D)(\d{2})(\d{2})(\d{2})[-_ ](\d{2})(\d{2})(\d{2})(?!\d)/);
+  if (t) { const y = t[1].length === 2 ? 2000 + +t[1] : +t[1]; const d = new Date(y, +t[2] - 1, +t[3], +t[4], +t[5], +(t[6] || 0)); if (!isNaN(d) && d.getFullYear() > 2015 && d < new Date(Date.now() + 864e5)) when = d; }
+  return { phone, name: nm, when: when || (modified ? new Date(modified) : null) };
+}
+const stampOf = d => { const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+async function fvFromFile(v, file, onProg){
+  await loadLame();
+  if (file.size > 80 * 1024 * 1024) throw new Error('This recording is larger than 80 MB — please pick a shorter one');
+  const buf = await file.arrayBuffer();
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  let audio;
+  const dec = rate => new Promise((ok, no) => { const c = new OAC(1, rate, rate); const p = c.decodeAudioData(buf.slice(0), ok, no); if (p && p.then) p.then(ok, no); });
+  try { audio = await dec(16000).catch(() => dec(44100)); }
+  catch(e){ throw new Error(/\.(amr|3gp|awb)$/i.test(file.name) ? 'This phone saves calls as AMR/3GP, which the app cannot read. In the phone\'s call-recording settings choose M4A, MP3 or AAC (or WAV), then record again.' : 'Could not read this audio file — is it a call recording?'); }
+  if (audio.duration > 2 * 3600) throw new Error('Recordings longer than 2 hours are not supported');
+  if (audio.duration < 5) throw new Error('This recording is shorter than 5 seconds');
+  const ch = [...Array(audio.numberOfChannels)].map((_, i) => audio.getChannelData(i)), N = ch[0].length, ratio = audio.sampleRate / 16000;
+  let enc = new lamejs.Mp3Encoder(1, 16000, 24), bytes = [], part = 1, partOut = 0, frac = 0, sum = 0, cnt = 0, bi = 0; const out = new Int16Array(1152);
+  const closePart = async () => {
+    const fl = enc.flush(); if (fl.length) bytes.push(new Uint8Array(fl));
+    if (bytes.length) { await photoDB.put(fvKey(v.id, part, 0), new Blob(bytes, { type: 'audio/mpeg' })); v.parts.push({ n: part, seqs: 1, closed: true, up: false, sent: 0 }); }
+    bytes = []; enc = new lamejs.Mp3Encoder(1, 16000, 24); part++; partOut = 0;
+  };
+  for (let i = 0; i < N; i++) {
+    let s = 0; for (let c = 0; c < ch.length; c++) s += ch[c][i]; s /= ch.length;
+    sum += s; cnt++; frac += 1;
+    if (frac >= ratio) { frac -= ratio; const y = Math.max(-1, Math.min(1, sum / cnt)); sum = 0; cnt = 0; out[bi++] = y < 0 ? y * 0x8000 : y * 0x7fff;
+      if (bi === 1152) { const o = enc.encodeBuffer(out); if (o.length) bytes.push(new Uint8Array(o)); bi = 0; partOut += 1152; if (partOut >= FV_PART_SAMPLES) await closePart(); } }
+    if (i % 400000 === 0) { onProg && onProg(i / N); await new Promise(r => setTimeout(r, 0)); }
+  }
+  if (bi) { const o = enc.encodeBuffer(out.subarray(0, bi)); if (o.length) bytes.push(new Uint8Array(o)); }
+  await closePart(); onProg && onProg(1);
+  v.seconds = audio.duration; return v;
+}
+async function sharedFile(){                                        // a recording shared into Lead Hub from another app (Android)
+  try { const c = await caches.open('lh-share'), r = await c.match('./__shared__'); if (!r) return null;
+    const b = await r.blob(); await c.delete('./__shared__');
+    return new File([b], decodeURIComponent(r.headers.get('X-Name') || 'call-recording.m4a'), { type: b.type || 'audio/mp4', lastModified: +r.headers.get('X-Modified') || Date.now() }); }
+  catch { return null; }
+}
+const leadOpt = l => (l.company || '—') + ' — ' + (l.name || '') + ' · ' + l.id;
+function leadsDatalist(id){ return `<datalist id="${id}">${(crm.leads || []).slice(0, 3000).map(l => `<option value="${esc(leadOpt(l))}">`).join('')}</datalist>`; }
+async function pickContact(){
+  if (!('contacts' in navigator && navigator.contacts.select)) { toast('Picking from contacts works in Chrome on Android — type the number instead'); return null; }
+  try { const [c] = await navigator.contacts.select(['name', 'tel'], { multiple: false }); if (!c) return null; return { name: (c.name || [])[0] || '', phone: ((c.tel || [])[0] || '').replace(/[^\d+]/g, '') }; }
+  catch { return null; }
+}
+function fvRenderNewCall(box){
+  const f = fv.callFile, info = f ? parseCallName(f.name, f.lastModified) : {}, p10 = info.phone;
+  const match = f && (crm.leads || []).find(l => p10 && digits(l.phone).slice(-10) === p10) || (info.name && (crm.leads || []).find(l => l.name && l.name.toLowerCase() === info.name.toLowerCase()));
+  const pre = fv.prefill || {};
+  box.innerHTML = `<button class="linkbtn" data-fv="list" type="button">← All visits &amp; calls</button><div class="card"><h2>📞 Phone call report</h2>
+    ${f ? `<div class="kv">🎧 <b>${esc(f.name)}</b> · ${(f.size / 1048576).toFixed(1)} MB${info.when ? ' · ' + esc(stampOf(info.when).slice(0, 16)) : ''}</div><button class="linkbtn" data-fv="pickcall" type="button">Choose a different recording</button>`
+      : `<button class="btn" data-fv="pickcall" type="button">🎧 Pick the call recording</button>
+         <p class="hint">Use your phone's call recorder. After the call: open the recording ▸ <b>Share ▸ Lead Hub</b> (Android), or pick it here. Recordings are usually in the folder <i>Recordings / Call</i> or <i>MIUI/sound_recorder/call_rec</i>.</p>`}
+    <input type="file" id="fvCallFile" accept="audio/*,.m4a,.mp3,.aac,.wav,.ogg,.opus,.amr,.3gp,.awb" hidden>
+    <label>Customer (search your leads)</label><input id="fvLead" list="fvLeads" placeholder="Company or person…" autocomplete="off"
+      value="${esc(match ? leadOpt(match) : pre.leadId ? (pre.company || '') + ' — ' + (pre.contact || '') + ' · ' + pre.leadId : '')}">${leadsDatalist('fvLeads')}
+    <div id="fvNewCo" ${match || pre.leadId ? 'hidden' : ''}><p class="hint">Not a lead yet? Fill in what you know — a lead is created in the list “Phone calls”.</p>
+      <div class="row"><div><label>Name</label><input id="fvCt" value="${esc(info.name || '')}"></div><div><label>Mobile</label><input id="fvPh" type="tel" inputmode="tel" value="${esc(p10 || '')}"></div></div>
+      <label>Company</label><input id="fvCo">
+      <button class="btn ghost sm" data-fv="contact" type="button" style="margin-top:8px">📇 Pick from my contacts</button></div>
+    <label>Note for the AI <span class="hint">(optional)</span></label><input id="fvNote" placeholder="e.g. Called about the EE160 quote">
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="fvOk"> The customer knew the call was recorded (or my phone announced it)</label>
+    <button class="btn" data-fv="makecall" type="button" style="margin-top:12px" ${f ? '' : 'disabled'}>⚡ Make call report</button><p class="hint" id="fvConv"></p></div>`;
+  if (!(crm.leads || []).length) loadCRM().then(() => { if (fv.view === 'newcall') fvRender(); }).catch(() => {});
+}
+async function fvMakeCall(btn){
+  if (!$('#fvOk').checked) { toast('Please confirm the customer knew the call was recorded'); return; }
+  const f = fv.callFile, info = parseCallName(f.name, f.lastModified), m = $('#fvLead').value.match(/^(.*?) — (.*?) · ([\w-]+)$/);
+  const lead = m && (crm.leads || []).find(l => l.id === m[3]);
+  const v = { id: 'V' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: 'Call', leadId: m ? m[3] : '', company: m ? m[1].replace(/^—$/, '') : $('#fvCo').value.trim(),
+    contact: m ? m[2] : $('#fvCt').value.trim(), phone: m ? (lead && lead.phone) || info.phone : $('#fvPh').value.trim(), attendees: '', srcName: f.name,
+    startedAt: stampOf(info.when || new Date()), t0: Date.now(), seconds: 0, parts: [], markers: [], notes: $('#fvNote').value.trim(), state: 'converting', started: false };
+  if (!v.leadId && !v.company && !v.contact && !v.phone) { toast('Who was the call with? Pick a lead or type the name / mobile'); return; }
+  btn.disabled = true;
+  try {
+    await fvFromFile(v, f, p => { $('#fvConv').textContent = 'Preparing the recording… ' + Math.round(p * 100) + '%'; });
+    v.state = 'stopped'; fvLocal.unshift(v); fvSave(); fv.callFile = null;
+    fv.id = v.id; fv.view = 'detail'; fvRender(); fvUpload();
+  } catch(e){ for (const p of v.parts) await photoDB.del(fvKey(v.id, p.n, 0)).catch(() => {}); toast(e.message, 7000); btn.disabled = false; $('#fvConv').textContent = ''; }
+}
+
+// ---------- Library ----------
+const lib = { items: readJSON('expo_lib_v1', []), type: '', q: '', pick: null };
+const LIB_ICON = { Datasheet: '📄', Brochure: '📘', Presentation: '📊', Certificate: '🏅', 'Case study': '📗', Manual: '📕', 'Price list': '💲', Other: '📎' };
+async function loadLib(force){
+  if (lib.items.length && !force && lib.at && Date.now() - lib.at < 300000) return lib.items;
+  try { const d = await api('library', {}, { timeout: 45000 }); lib.items = d.items; lib.types = d.types; lib.at = Date.now(); writeJSON('expo_lib_v1', d.items); } catch(e){ if (!lib.items.length) throw e; }
+  return lib.items;
+}
+function libMatch(it, q){ q = q.toLowerCase(); return !q || [it.title, it.models, it.families, it.type, it.desc].join(' ').toLowerCase().includes(q); }
+function openLibrary(){ $('#libPanel').classList.add('show'); rememberPanel('library'); renderLib(); loadLib(true).then(renderLib).catch(e => toast(e.message)); }
+function renderLib(){
+  const types = ['', ...new Set(lib.items.map(i => i.type))];
+  const list = lib.items.filter(i => (!lib.type || i.type === lib.type) && libMatch(i, lib.q));
+  $('#libBody').innerHTML = `${isMgr() ? `<details class="card" id="libAdd"><summary><b>＋ Add a file to the Library</b> <span class="hint">(brochure, presentation, certificate…)</span></summary>
+      <input type="file" id="libFile" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="margin-top:10px">
+      <label>Title</label><input id="libTitle" placeholder="e.g. E+E India company brochure 2027">
+      <div class="row"><div><label>Type</label><select id="libType">${(lib.types || ['Datasheet', 'Brochure', 'Presentation', 'Certificate', 'Case study', 'Manual', 'Price list', 'Other']).map(t => `<option ${t === 'Brochure' ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div><label>Models <span class="hint">(optional)</span></label><input id="libModels" placeholder="EE160, EE210"></div></div>
+      <label>Product families <span class="hint">(optional)</span></label><input id="libFam" placeholder="Humidity, CO2">
+      <button class="btn" data-lib="upload" type="button" style="margin-top:10px">⬆ Upload</button><p class="hint" id="libUpOut"></p></details>` : ''}
+    <input id="libQ" placeholder="🔎 Search model, product or title… (e.g. EE160, dew point)" value="${esc(lib.q)}">
+    <div class="chips" style="margin:8px 0">${types.map(t => `<button type="button" class="chip ${lib.type === t ? 'sel' : ''}" data-libtype="${esc(t)}">${t ? (LIB_ICON[t] || '📎') + ' ' + esc(t) : 'All'}</button>`).join('')}</div>
+    <p class="hint">${list.length} document${list.length === 1 ? '' : 's'}${lib.pick ? ' · tap ＋ to add to your message' : ''}</p>
+    <div class="card" style="padding:4px 12px">${list.slice(0, 200).map(i => `<div class="libi" data-libid="${esc(i.id)}"><span class="ic">${LIB_ICON[i.type] || '📎'}</span>
+      <div class="w"><b>${esc(i.title)}</b><div class="hint">${esc([i.desc || '', i.own ? (i.sizeKb ? i.sizeKb + ' KB' : '') + ' · added by ' + i.by : ''].filter(Boolean).join(' · ') || i.type)}</div></div>
+      <a class="btn ghost sm" href="${esc(i.url)}" target="_blank" rel="noopener" title="Open">👁</a>
+      ${lib.pick ? `<button class="btn sm" data-lib="add" type="button">＋</button>` : `<button class="btn sm" data-lib="send" type="button" title="Send on WhatsApp">💬</button>`}
+      ${i.own && isMgr() ? `<button class="btn ghost sm" data-lib="edit" type="button" title="Rename">✏</button><button class="btn ghost sm" data-lib="del" type="button" title="Remove">🗑</button>` : ''}</div>`).join('') || '<div class="hint" style="padding:10px 0">Nothing found.</div>'}</div>`;
+}
+$('#libPanel').addEventListener('input', e => { if (e.target.id === 'libQ') { lib.q = e.target.value; clearTimeout(lib.t); lib.t = setTimeout(() => { const pos = e.target.selectionStart; renderLib(); const q = $('#libQ'); q.focus(); q.selectionStart = q.selectionEnd = pos; }, 250); } });
+$('#libPanel').addEventListener('click', async e => {
+  const t = e.target.closest('[data-libtype]'); if (t) { lib.type = t.dataset.libtype; renderLib(); return; }
+  const b = e.target.closest('[data-lib]'); if (!b) return;
+  const row = b.closest('[data-libid]'), it = row && lib.items.find(i => i.id === row.dataset.libid);
+  if (b.dataset.lib === 'send' && it) { history.back(); setTimeout(() => openSend({ items: [it.id] }), 80); }
+  if (b.dataset.lib === 'add' && it) { if (!snd.items.includes(it.id)) snd.items.push(it.id); toast('＋ ' + it.title); lib.pick = null; history.back();
+    setTimeout(() => { $('#sendPanel').classList.add('show'); history.pushState({ p: 'send' }, ''); rememberPanel('send'); renderSend(); }, 80); }
+  if (b.dataset.lib === 'edit' && it) { const t2 = prompt('New title', it.title); if (!t2) return; try { await api('libSave', { id: it.id, title: t2 }, { admin: true }); it.title = t2; renderLib(); } catch(err){ toast(err.message); } }
+  if (b.dataset.lib === 'del' && it) { if (!confirm('Remove “' + it.title + '” from the Library? Links already sent stop working.')) return;
+    try { await api('libSave', { id: it.id, remove: true }, { admin: true }); lib.items = lib.items.filter(x => x !== it); writeJSON('expo_lib_v1', lib.items); renderLib(); } catch(err){ toast(err.message); } }
+  if (b.dataset.lib === 'upload') {
+    const f = $('#libFile').files[0]; if (!f) { toast('Choose a file first'); return; }
+    if (f.size > 25 * 1024 * 1024) { toast('Files up to 25 MB please'); return; }
+    const id = 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), CH = 1.5 * 1024 * 1024, n = Math.max(1, Math.ceil(f.size / CH));
+    b.disabled = true;
+    try {
+      let d;
+      for (let i = 0; i < n; i++) { $('#libUpOut').textContent = 'Uploading… ' + Math.round(i / n * 100) + '%';
+        d = await api('libChunk', { id, seq: i, last: i === n - 1, data: await blobToB64(f.slice(i * CH, (i + 1) * CH)), name: f.name, mime: f.type,
+          title: $('#libTitle').value.trim() || f.name.replace(/\.[^.]+$/, ''), type: $('#libType').value, models: $('#libModels').value.trim(), families: $('#libFam').value.trim() }, { admin: true, timeout: 180000 }); }
+      await loadLib(true); renderLib(); toast('✓ Added to the Library', 3000);
+      if (d.warning) alert(d.warning);
+    } catch(err){ $('#libUpOut').innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+    finally { b.disabled = false; }
+  }
+});
+
+// ---------- Send on WhatsApp ----------
+const snd = { items: [], to: null, msg: '' };
+const WALOG_KEY = 'expo_walog_v1';
+function appBaseUrl(){ return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+async function openSend(opt){
+  opt = opt || {};
+  $('#sendPanel').classList.add('show'); rememberPanel('send');
+  if (!(crm.leads || []).length) await loadCRM().catch(() => {});
+  await loadLib().catch(() => {});
+  const l = opt.leadId && (crm.leads || []).find(x => x.id === opt.leadId);
+  snd.to = l ? { leadId: l.id, name: l.name, company: l.company, phone: l.phone } : opt.phone || opt.name ? { leadId: '', name: opt.name || '', company: opt.company || '', phone: opt.phone || '' } : null;
+  const models = [].concat(opt.models || [], l ? String(l.models || '').split(';') : []).map(x => String(x).trim()).filter(Boolean);
+  snd.suggest = [...new Set(models.map(m => 'D-' + m.split(/[\s-]/)[0].toUpperCase()).filter(id => lib.items.some(i => i.id === id)))];
+  snd.items = [...new Set((opt.items || []).concat(opt.items ? [] : snd.suggest))];
+  snd.msg = ''; renderSend();
+}
+function sendDefaultMsg(){
+  const n = snd.to && snd.to.name ? firstName(snd.to.name) : '';
+  return `Dear ${n || 'Sir/Madam'},\n\nThank you for your time. As discussed, please find the documents below:`;
+}
+function renderSend(){
+  const t = snd.to, its = snd.items.map(id => lib.items.find(i => i.id === id)).filter(Boolean);
+  const sug = (snd.suggest || []).filter(id => !snd.items.includes(id)).map(id => lib.items.find(i => i.id === id)).filter(Boolean);
+  const sig = `Regards,\n${me().name || settings.capturedBy || ''}\nE+E Elektronik India${me().phone ? '\n' + me().phone : ''}`;
+  $('#sendBody').innerHTML = `<div class="card"><h2>To</h2>
+      ${t && (t.leadId || t.phone) ? `<div class="kv"><b>${esc(t.name || '—')}</b>${t.company ? ' · ' + esc(t.company) : ''}<br>📱 ${esc(t.phone || 'no mobile')}</div>
+        <button class="linkbtn" data-snd="change" type="button">Change</button>`
+      : `<input id="sndLead" list="sndLeads" placeholder="Search your leads…" autocomplete="off">${leadsDatalist('sndLeads')}
+        <p class="hint">or a new contact:</p><div class="row"><div><label>Name</label><input id="sndName"></div><div><label>Mobile</label><input id="sndPh" type="tel" inputmode="tel" placeholder="98…"></div></div>
+        <label>Company</label><input id="sndCo">
+        <button class="btn ghost sm" data-snd="contact" type="button" style="margin-top:8px">📇 Pick from my contacts</button>`}</div>
+    <div class="card"><h2>Documents</h2>
+      ${its.map(i => `<div class="libi"><span class="ic">${LIB_ICON[i.type] || '📎'}</span><div class="w"><b>${esc(i.title)}</b></div><button class="btn ghost sm" data-snd="rm" data-id="${esc(i.id)}" type="button">✕</button></div>`).join('') || '<p class="hint">No documents yet — you can also send just a message.</p>'}
+      ${sug.length ? `<p class="hint" style="margin-top:8px">Suggested for this customer:</p><div class="chips">${sug.map(i => `<button type="button" class="chip" data-snd="addsug" data-id="${esc(i.id)}">＋ ${esc(i.title)}</button>`).join('')}</div>` : ''}
+      <button class="btn sec" data-snd="pick" type="button" style="margin-top:10px">📚 Add from Library</button></div>
+    <div class="card"><h2>Message</h2><textarea id="sndMsg" rows="5">${esc(snd.msg || sendDefaultMsg())}</textarea>
+      <p class="hint">The document links${its.length ? ' (' + its.length + ')' : ''} and your signature are added below the message:</p>
+      <div class="preview" style="font-size:13px;white-space:pre-wrap">${its.map(i => '• ' + esc(i.title) + ': ' + esc(appBaseUrl()) + 'd.html?k=…').join('\n')}${its.length ? '\n\n' : ''}${esc(sig)}</div></div>
+    <button class="btn" data-snd="go" type="button">💬 Send links on WhatsApp</button>
+    <button class="btn sec" data-snd="pdf" type="button" style="margin-top:8px" ${its.length ? '' : 'disabled'}>📎 Send as PDF files</button>
+    <p class="hint">Links: WhatsApp opens <b>this person's chat</b> with everything filled in — just tap send. You get an email when they open a document.
+      PDF files: you choose the chat in WhatsApp; no open alerts.</p><p class="hint" id="sndOut"></p>`;
+  snd.sig = sig;
+}
+function sndRecipient(){
+  if (snd.to && (snd.to.leadId || snd.to.phone)) return snd.to;
+  const m = ($('#sndLead') && $('#sndLead').value || '').match(/·\s*([\w-]+)$/), l = m && (crm.leads || []).find(x => x.id === m[1]);
+  if (l) return { leadId: l.id, name: l.name, company: l.company, phone: l.phone };
+  return { leadId: '', name: ($('#sndName') || {}).value || '', company: ($('#sndCo') || {}).value || '', phone: ($('#sndPh') || {}).value || '' };
+}
+function waNumber(p){ const d = digits(p); return d.length === 10 ? '91' + d : d.replace(/^0+/, ''); }
+function queueWALog(entry){ const q = readJSON(WALOG_KEY, []); q.push(entry); writeJSON(WALOG_KEY, q); flushWALog(); }
+async function flushWALog(){
+  if (snd.flushing || !navigator.onLine || !settings.token) return; const q = readJSON(WALOG_KEY, []); if (!q.length) return;
+  snd.flushing = true;
+  try { while (q.length) { await api('waLog', q[0], { timeout: 45000 }); q.shift(); writeJSON(WALOG_KEY, q); } crm.loadedAt = ''; }
+  catch {} finally { snd.flushing = false; }
+}
+window.addEventListener('online', () => setTimeout(flushWALog, 3000));
+$('#sendPanel').addEventListener('input', e => { if (e.target.id === 'sndMsg') snd.msg = e.target.value; });
+$('#sendPanel').addEventListener('change', e => { if (e.target.id === 'sndLead') { const r = sndRecipient(); if (r.leadId) { snd.to = r; renderSend(); } } });
+$('#sendPanel').addEventListener('click', async e => {
+  const b = e.target.closest('[data-snd]'); if (!b) return;
+  const a = b.dataset.snd;
+  if (a === 'change') { snd.to = null; renderSend(); }
+  if (a === 'rm') { snd.items = snd.items.filter(x => x !== b.dataset.id); renderSend(); }
+  if (a === 'addsug') { snd.items.push(b.dataset.id); renderSend(); }
+  if (a === 'pick') { snd.to = sndRecipient(); lib.pick = true; closeSendForLib(); }
+  if (a === 'contact') { const c = await pickContact(); if (c) { $('#sndName').value = c.name; $('#sndPh').value = c.phone; } }
+  if (a === 'go') {
+    const r = sndRecipient(), num = waNumber(r.phone);
+    if (num.length < 11) { toast('Mobile number needed'); return; }
+    const its = snd.items.map(id => lib.items.find(i => i.id === id)).filter(Boolean);
+    const sendId = 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const tok = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+    const items = its.map(i => ({ id: i.id, title: i.title, token: tok() }));
+    const text = (snd.msg || sendDefaultMsg()).trim() + (items.length ? '\n\n' + items.map(i => '• ' + i.title + ': ' + appBaseUrl() + 'd.html?k=' + i.token + '&i=' + encodeURIComponent(i.id)).join('\n') : '') + '\n\n' + snd.sig;
+    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(text), '_blank');
+    queueWALog({ sendId, leadId: r.leadId, name: r.name, company: r.company, phone: r.phone, mode: 'link', items, note: '' });
+    $('#sndOut').innerHTML = '✓ Opened WhatsApp. Saved on the lead' + (navigator.onLine ? '' : ' (when back online)') + '.';
+  }
+  if (a === 'pdf') {
+    const its = snd.items.map(id => lib.items.find(i => i.id === id)).filter(Boolean), r = sndRecipient();
+    const files = [];
+    for (const i of its) { const c = await photoDB.get('lib|' + i.id).catch(() => null); if (c) files.push(c); }
+    if (files.length < its.length) {                                   // download first, then a second tap shares (phones need a fresh tap)
+      b.disabled = true;
+      try { for (const i of its) { if (await photoDB.get('lib|' + i.id).catch(() => null)) continue; $('#sndOut').textContent = 'Downloading ' + i.title + '…';
+          const d = await api('libFile', { id: i.id }, { timeout: 90000 }); const bin = atob(d.data), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+          await photoDB.put('lib|' + i.id, new File([u8], d.name, { type: d.mime })); }
+        b.textContent = '📤 Share ' + its.length + ' PDF' + (its.length === 1 ? '' : 's') + ' now'; $('#sndOut').textContent = '✓ Ready — tap the button again to choose the WhatsApp chat.';
+      } catch(err){ $('#sndOut').innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+      finally { b.disabled = false; }
+      return;
+    }
+    const text = (snd.msg || sendDefaultMsg()).trim() + '\n\n' + snd.sig;
+    if (navigator.canShare && navigator.canShare({ files })) {
+      try { await navigator.share({ files, text }); } catch(err){ if (err.name === 'AbortError') return; }
+    } else { files.forEach(f => download(f, f.name)); toast('Downloaded — attach them in WhatsApp'); }
+    queueWALog({ sendId: 'S' + Date.now().toString(36), leadId: r.leadId, name: r.name, company: r.company, phone: r.phone, mode: 'pdf', items: its.map(i => ({ id: i.id, title: i.title })) });
+    $('#sndOut').textContent = '✓ Saved on the lead.';
+  }
+});
+function closeSendForLib(){ $('#sendPanel').classList.remove('show'); history.pushState({ p: 'library' }, ''); openLibrary(); }
 
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
 setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
@@ -3968,6 +4253,8 @@ function restorePanel(){
   const r = readJSON('expo_panel', null); if (!r || !settings.token) return;
   if (r.p === 'lead' && r.id) openLead(r.id);
   else if (r.p === 'visits') { openVisits(); history.pushState({ p: 'visits' }, ''); }
+  else if (r.p === 'library') { openLibrary(); history.pushState({ p: 'library' }, ''); }
+  else if (r.p === 'send') { openSend({}); history.pushState({ p: 'send' }, ''); }
   else if (r.p === 'person') { openPerson(); history.pushState({ p: 'person' }, ''); }
   else if (r.p === 'qr') { openQRTool(); history.pushState({ p: 'qr' }, ''); }
   else if (r.p === 'results' && isMgr()) { openResults(); history.pushState({ p: 'results' }, ''); }
