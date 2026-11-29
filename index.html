@@ -262,6 +262,22 @@
   .wab{max-width:82%;padding:7px 9px;background:#fff;font-size:14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08)} .wab.out{align-self:flex-end;background:#dcf8c6}
   .wab small{display:block;color:#888;font-size:11px;margin-top:3px} ol.steps{padding-left:20px;margin:10px 0} ol.steps li{margin:5px 0}
   .libi{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)} .libi .ic{font-size:20px;flex:none} .libi .w{flex:1;min-width:0} .libi .btn.sm{flex:none;width:auto;padding:6px 10px}
+  .nba{background:#f3f8ef;border-left:3px solid #3A8323;padding:8px 10px;margin-top:8px;border-radius:6px;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+  .nba .score,.item .score{margin-left:auto;background:#3A8323;color:#fff;border-radius:12px;padding:1px 8px;font-size:12px;font-weight:700}
+  .qline .qhead{display:flex;gap:8px;align-items:flex-start} .qline .code{font-family:monospace;font-size:13px;word-break:break-all;font-weight:700}
+  .qnums{align-items:end} .qtot{font-weight:800;padding:10px 0} .qband{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#666;margin:4px 0}
+  .appr{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 9px;background:#e8f3e2;color:#2c6a1a}
+  .appr.manager{background:#fff4d6;color:#8a5a00} .appr.director{background:#ffe3d3;color:#a23c00} .appr.loss{background:#fde2e2;color:#b71c1c}
+  .qsum{display:grid;grid-template-columns:1fr auto;gap:4px 12px} .qsum b{text-align:right}
+  .gmbar{margin-top:10px} .gmbar .bar{position:relative;height:10px;background:#eee;border-radius:5px;margin-top:4px} .gmbar .bar i{display:block;height:100%;border-radius:5px}
+  .gmbar .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#333}
+  .qafter{margin-top:12px;border-top:1px solid #e4e4e4;padding-top:10px} .sug{padding:6px 4px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
+  .qmiss{background:#fffaf0;border-radius:6px;padding:4px 8px;margin:6px 0} .err.sm{font-size:12px}
+  .expo .big{font-size:54px;font-weight:800;color:#3A8323;line-height:1} .expo .big small{font-size:16px;color:#666;font-weight:600}
+  .expo .bar{height:12px;background:#eee;border-radius:6px;margin:10px 0} .expo .bar i{display:block;height:100%;background:#3A8323;border-radius:6px}
+  pre.dynrec{white-space:pre-wrap;font-size:12px;background:#f6f6f6;padding:10px;border-radius:6px;max-height:260px;overflow:auto}
+  .tk-badge{position:absolute;top:-6px;right:-12px;background:#c62828;color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 5px;line-height:1.3}
+  nav button .ic{position:relative}
   .rec-pill{border:0;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:2px;animation:recblink 1.6s infinite}
   @keyframes recblink{50%{opacity:.6}}
   .fvi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)} .fvi input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px}
@@ -292,7 +308,7 @@
     .stats{grid-template-columns:repeat(6,1fr)}
     #map{height:460px}
     nav .desk-nav{display:flex !important} .desk-only{display:flex !important} .mob-only{display:none !important}
-    .dash-kpis{grid-template-columns:repeat(5,1fr)} .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .dash-grid .card{margin:0}
+    .dash-kpis{grid-template-columns:repeat(6,1fr)} .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .dash-grid .card{margin:0}
     .panel.wide{width:min(1300px,calc(100vw - 230px))} .panel.wide .pb{max-width:none} .ed-grid{grid-template-columns:1.1fr .8fr 1.1fr}
   }
   /* login */
@@ -440,6 +456,8 @@
 
   <!-- ================= MY LEADS (this phone) ================= -->
   <!-- ================= DASHBOARD ================= -->
+  <section class="view" id="view-tasks"></section>
+
   <section class="view" id="view-dash">
     <div class="dash-kpis" id="dKpis"></div>
     <div class="dash-grid">
@@ -448,6 +466,8 @@
       <div class="card"><h2>⏰ Follow-ups due</h2><div id="dDue"></div></div>
       <div class="card"><h2>Team activity</h2><div id="dPeople"></div><p class="hint">Captured = leads entered (7 / 30 days) · Emails = sent in the last 30 days · Replied & Due = on leads assigned to them.</p></div>
       <div class="card"><h2>Where leads came from — last 30 days</h2><div id="dSrc"></div></div>
+      <div class="card"><h2>⚡ Speed to lead — online enquiries, 30 days</h2><div id="dSpeed"></div><p class="hint">Time from the enquiry (IndiaMART, portals, customer page, WhatsApp) to the salesperson’s first call, message or e-mail. Automatic replies don’t count.</p></div>
+      <div class="card"><h2>🎯 Focus — next best actions</h2><div id="dFocus"></div></div>
     </div>
     <div class="ctip" id="cTip" hidden></div>
   </section>
@@ -518,6 +538,7 @@
   <section class="view" id="view-out">
     <div id="outLocked" class="card locked">🔒 <b>Outreach is for Managers and Admins.</b><br>Ask your administrator to give your login the Manager role to send email &amp; WhatsApp campaigns.</div>
     <div id="outMain" hidden>
+      <div class="card" style="grid-column:1/-1"><div class="btns"><button class="btn sec" type="button" data-outgo="expo">🏁 Expo mode — live counter, targets, thank-you e-mails, ROI</button><button class="btn sec" type="button" data-outgo="reengage">❄ Re-engage quiet leads</button></div></div>
       <div class="card">
         <h2><span class="step">1</span> Who gets it</h2>
         <div class="seg" id="chanSeg"><button class="sel" data-c="email">✉ Email</button><button data-c="wa">💬 WhatsApp</button></div>
@@ -770,7 +791,8 @@
   <button data-view="crm"><span class="ic">📊</span>CRM</button>
   <button data-view="find"><span class="ic">🗺</span>Nearby</button>
   <button data-view="out"><span class="ic">📣</span>Outreach</button>
-  <button data-view="settings"><span class="ic">⚙</span>Settings</button>
+  <button data-view="tasks"><span class="ic">✅<b class="tk-badge" hidden>0</b></span>Tasks</button>
+  <button data-view="settings" class="desk-nav"><span class="ic">⚙</span>Settings</button>
 </nav>
 
 <!-- Lead detail panel -->
@@ -830,6 +852,11 @@
     <button data-tool="call"><span class="ic">📞</span><b>Phone call report</b><span>Pick a call recording → summary, MOM, action items</span></button>
     <button data-tool="chat"><span class="ic">📥</span><b>Import WhatsApp chat</b><span>Export chat ▸ Lead Hub → lead, summary, action items</span></button>
     <button data-tool="send"><span class="ic">💬</span><b>Send on WhatsApp</b><span>Datasheets &amp; brochures to any contact — alert when opened</span></button>
+    <button data-tool="quotes"><span class="ic">💰</span><b>Quotes</b><span>Price Desk prices, PDF quotation, approvals, open alerts</span></button>
+    <button data-tool="cqr"><span class="ic">🔗</span><b>Customer page &amp; QR</b><span>Card, stand &amp; datasheet QR → customers ask for quotes &amp; datasheets</span></button>
+    <button data-tool="expo"><span class="ic">🏁</span><b>Expo mode</b><span>Live team counter, daily targets, thank-you e-mails, event ROI</span></button>
+    <button data-tool="comp"><span class="ic">🥊</span><b>Competitors</b><span>Who we meet, where, at what price — from MOMs, chats &amp; notes</span></button>
+    <button data-tool="reengage" data-mgr><span class="ic">❄</span><b>Re-engage quiet leads</b><span>Monthly AI e-mail per segment — approve, then send</span></button>
     <button data-tool="library"><span class="ic">📚</span><b>Library</b><span>All datasheets, brochures, presentations, certificates</span></button>
     <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
     <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
@@ -1075,7 +1102,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v16.0';
+const APP_VERSION = 'v18.0';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -1144,6 +1171,7 @@ function show(view){
   if (view === 'out') openOutreach();
   if (view === 'find') openFind();
   if (view === 'dash') loadDash();
+  if (view === 'tasks') openTasksView();
   window.scrollTo(0,0);
 }
 $$('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
@@ -1715,6 +1743,7 @@ function renderLead(){
       ${l.gstin ? `<div class="kv">🧾 GSTIN ${esc(l.gstin)}</div>` : ''}
       ${l.voiceNote ? `<div class="kv"><a href="${esc(l.voiceNote)}" target="_blank" rel="noopener">🎤 Latest voice note</a></div>` : ''}
       ${l.duplicateOf ? `<div class="err">Possible duplicate of ${esc(l.duplicateOf)}</div>` : ''}
+      ${nbaHtml(l)}
       ${l.repliedAt ? `<div class="reply">💬 <b>Replied ${esc(l.repliedAt.slice(0, 16))}</b>${l.replyText ? '<br>' + esc(l.replyText) : ''}</div>` : ''}
       <button class="btn sm sec" id="lpEditBtn" style="margin-top:10px">✏ Edit details</button>
       <div id="lpEdit"></div>
@@ -1729,13 +1758,15 @@ function renderLead(){
       ${l.lat && l.lng ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(l.lat)},${esc(l.lng)}" target="_blank" rel="noopener"><span class="ic">🧭</span>Directions</a>` : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((l.company || '') + ' ' + (l.city || ''))}" target="_blank" rel="noopener"><span class="ic">🧭</span>Map</a>`}
       <button data-act="voice"><span class="ic">🎤</span>Voice note</button>
       <button data-act="visit"><span class="ic">🎙</span>Record visit</button>
+      <button data-act="quote"><span class="ic">💰</span>Quote</button>
       <button data-act="docs"><span class="ic">📄</span>Send documents</button>
       <button data-act="chat"><span class="ic">💬</span>WhatsApp chat</button>
       ${out.who && out.who.exotel && ph ? '<button data-act="office"><span class="ic">☎</span>Office call</button>' : ''}
       ${out.who && out.who.hunter && !l.email ? '<button data-act="hunter"><span class="ic">✉</span>Find email</button>' : ''}
       ${isMgr() && out.who && out.who.voice ? '<button data-act="aicall"><span class="ic">🤖</span>AI call</button>' : ''}
-      <button data-act="dyn" class="${l.dynStatus ? 'on' : ''}"><span class="ic">➡</span>${l.dynStatus === 'Exported' ? 'In Dynamics' : l.dynStatus === 'Ready' ? 'Dyn. ready' : 'Dynamics'}</button>
+      <button data-act="dyn" class="${l.dynStatus ? 'on' : ''}"><span class="ic">🔁</span>${l.dynStatus === 'Exported' ? 'In Dynamics ✓' : 'To Dynamics'}</button>
     </div>
+    ${leadItemsHtml(l)}
     <div class="card">
       <h2>🔎 Company research ${l.fitScore ? fitBadge(+l.fitScore) : ''}</h2>
       <div id="lpResearch">${researchHtml(l)}</div>
@@ -1833,7 +1864,9 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'people') openDeepDive([{ name: cur.company, domain: domainOf(cur.website) || (/@/.test(cur.email || '') && !/gmail|yahoo|hotmail|outlook|rediff/i.test(cur.email) ? cur.email.split('@')[1] : ''),
     website: cur.website, address: cur.address, lat: cur.lat, lng: cur.lng, placeId: cur.placeId, fit: cur.fitScore, city: cur.city, event: cur.event }]);
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
-  if (act === 'dyn') markDynamics();
+  if (act === 'dyn') dynHandover();
+  if (act === 'quote') { const l = cur; closePanel(); history.pushState({ p: 'quote' }, ''); openQuote({ lead: l }); }
+  if (act === 'nba') api('nba', { id: cur.id }).then(d => { Object.assign(cur, d.lead); renderLead(); toast(cur.nextAction ? '🎯 ' + cur.nextAction : 'Nothing urgent for this lead'); }).catch(err => toast(err.message));
   if (act === 'voice') leadVoice();
   if (act === 'chat') { const l = cur; closePanel(); history.pushState({ p: 'chat' }, ''); openChat(); chView(l.id); }
   if (act === 'docs') { const l = cur; closePanel(); history.pushState({ p: 'send' }, ''); openSend({ leadId: l.id }); }
@@ -1938,8 +1971,12 @@ async function saveLead(){
     nextFollowUp: $('#lpNext').value, owner: $('#lpOwner').value.trim()
   };
   const note = $('#lpNote').value.trim(); if (note) changes.addNote = note;
-  try { const d = await api('updateLead', { id: cur.id, changes, by: settings.capturedBy }); Object.assign(cur, d.lead); renderLead(); renderCRM(); toast('✓ Lead updated'); }
-  catch(e){ toast('Could not save: ' + e.message); }
+  if (changes.stage === 'Not a Fit' && cur.stage !== 'Not a Fit' && !cur.lostReason) { const why = prompt('Why is it not a fit / lost? (e.g. “bought Vaisala — cheaper”, “no budget”) — helps the competitor report', ''); if (why) changes.lostReason = why; }
+  const l = cur, before = {}; Object.keys(changes).forEach(k => { if (k !== 'addNote') { before[k] = l[k]; l[k] = changes[k]; } });   // instant: show it now…
+  if (note) l.activity = (l.activity ? l.activity + '\n' : '') + stampLocal() + ' ' + settings.capturedBy + ': note: ' + note;
+  renderLead(); renderCRM(); toast('✓ Saved');
+  try { const d = await api('updateLead', { id: l.id, changes, by: settings.capturedBy }); Object.assign(l, d.lead); if (cur === l) renderLead(); renderCRM(); }   // …confirm in the background
+  catch(e){ Object.assign(l, before); if (cur === l) renderLead(); renderCRM(); toast('⚠ Not saved: ' + e.message, 5000); }
 }
 async function quickLog(note){ try { const d = await api('updateLead', { id: cur.id, changes: { addNote: note }, by: settings.capturedBy }); Object.assign(cur, d.lead); renderLead(); } catch {} }
 async function aiCoach(){
@@ -2598,7 +2635,7 @@ function afterLogin(){
   hideLogin(); renderHeader(); renderMasters();
   loadEventList(); sync(false); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates();
   const v = localStorage.getItem('expo_tab') || 'new'; show(v);
-  toast('Signed in as ' + me().name); fvBoot();
+  toast('Signed in as ' + me().name); fvBoot(); loadTasks(false);
 }
 $('#btnLogout').addEventListener('click', () => {
   const pend = leads.filter(l => !l.synced || l.editPending).length;
@@ -2865,6 +2902,7 @@ $('#toolsPanel').addEventListener('click', e => {
   if (t === 'send') openSend({});
   if (t === 'chat') openChat(null);
   if (t === 'library') { lib.pick = null; openLibrary(); }
+  if (t === 'quotes') openQuotesList(); if (t === 'cqr') openCustQR(); if (t === 'expo') openExpo(); if (t === 'comp') openComp(); if (t === 'reengage') openReengage();
   if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
 
@@ -2981,8 +3019,8 @@ async function openResults(){
       <div class="kpis"><div><b>${e.leads}</b><span>leads</span></div><div><b>${e.A}</b><span>grade A</span></div><div><b>${e.hot}</b><span>hot</span></div>
         <div><b>${e.contacted}</b><span>contacted</span></div><div><b>${e.replied}</b><span>replied</span></div><div><b>${e.dynamics}</b><span>to Dynamics</span></div>
         ${e.preReg ? `<div><b>${e.preReg}</b><span>pre-registered</span></div><div><b>${e.visited}</b><span>visited (${Math.round(100 * e.visited / e.preReg)}%)</span></div>` : ''}
-        <div><b>${e.qualified}</b><span>qualified</span></div>
-        ${e.cost ? `<div><b>${inr(e.cost)}</b><span>event cost</span></div><div><b>${inr(e.cpl)}</b><span>per lead</span></div><div><b>${e.cpa ? inr(e.cpa) : '—'}</b><span>per A-lead</span></div>` : ''}</div>
+        <div><b>${e.qualified}</b><span>qualified</span></div><div><b>${e.quoted || 0}</b><span>quoted</span></div><div><b>${inr(Math.round(e.quoteValue || 0))}</b><span>quote value</span></div>
+        ${e.cost ? `<div><b>${inr(e.cost)}</b><span>event cost</span></div><div><b>${inr(e.cpl)}</b><span>per lead</span></div><div><b>${e.cpa ? inr(e.cpa) : '—'}</b><span>per A-lead</span></div><div><b>${e.cpq ? inr(e.cpq) : '—'}</b><span>per qualified</span></div><div><b>${e.roi || 0}×</b><span>quoted ÷ cost</span></div>` : ''}</div>
       <div class="srcbar">${Object.entries(e.sources).map(([k, v]) => `<i style="width:${100 * v / e.leads}%;background:${COLORS[k] || '#ccc'}" title="${esc(k)}"></i>`).join('')}</div>
       <div class="hint">${Object.entries(e.sources).map(([k, v]) => `<span style="color:${COLORS[k] || '#999'}">■</span> ${esc(k)} ${v}`).join(' · ')}</div>
       <table class="rt" style="margin-top:8px"><tr><th>Captured by</th><th>Leads</th><th>A</th><th>Replied</th><th>Dynamics</th></tr>
@@ -3364,11 +3402,11 @@ $('#apDoneList').addEventListener('click', e => { const b = e.target.closest('[d
 async function loadDash(){
   if (!settings.token) return;
   $('#dKpis').innerHTML = '<div><b>…</b><span>Loading</span></div>';
-  try { renderDash(await api('dashboard', {}, { timeout: 90000 })); }
+  try { renderDash(await api('dashboard', { all: isMgr() }, { timeout: 90000 })); }
   catch(e){ $('#dKpis').innerHTML = `<div style="grid-column:1/-1"><span class="err">${esc(e.message)}</span></div>`; }
 }
 function renderDash(d){
-  $('#dKpis').innerHTML = [['Leads', d.total], ['New — last 7 days', d.new7], ['🔥 Hot, still open', d.hot], ['⏰ Follow-ups due', d.dueCount], ['💬 Replied — 30 days', d.replied30]]
+  $('#dKpis').innerHTML = [['Leads', d.total], ['New — last 7 days', d.new7], ['🔥 Hot, still open', d.hot], ['⏰ Follow-ups due', d.dueCount], ['💬 Replied — 30 days', d.replied30]].concat(d.tasks ? [['✅ Open action items' + (d.tasks.overdue ? ' (' + d.tasks.overdue + ' overdue)' : ''), d.tasks.open]] : [])
     .map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
   const maxS = Math.max(1, ...d.stages.map(s => s.n));
   $('#dPipe').innerHTML = d.stages.map(s => `<div class="hbar" data-stage="${esc(s.stage)}" style="cursor:pointer" title="Open ${esc(s.stage)} in the CRM"><span>${esc(s.stage)}</span><div><i style="width:${(s.n / maxS * 100).toFixed(1)}%"></i></div><b>${s.n}</b></div>`).join('');
@@ -3379,10 +3417,12 @@ function renderDash(d){
     + (d.dueCount > d.due.length ? `<p class="hint">Showing the oldest ${d.due.length} of ${d.dueCount}.</p>` : '') : '<div class="hint">Nothing due — well done.</div>';
   $('#dPeople').innerHTML = d.people.length ? `<div style="overflow:auto"><table class="imp"><tr><th>Person</th><th>Captured 7d</th><th>Captured 30d</th><th>Assigned</th><th>Emails 30d</th><th>Replied 30d</th><th>Qualified</th><th>Due</th></tr>
     ${d.people.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${p.captured7}</td><td>${p.captured30}</td><td>${p.owned}</td><td>${p.emails30}</td><td>${p.replied30}</td><td>${p.qualified}</td><td>${p.due ? '<b class="err">' + p.due + '</b>' : 0}</td></tr>`).join('')}</table></div>` : '<div class="hint">No activity yet.</div>';
+  renderDash18(d);
   const src = Object.entries(d.sources30 || {}).sort((a, b) => b[1] - a[1]), maxR = Math.max(1, ...src.map(x => x[1]));
   $('#dSrc').innerHTML = src.length ? src.map(([k, v]) => `<div class="hbar"><span>${esc(k)}</span><div><i style="width:${(v / maxR * 100).toFixed(1)}%"></i></div><b>${v}</b></div>`).join('') : '<div class="hint">No new leads in the last 30 days.</div>';
 }
 $('#dDue').addEventListener('click', e => { const r = e.target.closest('[data-open]'); if (r) loadCRM().then(() => openLead(r.dataset.open)); });
+$('#dFocus').addEventListener('click', e => { const r = e.target.closest('[data-open]'); if (r) loadCRM().then(() => openLead(r.dataset.open)); });
 $('#dPipe').addEventListener('click', e => { const r = e.target.closest('[data-stage]'); if (!r) return; show('crm'); $('#crmSearch').value = ''; crm.stageOnly = r.dataset.stage; if (isDesktop()) setCrmMode('board'); });
 $('#dDaily').addEventListener('mousemove', e => { const c = e.target.closest('.c'), t = $('#cTip'); if (!c){ t.hidden = true; return; } t.textContent = c.dataset.tip; t.hidden = false; t.style.left = (e.clientX + 12) + 'px'; t.style.top = (e.clientY - 30) + 'px'; });
 $('#dDaily').addEventListener('mouseleave', () => $('#cTip').hidden = true);
@@ -3788,7 +3828,8 @@ async function fvLocalAudio(v){
 // ---------- screens ----------
 function openVisits(view, opt){
   $('#visitPanel').classList.add('show'); rememberPanel('visits');
-  fv.view = view || (fv.rec ? 'rec' : fv.callFile && fv.view === 'newcall' ? 'newcall' : 'list'); fv.prefill = opt || null; if (opt && opt.id) fv.id = opt.id; if (view === 'actions') { fv.view = 'list'; fv.tab = 'actions'; }
+  fv.view = view || (fv.rec ? 'rec' : fv.callFile && fv.view === 'newcall' ? 'newcall' : 'list'); fv.prefill = opt || null; if (opt && opt.id) fv.id = opt.id; fv.tab = 'visits';
+  if (view === 'actions') { $('#visitPanel').classList.remove('show'); show('tasks'); return; }
   fvRender();
 }
 $('#hdrRec').addEventListener('click', () => { closePanel(); history.pushState({ p: 'visits' }, ''); openVisits('rec'); });
@@ -3805,7 +3846,7 @@ async function fvRender(soft){
   if (fv.view === 'detail') return fvRenderDetail(box, soft);
   // list
   const pend = fvLocal.filter(v => v.state !== 'sent');
-  box.innerHTML = `<div class="seg" style="margin-bottom:12px"><button class="${fv.tab === 'visits' ? 'sel' : ''}" data-fvtab="visits" type="button">🎙 Visits &amp; calls</button><button class="${fv.tab === 'actions' ? 'sel' : ''}" data-fvtab="actions" type="button">✅ Action items</button></div>` +
+  box.innerHTML = `<div class="seg" style="margin-bottom:12px"><button class="${fv.tab === 'visits' ? 'sel' : ''}" data-fvtab="visits" type="button">🎙 Visits &amp; calls</button><button data-fvtab="actions" type="button">✅ Action items →</button></div>` +
     (fv.tab === 'actions' ? '<div id="fvItems"><div class="hint">Loading…</div></div>' :
     `${fv.rec ? `<button class="btn" data-fv="openrec" type="button">● Recording ${esc(fv.rec.v.company || '')} — ${fmtT(fvSecs())}</button>` : `<div class="btns"><button class="btn" data-fv="new" type="button">🎙 New field visit</button><button class="btn sec" data-fv="newcall" type="button">📞 Phone call report</button></div>`}
      <p class="hint">Record the whole meeting. AI writes the minutes (MOM) and action items and sends them to you by email${out.who && out.who.visitWA ? ' and WhatsApp' : ''}.</p>
@@ -3920,7 +3961,7 @@ async function fvChange(e){
   if (e.target.id === 'fvLead') { const m = e.target.value.match(/·\s*([\w-]+)$/); $('#fvNewCo').hidden = !!m; }
 }
 async function fvClick(e){
-  const t = e.target.closest('[data-fvtab]'); if (t) { fv.tab = t.dataset.fvtab; return fvRender(); }
+  const t = e.target.closest('[data-fvtab]'); if (t) { if (t.dataset.fvtab === 'actions') { closePanel(); show('tasks'); return; } fv.tab = t.dataset.fvtab; return fvRender(); }
   const o = e.target.closest('[data-fvopen],[data-fvlocal]'); if (o) { fv.id = o.dataset.fvopen || o.dataset.fvlocal; fv.view = 'detail'; return fvRender(); }
   const b = e.target.closest('[data-fv]'); if (!b) return;
   const a = b.dataset.fv, lv = fvGet(fv.id);
@@ -3991,6 +4032,16 @@ function fvBoot(){                                                   // after st
 window.addEventListener('hashchange', () => { if (settings.token) fvDeepLink(); });
 function fvDeepLink(){                                               // links in the MOM e-mail / WhatsApp: …#visit=ID or …#actions
   const h = location.hash;
+  if (/^#(lead|quote)=/.test(h) || h === '#tasks' || h === '#reengage') {                       // v18: briefing / alert / approval e-mails
+    history.replaceState(null, '', location.pathname + location.search);
+    const id = decodeURIComponent(h.split('=')[1] || '');
+    setTimeout(async () => { closePanel();
+      if (h === '#tasks') return show('tasks');
+      if (h === '#reengage') { history.pushState({ p: 'reengage' }, ''); return openReengage(); }
+      if (/^#quote=/.test(h)) { history.pushState({ p: 'quote' }, ''); return openQuote({ id }); }
+      await loadCRM().catch(() => {}); openLead(id); }, 500);
+    return;
+  }
   if (/^#visit=/.test(h) || h === '#actions') {
     history.replaceState(null, '', location.pathname + location.search);
     setTimeout(() => { closePanel(); history.pushState({ p: 'visits' }, ''); if (h === '#actions') openVisits('actions'); else openVisits('detail', { id: decodeURIComponent(h.slice(7)) }); }, 400);
@@ -4394,6 +4445,512 @@ $('#chatPanel').addEventListener('click', async e => {
   if (a === 'lead' && ch.res) { const id = ch.res.leadId; history.back(); setTimeout(() => loadCRM().then(() => openLead(id)), 80); }
 });
 
+
+// ================= v17: one Action items tab for everything · instant saves · warm server =================
+const tk = { items: readJSON('expo_tasks_v1', []), team: false, done: false, at: 0 };
+const SRC_IC = { 'Field visit': '🎙', 'Phone call': '📞', WhatsApp: '💬', Manual: '✍', 'AI call': '🤖', Quote: '💰', 'Customer page': '🔗', 'Email reply': '✉', 'Re-engagement reply': '❄' };
+const todayStr = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+const addDaysStr = (n) => { const d = new Date(Date.now() + n * 864e5), p = x => String(x).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+function tkBadge(){ const t = todayStr(), n = tk.items.filter(a => a.status === 'Open' && a.forUser === (me().username || '') && a.due && a.due <= t).length;
+  $$('.tk-badge').forEach(b => { b.textContent = n; b.hidden = !n; }); }
+async function loadTasks(render){
+  try { const d = await api('actionItems', { all: isMgr() && tk.team, done: tk.done }, { timeout: 45000 }); tk.items = d.items; tk.at = Date.now();
+    if (!tk.team && !tk.done) writeJSON('expo_tasks_v1', d.items); }
+  catch(e){ if (render) $('#tkList').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  tkBadge(); if (render) renderTasks();
+}
+function openTasksView(){
+  const box = $('#view-tasks');
+  box.innerHTML = `<div class="card"><h2>✅ Action items</h2>
+      <p class="hint" style="margin-top:0">Everything you have to do, from every source: 🎙 field visits · 📞 phone calls · 💬 WhatsApp chats · 🤖 AI calls · ✍ added by hand. Reminders come by email at 9:00 on the due day.</p>
+      <div class="btns">${isMgr() ? `<label class="check" style="margin:0"><input type="checkbox" id="tkTeam" ${tk.team ? 'checked' : ''}> Whole team</label>` : ''}
+        <label class="check" style="margin:0"><input type="checkbox" id="tkDone" ${tk.done ? 'checked' : ''}> Show done</label></div>
+      <details id="tkAdd" style="margin-top:10px"><summary><b>＋ Add an action item</b></summary>
+        <label>What has to be done?</label><input id="tkTask" placeholder="e.g. Send revised quotation for EE160">
+        <label>Lead <span class="hint">(optional)</span></label><input id="tkLead" list="tkLeads" autocomplete="off" placeholder="Search your leads…">${leadsDatalist('tkLeads')}
+        <div class="row"><div><label>Due</label><input type="date" id="tkDue" value="${addDaysStr(1)}"></div>
+          <div><label>Priority</label><select id="tkPri"><option>Normal</option><option>High</option></select></div></div>
+        ${isMgr() ? `<label>For</label><select id="tkFor"><option value="">Me</option></select>` : ''}
+        <button class="btn" id="tkSave" type="button" style="margin-top:10px">＋ Add</button></details></div>
+    <div id="tkFocus">${focusHtml()}</div>
+    <div id="tkList"><div class="hint">Loading…</div></div>
+    <div class="card" id="tkFollow"></div>
+    <p class="hint" style="text-align:center">🌅 Your daily briefing arrives by e-mail at ${esc(String((out.who && out.who.briefHour) || 7))}:30 · <button class="linkbtn" id="tkBrief" type="button">send it to me now</button></p>`;
+  if (isMgr()) api('people').then(d => { const s = $('#tkFor'); if (s) s.innerHTML = '<option value="">Me</option>' + (d.people || []).filter(x => x.username !== me().username).map(x => `<option value="${esc(x.username)}">${esc(x.name)}</option>`).join(''); }).catch(() => {});
+  renderTasks(); loadTasks(true);
+  if (!(crm.leads || []).length || Date.now() - (crm._t || 0) > 600000) loadCRM(true).then(() => { crm._t = Date.now(); renderFollowups(); $('#tkFocus').innerHTML = focusHtml(); const d = $('#tkLeads'); if (d) d.outerHTML = leadsDatalist('tkLeads'); }).catch(() => {}); else renderFollowups();
+}
+function tkRow(a){
+  const t = todayStr(), late = a.status === 'Open' && a.due && a.due < t;
+  return `<div class="fvi ${a.status === 'Done' ? 'done' : ''}" data-ai="${esc(a.id)}"><input type="checkbox" data-aidone ${a.status === 'Done' ? 'checked' : ''} title="Done">
+    <div class="w"><div>${a.priority === 'High' ? '❗ ' : ''}${esc(a.task)}</div>
+      <div class="hint"><span title="${esc(a.source)}">${SRC_IC[a.source] || '•'} ${esc(a.source || '')}</span> · ${a.leadId ? `<a href="#" data-tklead="${esc(a.leadId)}">${esc(a.company || 'lead')}</a>` : esc(a.company || '—')}
+        ${a.side === 'Customer' ? ' · customer: ' + esc(a.owner) + ' (chase)' : a.owner && a.owner !== a.forName ? ' · ' + esc(a.owner) : ''}${tk.team ? ' · for <b>' + esc(a.forName) + '</b>' : ''}
+        ${a.visitId && !/^CHAT-/.test(a.visitId) ? ` · <a href="#" data-tkvisit="${esc(a.visitId)}">MOM</a>` : ''}${a.status === 'Done' ? ' · done ' + esc(String(a.doneAt).slice(0, 10)) : late ? ' · <b class="err">overdue</b>' : ''}</div></div>
+    <input type="date" data-aidue value="${esc(a.due)}" ${a.status === 'Done' ? 'disabled' : ''}></div>`;
+}
+function renderTasks(){
+  const box = $('#tkList'); if (!box) return;
+  const t = todayStr(), wk = addDaysStr(7), open = tk.items.filter(a => a.status === 'Open'), done = tk.items.filter(a => a.status === 'Done');
+  const groups = [['⚠ Overdue', open.filter(a => a.due && a.due < t)], ['📅 Today', open.filter(a => a.due === t)], ['This week', open.filter(a => a.due > t && a.due <= wk)],
+    ['Later', open.filter(a => a.due > wk)], ['No date', open.filter(a => !a.due)], ['✓ Done', tk.done ? done : []]].filter(g => g[1].length);
+  box.innerHTML = groups.length ? groups.map(([h, l]) => `<div class="card"><h2>${h} <span class="hint" style="margin-left:auto">${l.length}</span></h2>${l.map(tkRow).join('')}</div>`).join('')
+    : '<div class="card"><p class="ok">✓ Nothing open — well done.</p></div>';
+  tkBadge();
+}
+function renderFollowups(){
+  const box = $('#tkFollow'); if (!box) return;
+  const t = todayStr(), mine = l => { if (tk.team && isMgr()) return true; const who = l.owner || l.capturedBy || ''; return who ? [me().name, settings.capturedBy, me().username].includes(who) || (me().name || '').split(' ')[0] === who : isMgr(); };
+  const due = (crm.leads || []).filter(l => l.nextFollowUp && l.nextFollowUp <= addDaysStr(2) && !/Not a Fit|Lost|Won|Sent to Dynamics/.test(l.stage || '') && mine(l))
+    .sort((a, b) => a.nextFollowUp < b.nextFollowUp ? -1 : 1).slice(0, 60);
+  box.innerHTML = `<h2>📅 Lead follow-ups due <span class="hint" style="margin-left:auto">${due.length}</span></h2>
+    <p class="hint" style="margin-top:0">The “Next follow-up” date set on leads (today, overdue and the next 2 days).</p>
+    ${due.map(l => `<div class="fvi" data-fu="${esc(l.id)}"><input type="checkbox" data-fudone title="Followed up — clear the date">
+      <div class="w"><div><a href="#" data-tklead="${esc(l.id)}"><b>${esc(l.name || l.company)}</b></a>${l.priority === 'Hot' ? ' 🔥' : ''}</div>
+      <div class="hint">${esc(l.company)} · ${esc(l.stage || 'New')}${l.nextFollowUp < t ? ' · <b class="err">overdue</b>' : ''}${tk.team ? ' · ' + esc(l.owner || '') : ''}</div></div>
+      <input type="date" data-fudue value="${esc(l.nextFollowUp)}"></div>`).join('') || '<p class="hint">No lead follow-ups due.</p>'}`;
+}
+document.addEventListener('change', async e => {
+  if (!e.target.closest('#view-tasks')) return;
+  if (e.target.id === 'tkTeam') { tk.team = e.target.checked; renderFollowups(); $('#tkFocus').innerHTML = focusHtml(); loadTasks(true); return; }
+  if (e.target.id === 'tkDone') { tk.done = e.target.checked; loadTasks(true); return; }
+  const it = e.target.closest('[data-ai]');
+  if (it && (e.target.matches('[data-aidone]') || e.target.matches('[data-aidue]'))) {        // instant: change on screen first, save in the background
+    const a = tk.items.find(x => x.id === it.dataset.ai); if (!a) return;
+    const old = { status: a.status, due: a.due }, ch = e.target.matches('[data-aidone]') ? { status: e.target.checked ? 'Done' : 'Open' } : { due: e.target.value };
+    Object.assign(a, ch); if (ch.status === 'Done') a.doneAt = stampLocal();
+    it.classList.toggle('done', a.status === 'Done'); tkBadge(); toast(ch.status === 'Done' ? '✓ Done' : '✓ Saved');
+    api('actionUpdate', Object.assign({ id: a.id }, ch)).catch(err => { Object.assign(a, old); renderTasks(); toast('⚠ Not saved: ' + err.message, 4000); });
+    if (ch.status) setTimeout(renderTasks, 900);
+    return;
+  }
+  const fu = e.target.closest('[data-fu]');
+  if (fu) { const l = (crm.leads || []).find(x => x.id === fu.dataset.fu); if (!l) return;
+    const nv = e.target.matches('[data-fudone]') ? '' : e.target.value, old = l.nextFollowUp;
+    l.nextFollowUp = nv; if (e.target.matches('[data-fudone]')) fu.classList.add('done'); toast('✓ Saved');
+    api('updateLead', { id: l.id, changes: Object.assign({ nextFollowUp: nv }, nv ? {} : { addNote: 'Followed up (from Action items)' }), by: settings.capturedBy })
+      .then(d => Object.assign(l, d.lead)).catch(err => { l.nextFollowUp = old; renderFollowups(); toast('⚠ Not saved: ' + err.message, 4000); });
+    if (!nv) setTimeout(renderFollowups, 900);
+  }
+});
+document.addEventListener('click', async e => {
+  const v = e.target.closest('#view-tasks, #lpBody'); if (!v) return;
+  if (e.target.id === 'tkBrief') { api('briefNow').then(d => toast('✓ Sent to ' + d.to)).catch(err => toast(err.message)); return; }
+  const l = e.target.closest('[data-tklead]'); if (l) { e.preventDefault(); const id = l.dataset.tklead; await loadCRM().catch(() => {}); openLead(id); return; }
+  const m = e.target.closest('[data-tkvisit]'); if (m) { e.preventDefault(); history.pushState({ p: 'visits' }, ''); openVisits('detail', { id: m.dataset.tkvisit }); return; }
+  if (e.target.id === 'tkSave') {
+    const task = $('#tkTask').value.trim(); if (!task) { toast('Write what has to be done'); return; }
+    const lm = $('#tkLead').value.match(/·\s*([\w-]+)$/);
+    e.target.disabled = true;
+    try { const d = await api('actionAdd', { task, leadId: lm ? lm[1] : '', due: $('#tkDue').value, priority: $('#tkPri').value, assignTo: ($('#tkFor') || {}).value || '' });
+      if (!d.item.forUser || d.item.forUser === me().username || tk.team) tk.items.push(d.item); $('#tkTask').value = ''; $('#tkLead').value = ''; renderTasks(); toast('✓ Added' + (d.item.forUser !== me().username ? ' for ' + d.item.forName : '')); }
+    catch(err){ toast(err.message, 4000); } finally { e.target.disabled = false; }
+  }
+  if (e.target.closest('[data-lpadd]')) {
+    const task = prompt('Action item for ' + (cur.name || cur.company) + ':'); if (!task) return;
+    try { const d = await api('actionAdd', { task, leadId: cur.id, due: addDaysStr(1) }); tk.items.push(d.item); renderLeadItems(); toast('✓ Added'); } catch(err){ toast(err.message); }
+  }
+});
+function leadItemsHtml(l){
+  const its = tk.items.filter(a => a.leadId === l.id && a.status === 'Open');
+  return `<div class="card" id="lpItems"><h2>✅ Action items <button class="btn ghost sm" data-lpadd type="button" style="margin-left:auto;width:auto">＋ Add</button></h2>
+    ${its.map(tkRow).join('') || '<p class="hint" style="margin:0">No open action items for this lead.</p>'}</div>`;
+}
+function renderLeadItems(){ const c = $('#lpItems'); if (c && cur) c.outerHTML = leadItemsHtml(cur); }
+$('#lpBody').addEventListener('change', e => {
+  const it = e.target.closest('#lpItems [data-ai]'); if (!it) return;
+  const a = tk.items.find(x => x.id === it.dataset.ai); if (!a) return;
+  const ch = e.target.matches('[data-aidone]') ? { status: e.target.checked ? 'Done' : 'Open' } : { due: e.target.value }; Object.assign(a, ch);
+  it.classList.toggle('done', a.status === 'Done'); toast('✓ Saved'); tkBadge();
+  api('actionUpdate', Object.assign({ id: a.id }, ch)).catch(err => toast('⚠ Not saved: ' + err.message, 4000));
+});
+// keep the Google server "warm" — the first request after a long pause is slow, so ping it quietly when the app comes back
+let lastPing = Date.now();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && settings.token && Date.now() - lastPing > 4 * 60000) { lastPing = Date.now(); api('whoami').catch(() => {}); } });
+setInterval(() => { if (!document.hidden && settings.token && Date.now() - lastPing > 4 * 60000) { lastPing = Date.now(); api('whoami').then(() => loadTasks(false)).catch(() => {}); } }, 60000);
+
+
+// ================= v18: quotes (Price Desk) · Dynamics hand-over · next best action · Expo mode · competitors · re-engage · customer page & QR =================
+const INRf = v => isFinite(v) ? '₹' + Math.round(v).toLocaleString('en-IN') : '—';
+const LVL = ['rep', 'manager', 'director', 'loss'];
+function v18Panel(id, title, bodyId){ if ($('#' + id)) return; document.body.insertAdjacentHTML('beforeend', `<div class="panel" id="${id}"><div class="ph"><button data-back>←</button><div class="t">${title}</div></div><div class="pb" id="${bodyId}"></div></div>`);
+  $('#' + id + ' [data-back]').addEventListener('click', () => history.back()); }
+
+// ---------- price list (engine = same code as the E+E India Price Calculator) ----------
+const pd = { E: null, F: null, ver: '', vault: null, S: null, loading: null };
+async function loadPrice(force){
+  if (pd.E && !force) return pd;
+  if (pd.loading && !force) return pd.loading;
+  pd.loading = (async () => {
+    if (!window.PE) await loadScript('pricedesk.js');
+    let cached = await photoDB.get('pricelist#v18').catch(() => null);
+    try { const d = await api('priceData', { have: cached && !force ? cached.version : '' }, { timeout: 60000 });
+      if (d.none) { cached = null; } else if (!d.same) { cached = { version: d.version, json: d.json }; await photoDB.put('pricelist#v18', cached).catch(() => {}); } }
+    catch(e){ if (!cached) throw e; }                                     // offline: use the copy on this phone
+    if (!cached) { pd.E = null; pd.ver = ''; return pd; }
+    const j = JSON.parse(cached.json);
+    pd.E = new PE.PriceEngine(j.data); pd.vault = j.vault; pd.F = j.vault.pub; pd.ver = cached.version; pd.meta = j.data.meta;
+    return pd;
+  })();
+  try { return await pd.loading; } finally { pd.loading = null; }
+}
+async function pdUnlock(pw){
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), e = pd.vault.enc;
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(e.s), iterations: e.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const s = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.i) }, k, b64(e.c))));
+  const d = JSON.parse(JSON.stringify(PE.DEFAULT_SETTINGS)); Object.assign(d, s);
+  d.bcd = Object.assign({}, PE.DEFAULT_SETTINGS.bcd, s.bcd || {}); d.approvals = Object.assign({}, PE.DEFAULT_SETTINGS.approvals, s.approvals || {});
+  d.channels.forEach(c => { if (c.walk1 == null) c.walk1 = Math.round((c.target + c.floor) / 2 * 2) / 2; });
+  if (!Array.isArray(d.slabs) || !d.slabs.length) d.slabs = JSON.parse(JSON.stringify(PE.DEFAULT_SETTINGS.slabs));
+  if (!Array.isArray(d.special)) d.special = []; if (d.minMarkup == null) d.minMarkup = 2.5;
+  if (!Array.isArray(d.qtyTiers) || d.qtyTiers.length < 2) d.qtyTiers = JSON.parse(JSON.stringify(PE.DEFAULT_SETTINGS.qtyTiers));
+  pd.S = d;                                                               // kept in memory only — never saved
+}
+async function uploadPriceFile(file){
+  const t = await file.text();
+  const grab = id => { const m = t.match(new RegExp('<script id="' + id + '" type="application/json">([\\s\\S]*?)<\\/script>')); return m ? JSON.parse(m[1]) : null; };
+  const data = grab('pldata'), vault = grab('vault');
+  if (!data || !vault) throw new Error('This file is not the E+E India Price Calculator');
+  const d = await api('priceUpload', { data, vault, fileName: file.name }, { timeout: 90000 });
+  await photoDB.del('pricelist#v18').catch(() => {}); pd.E = null; pd.S = null; await loadPrice(true);
+  return d;
+}
+
+// ---------- quote editor ----------
+const qt = { lead: null, id: '', lines: [], chan: 'direct', mode: 'opening', validity: 30, ref: '', notes: '', saved: null, list: [] };
+function chanFor(l){ const t = ((l && (l.customerType || '')) + ' ' + (l && l.leadSource || '')).toLowerCase();
+  return /oem|panel/.test(t) ? 'oem' : /dealer|reseller|channel/.test(t) ? 'dealer' : /project|contractor|epc/.test(t) ? 'projects' : /key/.test(t) ? 'key' : /tender|gem|govt/.test(t) ? 'tenders' : 'direct'; }
+async function openQuote(opts){
+  v18Panel('quotePanel', '💰 Quotation', 'qeBody');
+  $('#quotePanel').classList.add('show');
+  opts = opts || {};
+  Object.assign(qt, { lead: opts.lead || null, id: '', lines: [], ref: '', notes: '', saved: null, list: [] });
+  qt.chan = chanFor(qt.lead); qt.mode = readJSON('expo_qmode', 'opening'); qt.validity = 30;
+  $('#qeBody').innerHTML = '<div class="hint">Loading the price list…</div>';
+  try { await loadPrice(); } catch(e){ $('#qeBody').innerHTML = `<div class="card err">${esc(e.message)}</div>`; return; }
+  if (!pd.E) { $('#qeBody').innerHTML = `<div class="card"><h2>💰 Price list not set up yet</h2>${isAdm() ? `<p>Upload your <b>E+E India Price Calculator</b> file once. Lead Hub uses exactly the same prices and approval rules. The file is stored privately in your Google Drive — not on GitHub.</p>
+      <label class="btn" style="display:inline-block">⬆ Choose the calculator file (.html)<input type="file" id="qeUp" accept=".html,.htm" hidden></label>` : '<p>Ask your Admin to upload the price list (Price Calculator file) in Lead Hub.</p>'}</div>`;
+    const up = $('#qeUp'); if (up) up.onchange = async () => { try { const d = await uploadPriceFile(up.files[0]); toast('✓ Price list ' + d.version); openQuote(opts); } catch(e){ toast(e.message, 5000); } };
+    return; }
+  if (qt.lead) { try { qt.list = (await api('quotes', { leadId: qt.lead.id })).quotes; } catch(e){} }
+  if (opts.id) { try { const d = await api('quotes', { id: opts.id }); const q = d.quotes[0]; if (q) { loadQuoteInto(q); if (!qt.lead && q.leadId) { await loadCRM().catch(() => {}); qt.lead = (crm.leads || []).find(l => l.id === q.leadId) || { id: q.leadId, company: q.company, name: q.contact }; } } } catch(e){ toast(e.message); } }
+  else if (!qt.lines.length && qt.lead) { const last = qt.list.find(q => q.status !== 'Sent' && q.status !== 'Rejected'); if (last && confirm('Continue the unsent quote ' + last.id + '?')) loadQuoteInto(last); }
+  renderQuoteEd();
+}
+function loadQuoteInto(q){
+  Object.assign(qt, { id: q.id, chan: q.channel || qt.chan, mode: q.mode || qt.mode, validity: +q.validity || 30, ref: q.ref || '', notes: q.notes || '', saved: q,
+    lines: q.lines.map(l => ({ code: l.code, qty: l.qty, price: l.unit })) });
+}
+function qCompute(){
+  const E = pd.E, adm = !!pd.S;
+  return qt.lines.map((l, i) => {
+    const d = E.decode(l.code); if (!d.ok) return { i, l, d, err: true };
+    const pr = adm ? E.price(d, l.qty, qt.chan, pd.S) : E.pricePublic(d, l.qty, qt.chan, pd.F); if (!pr) return { i, l, d, err: true };
+    const unit = l.price || pr.bands[qt.mode].price;
+    const ev = adm ? E.evaluate(unit, pr.L.total, pr.ch, pd.S, pr.lim) : E.evaluatePublic(unit, pr.bands.target.price, pr.bands.floor.price, pd.F, pr.block);
+    return { i, l, d, pr, unit, ev, total: unit * l.qty, cost: adm ? pr.L.total * l.qty : 0 };
+  });
+}
+function renderQuoteEd(){
+  const E = pd.E, F = pd.F, adm = !!pd.S, rows = qCompute(), ok = rows.filter(r => !r.err), l = qt.lead;
+  const chans = adm ? pd.S.channels : F.ch, appr = adm ? pd.S.approvals : F.approvals, gst = adm ? pd.S.gst : F.gst;
+  const sub = ok.reduce((s, r) => s + r.total, 0), cost = ok.reduce((s, r) => s + r.cost, 0);
+  const worst = ok.reduce((w, r) => LVL.indexOf(r.ev.level) > LVL.indexOf(w) ? r.ev.level : w, 'rep');
+  const gm = adm && sub ? (sub - cost) / sub * 100 : null, goal = (out.who && out.who.gmGoal) || 25;
+  const models = l ? String(l.models || '').split(/[;,]/).map(x => x.trim()).filter(Boolean) : [];
+  const q = qt.saved;
+  $('#qeBody').innerHTML = `
+    <div class="card">
+      <h2>${l ? esc(l.company || l.name) : 'Quotation'} ${q ? `<span class="badge">${esc(q.id)}</span>` : ''}</h2>
+      ${l ? `<div class="kv">${esc(l.name || '')}${l.email ? ' · ' + esc(l.email) : ''}${l.phone ? ' · ' + esc(l.phone) : ''}</div>` : `<label>Lead</label><input id="qeLead" list="qeLeads" placeholder="Search your leads…" autocomplete="off">${leadsDatalist('qeLeads')}`}
+      ${qt.list.length ? `<div class="hint" style="margin-top:6px">Earlier quotes: ${qt.list.slice(0, 6).map(x => `<a href="#" data-qload="${esc(x.id)}">${esc(x.id)}</a> (${INRf(x.sub)} · ${esc(x.status)}${x.opens ? ' · opened ' + x.opens + '×' : ''})`).join(' · ')}</div>` : ''}
+      <div class="row">
+        <div><label>Channel</label><select id="qeChan">${chans.map(c => `<option value="${c.id}" ${c.id === qt.chan ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+        <div><label>Price</label><select id="qeMode"><option value="opening">Quote price</option><option value="target">Target price</option><option value="floor">Walk-away price</option></select></div>
+      </div>
+      <div class="row"><div><label>Valid (days)</label><input id="qeValid" type="number" min="1" value="${qt.validity}"></div><div><label>Customer ref. / RFQ</label><input id="qeRef" value="${esc(qt.ref)}"></div></div>
+      <div class="hint">Price list ${esc(pd.meta.version)} · ${esc(pd.ver.split('·')[1] || '')}${adm ? ' · <b class="ok">🔓 margins visible</b>' : ''}</div>
+    </div>
+    <div class="card">
+      <h2>Add a line</h2>
+      ${models.length ? `<div class="chips" style="margin-bottom:6px">${models.map(m => `<button type="button" class="chip sm" data-qmodel="${esc(m)}">${esc(m)}</button>`).join('')}</div>` : ''}
+      <div class="row"><div style="flex:3"><input id="qeCode" placeholder="Part code, e.g. EE160-HT6XPBB or HA010813" autocomplete="off" spellcheck="false"></div><div style="flex:1"><input id="qeQty" type="number" min="1" value="1"></div></div>
+      <div id="qeSug"></div>
+      <button class="btn sec" id="qeAdd" type="button" style="margin-top:8px">＋ Add line</button>
+      <details style="margin-top:8px"><summary class="hint">Paste RFQ lines (code and quantity per line)</summary><textarea id="qeBulk" rows="4" placeholder="EE160-HT6XPBB 6&#10;10 x HA010813"></textarea><button class="btn sec sm" id="qeBulkAdd" type="button">Add lines</button></details>
+    </div>
+    ${rows.map(r => r.err ? `<div class="card qline"><b class="err">${esc(r.l.code)}</b> — ${esc(r.d.error || 'not priced')} <button class="linkbtn" data-qdel="${r.i}">remove</button></div>` : `
+    <div class="card qline">
+      <div class="qhead"><div class="w"><div class="code">${esc(r.d.canonical || r.d.code)}${r.d.kind === 'stock' ? ' <span class="badge">stock</span>' : ''}</div><div class="hint">${esc(r.d.desc)}</div></div><button class="linkbtn" data-qdel="${r.i}" title="Remove">✕</button></div>
+      ${(r.d.errors || []).map(x => `<div class="err sm">⛔ ${esc(x)}</div>`).join('')}
+      ${(r.d.missing || []).length ? `<div class="qmiss">${r.d.missing.map(m => `<label>${esc(m.group)} <span class="hint">(choose to complete the code)</span></label><select data-qmiss="${r.i}"><option value="">— cheapest assumed —</option>${m.opts.map(o => `<option value="${esc(o.code)}">${esc(o.code)} · ${esc(o.desc)}${(o.price != null ? o.price : o.listPrice) ? ' (+€' + (o.price != null ? o.price : o.listPrice) + ')' : ''}</option>`).join('')}</select>`).join('')}</div>` : ''}
+      ${(r.d.warnings || []).filter(w => !/Required but not specified|Not specified:/.test(w)).slice(0, 2).map(x => `<div class="hint">⚠ ${esc(x)}</div>`).join('')}
+      <div class="row qnums">
+        <div><label>Qty <span class="hint">slab ${esc(r.pr.slab)}</span></label><input type="number" min="1" data-qqty="${r.i}" value="${r.l.qty}"></div>
+        <div><label>Unit ₹ ${r.l.price ? `<a href="#" data-qreset="${r.i}">reset</a>` : ''}</label><input type="number" step="10" data-qunit="${r.i}" value="${Math.round(r.unit)}"></div>
+        <div><label>Line ₹</label><div class="qtot">${INRf(r.total)}</div></div>
+      </div>
+      <div class="qband"><span>Quote ${INRf(r.pr.bands.opening.price)}</span><span>Target ${INRf(r.pr.bands.target.price)}</span><span>Walk-away ${INRf(r.pr.bands.floor.price)}</span>${adm ? `<span>GM <b>${r.ev.gm.toFixed(1)}%</b></span>` : ''}</div>
+      <span class="appr ${r.ev.level}">${esc(r.ev.approval)}</span>${r.pr.nudge ? ` <span class="hint">· at ${r.pr.nudge.qty} pcs: ${INRf(r.pr.nudge.target2)} each</span>` : ''}
+    </div>`).join('')}
+    ${ok.length ? `<div class="card">
+      <div class="qsum"><span>Sub-total (ex-GST)</span><b>${INRf(sub)}</b><span>GST ${gst}%</span><b>${INRf(sub * gst / 100)}</b><span>Total</span><b>${INRf(sub * (1 + gst / 100))}</b></div>
+      <div style="margin-top:8px">Approval: <span class="appr ${worst}">${esc(appr[worst])}</span></div>
+      ${gm != null ? `<div class="gmbar"><div>Blended gross margin <b>${gm.toFixed(1)}%</b> · goal ${goal}%</div><div class="bar"><i style="width:${Math.max(0, Math.min(100, gm / 40 * 100))}%;background:${gm >= goal ? '#3A8323' : gm >= goal - 5 ? '#e0a000' : '#c62828'}"></i><u style="left:${goal / 40 * 100}%"></u></div></div>` : ''}
+      ${!adm && isMgr() && crypto.subtle ? `<details style="margin-top:8px"><summary class="hint">🔓 Show margins (Price Calculator admin password)</summary><div class="row"><input type="password" id="qePw" placeholder="Password" autocomplete="off"><button class="btn sec sm" id="qeUnlock" type="button">Unlock</button></div><div class="hint">Checked on this phone only — the password is never sent or saved.</div></details>` : ''}
+      <label>Note on the quotation <span class="hint">(optional, customer sees it)</span></label><textarea id="qeNotes" rows="2" placeholder="e.g. Delivery 4–6 weeks from order">${esc(qt.notes)}</textarea>
+      <button class="btn" id="qeSave" type="button" style="margin-top:10px">💾 ${q ? 'Save changes' : 'Save quote'} &amp; make PDF</button>
+      <div id="qeAfter">${q ? quoteAfterHtml(q) : ''}</div>
+    </div>` : '<div class="card hint">No lines yet — add a part code above.</div>'}
+    ${isAdm() ? `<div class="hint" style="margin:6px 4px 20px"><label class="linkbtn" style="cursor:pointer">⬆ Update price list from a new calculator file<input type="file" id="qeUp2" accept=".html,.htm" hidden></label></div>` : ''}`;
+  $('#qeMode').value = qt.mode;
+  const up2 = $('#qeUp2'); if (up2) up2.onchange = async () => { try { const d = await uploadPriceFile(up2.files[0]); toast('✓ Price list ' + d.version); renderQuoteEd(); } catch(e){ toast(e.message, 5000); } };
+}
+function quoteAfterHtml(q){
+  const st = q.status, canSend = /Ready to send|Approved|Sent/.test(st), canApprove = st === 'Needs approval' && isMgr() && (q.approval !== 'director' || isAdm());
+  return `<div class="qafter"><div>Status: <b>${esc(st)}</b>${q.approvedBy ? ' · ' + esc(q.approvedBy) : ''}${q.sentAt ? ' · sent ' + esc(String(q.sentAt).slice(0, 16)) + ' (' + esc(q.sentVia) + ')' : ''}${q.opens ? ' · <b>opened ' + q.opens + '×</b>' : ''}</div>
+    ${q.pdf ? `<a class="btn sec sm" href="${esc(q.pdf)}" target="_blank" rel="noopener">📄 View PDF</a>` : ''}
+    ${canSend ? `<div class="row" style="margin-top:8px"><input id="qeTo" type="email" placeholder="Customer email" value="${esc((qt.lead && qt.lead.email) || '')}"><button class="btn sm" data-qsend="email" type="button">📧 Email</button></div>
+      <button class="btn sec sm" data-qsend="wa" type="button" style="margin-top:6px">💬 Send on WhatsApp</button>` : ''}
+    ${st === 'Needs approval' ? `<p class="hint">Your manager has been asked to approve this price${q.approval === 'director' ? ' (director level — Admin)' : ''}. You will get an e-mail when it is approved.</p>` : ''}
+    ${canApprove ? `<button class="btn sm" data-qappr="1" type="button">✓ Approve</button> <button class="btn sec sm" data-qappr="0" type="button">✗ Reject</button>` : ''}
+    ${/Blocked/.test(st) ? '<p class="err">Below landed cost — this price cannot be approved. Raise the unit price.</p>' : ''}</div>`;
+}
+function qAddCode(code, qty){
+  code = String(code || '').trim(); if (!code) return;
+  const d = pd.E.decode(code); if (!d.ok) { toast(d.error + (d.suggestions && d.suggestions.length ? ' — try ' + d.suggestions.slice(0, 3).map(s => s.code).join(', ') : ''), 5000); return false; }
+  qt.lines.push({ code: d.kind === 'item' ? d.code : code, qty: Math.max(1, +qty || 1), price: null }); return true;
+}
+document.addEventListener('input', e => {
+  if (!e.target.closest('#qeBody')) return;
+  if (e.target.id === 'qeCode') { const v = e.target.value.trim(), s = v.length >= 2 ? pd.E.suggest(v, 6).filter(x => PE.norm(x.code) !== PE.norm(v)) : [];
+    $('#qeSug').innerHTML = s.map(x => `<div class="sug" data-qsug="${esc(x.type === 'product' ? x.code + '-' : x.code)}"><b>${esc(x.code)}</b> <span class="hint">${esc(x.desc)}</span></div>`).join(''); return; }
+  const qi = e.target.dataset.qqty, ui = e.target.dataset.qunit;
+  if (qi != null) { qt.lines[+qi].qty = Math.max(1, +e.target.value || 1); clearTimeout(qt._t); qt._t = setTimeout(renderQuoteEd, 600); }
+  if (ui != null) { qt.lines[+ui].price = +e.target.value || null; clearTimeout(qt._t); qt._t = setTimeout(renderQuoteEd, 900); }
+});
+document.addEventListener('change', e => {
+  if (!e.target.closest('#qeBody')) return;
+  if (e.target.id === 'qeChan') { qt.chan = e.target.value; qt.lines.forEach(l => l.price = null); renderQuoteEd(); }
+  if (e.target.id === 'qeMode') { qt.mode = e.target.value; writeJSON('expo_qmode', qt.mode); qt.lines.forEach(l => l.price = null); renderQuoteEd(); }
+  if (e.target.id === 'qeValid') qt.validity = +e.target.value || 30;
+  if (e.target.id === 'qeRef') qt.ref = e.target.value;
+  if (e.target.id === 'qeNotes') qt.notes = e.target.value;
+  if (e.target.id === 'qeLead') { const m = e.target.value.match(/·\s*([\w-]+)$/); const l = m && (crm.leads || []).find(x => x.id === m[1]); if (l) { qt.lead = l; qt.chan = chanFor(l); renderQuoteEd(); } }
+  if (e.target.dataset.qmiss != null && e.target.value) { const i = +e.target.dataset.qmiss, l = qt.lines[i]; l.code = l.code.replace(/-$/, '') + (/-/.test(l.code) ? '' : '-') + e.target.value; l.price = null; renderQuoteEd(); }
+});
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#qeBody')) return;
+  const t = e.target;
+  const sg = t.closest('[data-qsug]'); if (sg) { $('#qeCode').value = sg.dataset.qsug; $('#qeSug').innerHTML = ''; $('#qeCode').focus(); return; }
+  const qm = t.closest('[data-qmodel]'); if (qm) { $('#qeCode').value = qm.dataset.qmodel + '-'; $('#qeCode').focus(); $('#qeCode').dispatchEvent(new Event('input', { bubbles: true })); return; }
+  if (t.id === 'qeAdd') { if (qAddCode($('#qeCode').value, $('#qeQty').value)) renderQuoteEd(); return; }
+  if (t.id === 'qeBulkAdd') { const rows = pd.E.parseBulk($('#qeBulk').value), bad = []; rows.forEach(r => { if (!qAddCode(r.code, r.qty)) bad.push(r.code); }); renderQuoteEd(); if (bad.length) toast('Not recognised: ' + bad.join(', '), 5000); return; }
+  if (t.dataset.qdel != null) { e.preventDefault(); qt.lines.splice(+t.dataset.qdel, 1); renderQuoteEd(); return; }
+  if (t.dataset.qreset != null) { e.preventDefault(); qt.lines[+t.dataset.qreset].price = null; renderQuoteEd(); return; }
+  const ql = t.closest('[data-qload]'); if (ql) { e.preventDefault(); const q = qt.list.find(x => x.id === ql.dataset.qload); if (q) { loadQuoteInto(q); renderQuoteEd(); } return; }
+  if (t.id === 'qeUnlock') { try { await pdUnlock($('#qePw').value); toast('🔓 Margins visible on this phone until you close the app'); renderQuoteEd(); } catch(err){ toast('Wrong password'); } return; }
+  if (t.id === 'qeSave') {
+    if (!qt.lead && !confirm('Save without linking a lead? (the quote will not show on any lead)')) return;
+    const rows = qCompute().filter(r => !r.err); if (!rows.length) return toast('Add at least one valid line');
+    const sub = rows.reduce((s, r) => s + r.total, 0), cost = rows.reduce((s, r) => s + r.cost, 0);
+    t.disabled = true; t.textContent = 'Saving…';
+    try {
+      const d = await api('quoteSave', { id: qt.id, leadId: qt.lead ? qt.lead.id : '', company: qt.lead ? qt.lead.company : '', contact: qt.lead ? qt.lead.name : '', channel: qt.chan, mode: qt.mode,
+        validity: qt.validity, ref: qt.ref, notes: qt.notes, gst: pd.S ? pd.S.gst : pd.F.gst, priceList: pd.ver, gm: pd.S && sub ? (sub - cost) / sub * 100 : '',
+        lines: rows.map(r => ({ code: r.d.canonical || r.d.code, desc: r.d.desc, qty: r.l.qty, unit: Math.round(r.unit * 100) / 100, list: r.d.list, level: r.ev.level, slab: r.pr.slab, warn: (r.d.missing || []).length ? 'incomplete code' : '' })) }, { timeout: 90000 });
+      qt.saved = d.quote; qt.id = d.quote.id; qt.list = [d.quote].concat(qt.list.filter(x => x.id !== d.quote.id));
+      toast(d.quote.status === 'Needs approval' ? '💰 Saved — sent for approval' : '✓ Quote ' + d.quote.id + ' saved' + (d.pdfError ? ' (PDF: ' + d.pdfError + ')' : '')); renderQuoteEd();
+    } catch(err){ toast(err.message, 5000); t.disabled = false; t.textContent = '💾 Save quote & make PDF'; }
+    return;
+  }
+  const qs = t.closest('[data-qsend]'); if (qs) {
+    const via = qs.dataset.qsend; qs.disabled = true;
+    try { const d = await api('quoteSend', { id: qt.id, via, to: $('#qeTo') ? $('#qeTo').value : '', appBase: appBaseUrl() }, { timeout: 90000 });
+      qt.saved = d.quote; toast(via === 'wa' ? '✓ Logged — WhatsApp opens now' : '✓ Quote emailed with PDF'); renderQuoteEd();
+      if (via === 'wa') { const n = waNumber(d.phone || (qt.lead && qt.lead.phone)); window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(d.waText), '_blank'); }
+      if (qt.lead) { const l = (crm.leads || []).find(x => x.id === qt.lead.id); if (l) Object.assign(l, { quoteNo: d.quote.id, quoteValue: d.quote.sub, quotedAt: d.quote.sentAt }); }
+      loadTasks(false);
+    } catch(err){ toast(err.message, 5000); qs.disabled = false; }
+    return;
+  }
+  const qa = t.closest('[data-qappr]'); if (qa) {
+    const rej = qa.dataset.qappr === '0', note = rej ? prompt('Why not? (the salesperson sees this)') : '';
+    if (rej && note === null) return;
+    try { const d = await api('quoteApprove', { id: qt.id, reject: rej, note }); qt.saved = d.quote; toast(rej ? 'Rejected' : '✓ Approved'); renderQuoteEd(); } catch(err){ toast(err.message, 5000); }
+  }
+});
+async function openQuotesList(){
+  v18Panel('quoteListPanel', '💰 Quotes', 'qlBody'); $('#quoteListPanel').classList.add('show');
+  $('#qlBody').innerHTML = '<div class="hint">Loading…</div>';
+  try {
+    const d = await api('quotes', {}), ap = d.quotes.filter(q => q.status === 'Needs approval');
+    const row = q => `<div class="item" data-qopen="${esc(q.id)}" style="cursor:pointer"><div class="w"><b>${esc(q.id)}</b> · ${esc(q.company || q.contact)}<br><span class="hint">${esc(String(q.created).slice(0, 10))} · ${esc(q.by)} · ${esc(q.status)}${q.opens ? ' · opened ' + q.opens + '×' : ''}</span></div><b>${INRf(q.sub)}</b></div>`;
+    $('#qlBody').innerHTML = (ap.length && isMgr() ? `<div class="card"><h2>⏳ Waiting for your approval (${ap.length})</h2>${ap.map(row).join('')}</div>` : '') +
+      `<div class="card"><h2>All quotes</h2>${d.quotes.map(row).join('') || '<p class="hint">No quotes yet — open a lead and tap 💰 Quote.</p>'}</div>`;
+  } catch(e){ $('#qlBody').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+document.addEventListener('click', e => { const q = e.target.closest('#qlBody [data-qopen]'); if (!q) return; $('#quoteListPanel').classList.remove('show'); history.replaceState({ p: 'quote' }, ''); openQuote({ id: q.dataset.qopen }); });
+
+// ---------- Dynamics hand-over (one tap) ----------
+async function dynHandover(force){
+  if (!force && cur.dynStatus === 'Exported' && !confirm('Already handed over on ' + String(cur.dynExportedAt).slice(0, 10) + '. Hand over again?')) return;
+  if (!force && cur.dynStatus !== 'Exported' && !confirm('Hand ' + (cur.company || cur.name) + ' over to Microsoft Dynamics now?\n\nLead Hub builds the Dynamics record (contact, company, GSTIN, products, meeting summaries, last quote) and marks the lead "Sent to Dynamics".')) return;
+  try {
+    const d = await api('dynHandover', { id: cur.id, force: force || cur.dynStatus === 'Exported' }, { timeout: 60000 });
+    Object.assign(cur, d.lead); renderLead(); renderCRM();
+    const box = document.createElement('div'); box.className = 'card'; box.innerHTML = `<h2>🔁 Dynamics record</h2><p class="hint">${d.mailed ? 'E-mailed to ' + esc(d.mailed) + ' (CSV + quote attached).' : 'Copy it into Dynamics — also saved in the “Dynamics Handover” tab of the sheet.'}</p>
+      <pre class="dynrec">${esc(d.text)}</pre><button class="btn sec sm" type="button" id="dynCopy">📋 Copy</button>`;
+    $('#lpBody').prepend(box); $('#dynCopy').onclick = () => copyText(d.text, 'Dynamics record'); box.scrollIntoView({ behavior: 'smooth' });
+    toast('✓ Handed over to Dynamics');
+  } catch(e){ toast(e.message, 5000); }
+}
+
+// ---------- lead panel extras: next best action, competitors, quote ----------
+function nbaHtml(l){
+  if (CLOSED_STAGES.test(l.stage || '')) return '';
+  return `<div class="nba">${l.nextAction ? `🎯 <b>${esc(l.nextAction)}</b><span class="hint"> · ${esc(l.nextActionWhy || '')}</span>` : '<span class="hint">🎯 No next step suggested yet.</span>'}
+    <button type="button" class="linkbtn" data-act="nba">↻</button><span class="score" title="Lead score — interest, fit and engagement">${esc(l.score || '—')}</span></div>
+    ${l.competitors ? `<div class="kv">🥊 Competitors mentioned: <b>${esc(l.competitors)}</b></div>` : ''}
+    ${l.quoteNo ? `<div class="kv">💰 Last quote <a href="#" data-act="quote">${esc(l.quoteNo)}</a> · ${INRf(+l.quoteValue)} · ${esc(String(l.quotedAt).slice(0, 10))}</div>` : ''}
+    ${l.firstResponseMins !== '' && l.firstResponseMins != null && l.firstResponseAt ? `<div class="kv">⚡ First response ${fmtMins(+l.firstResponseMins)} by ${esc(l.firstResponseBy)}</div>` : ''}`;
+}
+const CLOSED_STAGES = /Not a Fit|Not Relevant|Lost|Won|Sent to Dynamics/;
+const fmtMins = m => m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 6) / 10 + ' h' : Math.round(m / 144) / 10 + ' days';
+
+// ---------- Expo mode (inside Outreach + menu) ----------
+const ex = { ev: '', timer: 0 };
+async function openExpo(){
+  v18Panel('expoPanel', '🏁 Expo mode', 'exBody'); $('#expoPanel').classList.add('show');
+  if (!(evCache.events || []).length) await loadEventList().catch(() => {});
+  const names = [...new Set((evCache.events || []).map(e => e.name).concat(settings.event ? [settings.event] : []))].filter(n => n && !/IndiaMART|Portals|Customer page|WhatsApp|Field visits|Phone calls/.test(n));
+  ex.ev = ex.ev || settings.event || names[0] || '';
+  $('#exBody').innerHTML = `<div class="card"><label>Event</label><select id="exEv">${names.map(n => `<option ${n === ex.ev ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div><div id="exLive"><div class="hint">Loading…</div></div><div id="exRoi"></div>`;
+  exLoad(); clearInterval(ex.timer); ex.timer = setInterval(() => { if ($('#expoPanel').classList.contains('show') && !document.hidden) exLoad(true); else clearInterval(ex.timer); }, 60000);
+}
+async function exLoad(quiet){
+  if (!ex.ev) { $('#exLive').innerHTML = '<div class="card hint">Pick the event in Settings first.</div>'; return; }
+  try {
+    const d = await api('expoLive', { event: ex.ev }, { timeout: 30000 }), t = d.teamTarget || 0, pct = t ? Math.min(100, Math.round(d.today / t * 100)) : 0;
+    $('#exLive').innerHTML = `<div class="card expo"><div class="big">${d.today}<small>${t ? ' / ' + t : ''} leads today</small></div>
+        ${t ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}<div class="hint">🔥 ${d.hotToday} hot · ⭐ ${d.aToday} grade A today · ${d.total} in total · updates every minute</div>
+        ${d.event.stand ? `<div class="hint">Stand ${esc(d.event.stand)}${d.event.city ? ' · ' + esc(d.event.city) : ''}</div>` : ''}</div>
+      <div class="card"><h2>👥 Team today</h2>${d.people.map(p => `<div class="hbar"><span>${esc(p.name)}</span><div><i style="width:${(d.event.target ? Math.min(100, p.today / d.event.target * 100) : p.today / Math.max(1, d.people[0].today) * 100).toFixed(0)}%"></i></div><b>${p.today}${d.event.target ? '/' + d.event.target : ''}</b></div>`).join('') || '<p class="hint">No leads yet today.</p>'}
+        ${isMgr() ? `<div class="row" style="margin-top:8px"><div><label>Daily target per person</label><input type="number" id="exTarget" min="0" value="${d.event.target || ''}"></div><div><label>Stand cost ₹ (for ROI)</label><input type="number" id="exCost" min="0" value="${esc(String(d.event.cost || '').replace(/[^\d.]/g, ''))}"></div></div><button class="btn sec sm" id="exSaveT" type="button">Save</button>` : ''}</div>
+      <div class="card"><h2>🕘 Latest captures</h2>${d.recent.map(r => `<div class="item" data-exlead="${esc(r.id)}" style="cursor:pointer"><div class="w"><b>${esc(r.name || r.company)}</b>${r.priority === 'Hot' ? ' 🔥' : ''}<br><span class="hint">${esc(r.company)} · ${esc(r.by)}</span></div><span class="hint">${esc(r.at)}</span></div>`).join('') || '<p class="hint">—</p>'}</div>
+      ${isMgr() ? `<div class="card"><h2>✉ After the show: thank-you e-mails</h2><p class="hint" style="margin-top:0">AI writes a personal “thank you for visiting” e-mail for every lead from the card, booth notes and voice notes. You review and approve each one, then send — the same approve-then-send drafts as in Outreach, so nothing is sent twice.</p>
+        <div class="kv">${d.thanks.emailable} leads with e-mail · ${d.thanks.drafts} drafts waiting · ${d.thanks.sent} sent</div><button class="btn" id="exThanks" type="button" style="margin-top:8px">✍ Write / review thank-you drafts</button></div>` : ''}`;
+    if (isMgr()) exRoi();
+  } catch(e){ if (!quiet) $('#exLive').innerHTML = `<div class="card err">${esc(e.message)}</div>`; }
+}
+async function exRoi(){
+  try { const r = (await api('results', { event: ex.ev })).events[0]; if (!r) return;
+    const st = [['Leads', r.leads], ['Contacted', r.contacted], ['Replied', r.replied], ['Qualified', r.qualified], ['Quoted', r.quoted], ['In Dynamics', r.dynamics]], mx = Math.max(1, r.leads);
+    $('#exRoi').innerHTML = `<div class="card"><h2>📈 Event ROI</h2>${st.map(([k, v]) => `<div class="hbar"><span>${k}</span><div><i style="width:${(v / mx * 100).toFixed(0)}%"></i></div><b>${v}</b></div>`).join('')}
+      <div class="kpis" style="margin-top:8px"><div><b>${INRf(r.quoteValue)}</b><span>quoted (ex-GST)</span></div>${r.cost ? `<div><b>${INRf(r.cost)}</b><span>stand cost</span></div><div><b>${INRf(r.cpl)}</b><span>per lead</span></div><div><b>${r.cpq ? INRf(r.cpq) : '—'}</b><span>per qualified</span></div><div><b>${r.roi}×</b><span>quoted ÷ cost</span></div>` : '<div><b>—</b><span>add the stand cost above</span></div>'}</div></div>`;
+  } catch(e){}
+}
+document.addEventListener('change', e => { if (e.target.id === 'exEv') { ex.ev = e.target.value; exLoad(); } });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#exBody')) return;
+  const l = e.target.closest('[data-exlead]'); if (l) { await loadCRM().catch(() => {}); openLead(l.dataset.exlead); return; }
+  if (e.target.id === 'exSaveT') { try { await api('eventTarget', { event: ex.ev, target: $('#exTarget').value, cost: $('#exCost').value }); toast('✓ Saved'); exLoad(); } catch(err){ toast(err.message); } }
+  if (e.target.id === 'exThanks') { const b = e.target; b.disabled = true; b.textContent = 'AI is writing the drafts… (up to 4 min)';
+    try { const r = await api('draftBatch', { events: [ex.ev] }, { timeout: 290000 }); toast('✓ ' + r.done + ' new drafts' + (r.remaining ? ' — ' + r.remaining + ' more: tap again' : ''), 5000);
+      const d = await api('drafts', { events: [ex.ev] }); drafts = d.drafts; $('#draftPanel').classList.add('show'); history.pushState({ p: 'drafts' }, ''); renderDrafts(); }
+    catch(err){ toast(err.message, 5000); } b.disabled = false; b.textContent = '✍ Write / review thank-you drafts'; }
+});
+
+// ---------- Re-engage quiet leads ----------
+async function openReengage(){
+  v18Panel('rePanel', '❄ Re-engage quiet leads', 'reBody'); $('#rePanel').classList.add('show'); $('#reBody').innerHTML = '<div class="hint">Loading…</div>';
+  try {
+    const d = await api('reengageList');
+    $('#reBody').innerHTML = `<div class="card"><p style="margin-top:0">Once a month Lead Hub picks leads with <b>no contact for ${d.days}+ days</b> (not closed, e-mail opt-in, not re-engaged in the last 90 days), groups them by segment and lets AI write one general re-engagement e-mail per segment. Nothing is sent until you approve. Replies become action items for the lead’s owner.</p>
+      <button class="btn sec sm" id="rePrep" type="button">↻ Prepare now</button></div>` +
+      (d.batches.map(b => `<div class="card rebatch" data-re="${esc(b.id)}"><h2>${esc(b.segment)} <span class="badge">${b.count} leads</span> <span class="hint" style="margin-left:auto">${esc(b.month)} · ${esc(b.status)}</span></h2>
+        <div class="hint">e.g. ${b.sample.map(s => esc(s.company || s.name) + ' (last ' + esc(s.last) + ')').join(', ')}</div>
+        ${b.status === 'Waiting for approval' ? `<label>Subject</label><input data-res="subject" value="${esc(b.subject)}"><label>Message <span class="hint">{{first_name}}, {{company}}, {{interest}} are filled in per lead · signature added</span></label><textarea data-res="body" rows="9">${esc(b.body)}</textarea>
+          <div class="btns" style="margin-top:8px"><button class="btn" data-resend="1" type="button">✓ Approve &amp; send ${b.count}</button><button class="btn sec" data-reskip="1" type="button">Skip</button></div>`
+          : `<div class="kv"><b>${esc(b.subject)}</b></div><div class="hint">${b.by ? esc(b.status) + ' by ' + esc(b.by) + ' ' + esc(String(b.at).slice(0, 16)) : ''}</div>`}</div>`).join('') || '<div class="card hint">No batches yet — they are prepared in the first days of each month, or tap “Prepare now”.</div>');
+  } catch(e){ $('#reBody').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#reBody')) return;
+  if (e.target.id === 'rePrep') { e.target.disabled = true; e.target.textContent = 'AI is writing…'; try { const d = await api('reengagePrepare', {}, { timeout: 280000 }); toast(d.leads ? '✓ ' + d.leads + ' leads in ' + d.batches + ' segments' : 'No quiet leads right now'); openReengage(); } catch(err){ toast(err.message, 5000); e.target.disabled = false; } return; }
+  const c = e.target.closest('[data-re]'); if (!c) return;
+  if (e.target.dataset.resend) { if (!confirm('Send this e-mail to ' + c.querySelector('.badge').textContent + ' now?')) return; e.target.disabled = true;
+    try { const d = await api('reengageSend', { id: c.dataset.re, subject: c.querySelector('[data-res=subject]').value, body: c.querySelector('[data-res=body]').value }, { timeout: 120000 }); toast('✓ Sending to ' + d.total + ' leads'); openReengage(); } catch(err){ toast(err.message, 5000); e.target.disabled = false; } }
+  if (e.target.dataset.reskip) { try { await api('reengageSend', { id: c.dataset.re, skip: true }); openReengage(); } catch(err){ toast(err.message); } }
+});
+
+// ---------- Competitors ----------
+async function openComp(month){
+  v18Panel('compPanel', '🥊 Competitors', 'cpBody'); $('#compPanel').classList.add('show'); $('#cpBody').innerHTML = '<div class="hint">Loading…</div>';
+  const m = month || new Date().toISOString().slice(0, 7);
+  try {
+    const d = await api('compReport', { month: m }, { timeout: 60000 }), mx = Math.max(1, ...d.competitors.map(c => c.mentions));
+    const months = [...new Set([m].concat(d.months))];
+    $('#cpBody').innerHTML = `<div class="card"><div class="row"><div><label>Month</label><select id="cpMonth">${months.map(x => `<option ${x === m ? 'selected' : ''}>${x}</option>`).join('')}<option value="all" ${m === 'all' ? 'selected' : ''}>All time</option></select></div></div>
+        <p class="hint">Found automatically in meeting & call MOMs, WhatsApp chats, notes, e-mail replies, IndiaMART and customer-page messages. Tracking ${d.tracked.length} names — add or edit them in the Google Sheet, tab <b>Competitors</b> (name, type, keywords, our answer).</p></div>
+      ${d.competitors.map(c => `<div class="card"><h2>${esc(c.name)} <span class="badge">${esc(c.type)}</span><span class="hint" style="margin-left:auto">${c.mentions} mention${c.mentions > 1 ? 's' : ''} · ${c.leads} lead${c.leads > 1 ? 's' : ''}</span></h2>
+        <div class="hbar"><span>Mentions</span><div><i style="width:${(c.mentions / mx * 100).toFixed(0)}%"></i></div><b>${c.mentions}</b></div>
+        ${c.answer ? `<div class="kv">Our answer: <b>${esc(c.answer)}</b></div>` : ''}
+        <div class="kv">Outcome: ${c.outcomes.open} open · ${c.outcomes.qualified} qualified · <b class="ok">${c.outcomes.dynamics} to Dynamics</b> · <b class="err">${c.outcomes.lost} lost / not a fit</b></div>
+        ${Object.keys(c.industries).length ? `<div class="hint">Segments: ${Object.entries(c.industries).sort((a, b) => b[1] - a[1]).map(([k, v]) => esc(k) + ' ' + v).join(' · ')}</div>` : ''}
+        ${c.prices.length ? `<div class="kv">💰 Prices heard: ${c.prices.map(p => '<b>' + esc(p.price) + '</b> (' + esc(p.company) + ')').join(' · ')}</div>` : ''}
+        ${c.reasons.length ? `<div class="kv">Why lost: ${c.reasons.map(r => esc(r.company) + ': ' + esc(r.reason)).join(' · ')}</div>` : ''}
+        <details><summary class="hint">Latest mentions</summary>${c.recent.map(r => `<div class="item" data-cplead="${esc(r.leadId)}" style="cursor:pointer"><div class="w"><b>${esc(r.company)}</b> <span class="hint">${esc(r.date)} · ${esc(r.source)}</span><br><span class="hint">“${esc(r.snippet)}”</span></div></div>`).join('')}</details></div>`).join('') || '<div class="card hint">No competitor mentions this month.</div>'}`;
+  } catch(e){ $('#cpBody').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+document.addEventListener('change', e => { if (e.target.id === 'cpMonth') openComp(e.target.value); });
+document.addEventListener('click', async e => { const l = e.target.closest('#cpBody [data-cplead]'); if (l) { await loadCRM().catch(() => {}); openLead(l.dataset.cplead); } });
+
+// ---------- Customer page & QR codes ----------
+async function openCustQR(){
+  v18Panel('cqrPanel', '🔗 Customer page & QR', 'cqBody'); $('#cqrPanel').classList.add('show');
+  if (!(evCache.events || []).length) await loadEventList().catch(() => {});
+  const names = [...new Set((evCache.events || []).map(e => e.name).concat(settings.event ? [settings.event] : []))].filter(n => n && !/IndiaMART|Portals|Customer page|WhatsApp|Field visits|Phone calls/.test(n));
+  const models = (typeof catalogue !== 'undefined' && catalogue.length ? catalogue : catList()).map(c => c.m);
+  $('#cqBody').innerHTML = `<div class="card"><p style="margin-top:0">A small E+E page for customers: they pick products, download datasheets, ask for a quotation or a call back. The lead lands in Lead Hub with the source, assigned to you (for your card) or by the routing rules, with an action item and an instant alert.</p>
+      <label>QR / link for</label><select id="cqKind"><option value="card">My visiting card</option><option value="stand">Exhibition stand</option><option value="ds">A datasheet / product</option><option value="web">E-mail signature / website</option><option value="wa">WhatsApp status / message</option></select>
+      <div id="cqEvWrap" hidden><label>Event</label><select id="cqEv">${names.map(n => `<option ${n === settings.event ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+      <div id="cqMWrap" hidden><label>Model</label><input id="cqModel" list="cqModels" placeholder="e.g. EE160"><datalist id="cqModels">${models.map(m => `<option value="${esc(m)}">`).join('')}</datalist></div>
+      <button class="btn" id="cqMake" type="button" style="margin-top:10px">Make QR code</button></div><div id="cqOut"></div>`;
+  const vis = () => { const k = $('#cqKind').value; $('#cqEvWrap').hidden = k !== 'stand'; $('#cqMWrap').hidden = k !== 'ds'; };
+  $('#cqKind').onchange = vis; vis();
+}
+function catList(){ try { return readJSON('expo_catalogue_v1', []); } catch(e){ return []; } }
+document.addEventListener('click', async e => {
+  if (e.target.id !== 'cqMake') return;
+  const k = $('#cqKind').value, p = new URLSearchParams({ s: k });
+  if (k === 'card' || k === 'web' || k === 'wa' || k === 'ds') p.set('r', me().username);
+  if (k === 'stand') { try { const d = await api('eventDetails', { name: $('#cqEv').value }); if (!d.event || !d.event.code) throw new Error('Event not found'); p.set('e', d.event.code); } catch(err){ return toast(err.message); } }
+  if (k === 'ds') { const m = $('#cqModel').value.trim(); if (!m) return toast('Pick a model'); p.set('m', m); }
+  const url = appBaseUrl() + 'p.html?' + p.toString(), c = qrCanvas(url, 720);
+  c.style.width = '220px'; c.style.height = '220px';
+  $('#cqOut').innerHTML = `<div class="card" style="text-align:center"><div id="cqC"></div><div class="hint" style="word-break:break-all;margin:8px 0">${esc(url)}</div>
+    <div class="btns" style="justify-content:center"><button class="btn sec sm" id="cqDl" type="button">⬇ Download PNG</button><button class="btn sec sm" id="cqCopy" type="button">📋 Copy link</button><a class="btn sec sm" href="${esc(url)}" target="_blank" rel="noopener">👁 Preview</a></div>
+    <p class="hint">${k === 'card' ? 'Print it on the back of your visiting card.' : k === 'stand' ? 'Print it A4 / A3 for the stand — visitors tagged to this event.' : k === 'ds' ? 'Put it on the printed datasheet or product sample.' : 'Add the link under your e-mail signature or in a WhatsApp status.'}</p></div>`;
+  $('#cqC').appendChild(c); $('#cqDl').onclick = () => downloadCanvas(c, 'EE-customer-page-' + k + '.png'); $('#cqCopy').onclick = () => copyText(url, 'Link');
+});
+
+
+function renderDash18(d){
+  const sp = d.speed; if ($('#dSpeed')) $('#dSpeed').innerHTML = sp && sp.byPerson.length ? `<div class="kpis"><div><b>${sp.median == null ? '—' : fmtMins(sp.median)}</b><span>median first response</span></div><div><b>${sp.n}</b><span>answered</span></div>${d.quotes30 ? `<div><b>${INRf(d.quotes30.value)}</b><span>quoted (${d.quotes30.n})</span></div>` : ''}${d.quotes30 && d.quotes30.approvals && isMgr() ? `<div><b class="err">${d.quotes30.approvals}</b><span>quotes to approve</span></div>` : ''}</div>
+    <div style="overflow:auto"><table class="imp"><tr><th>Owner</th><th>Enquiries</th><th>Median</th><th>Within 15 min</th><th>Not answered</th></tr>${sp.byPerson.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${p.n}</td><td>${p.median == null ? '—' : fmtMins(p.median)}</td><td>${p.within15 == null ? '—' : p.within15 + '%'}</td><td>${p.pending ? '<b class="err">' + p.pending + '</b>' : 0}</td></tr>`).join('')}</table></div>` : '<div class="hint">No online enquiries in the last 30 days.</div>';
+  if ($('#dFocus')) $('#dFocus').innerHTML = (d.focus || []).length ? d.focus.map(x => `<div class="item" data-open="${esc(x.id)}" style="cursor:pointer"><div class="w"><b>${esc(x.action)}</b><br><span class="hint">${esc(x.company || x.name)} · ${esc(x.why)}${isMgr() ? ' · ' + esc(x.owner || '') : ''}</span></div><span class="score">${esc(x.score)}</span></div>`).join('') : '<div class="hint">Next best actions appear here after the nightly update (or open a lead and tap ↻).</div>';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-outgo]'); if (!b) return; const t = b.dataset.outgo; history.pushState({ p: t }, ''); rememberPanel(t); (t === 'expo' ? openExpo : openReengage)(); });
+// ---------- Focus list (next best actions) in the Tasks tab ----------
+function focusHtml(){
+  const ls = (crm.leads || []).filter(l => l.nextAction && !CLOSED_STAGES.test(l.stage || '') && (tk.team && isMgr() ? true : (l.owner || l.capturedBy) === me().name))
+    .sort((a, b) => (+b.score || 0) - (+a.score || 0)).slice(0, 8);
+  if (!ls.length) return '';
+  return `<div class="card"><h2>🎯 Do these first <span class="hint" style="margin-left:auto">next best actions</span></h2>${ls.map(l => `<div class="item" data-tklead="${esc(l.id)}" style="cursor:pointer"><div class="w"><b>${esc(l.nextAction)}</b><br><span class="hint">${esc(l.company || l.name)} · ${esc(l.nextActionWhy || '')}${tk.team ? ' · ' + esc(l.owner || '') : ''}</span></div><span class="score">${esc(l.score || '')}</span></div>`).join('')}</div>`;
+}
+
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
 setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
 const isDesktop = () => matchMedia('(min-width:1000px)').matches;
@@ -4419,6 +4976,7 @@ function restorePanel(){
   else if (r.p === 'calls' && isMgr()) { openCalls(); history.pushState({ p: 'calls' }, ''); }
   else if (['import', 'dupes', 'portals'].includes(r.p) && isMgr()) { ({ import: openImport, dupes: openDupes, portals: openPortals })[r.p](); history.pushState({ p: r.p }, ''); }
   else if (r.p === 'gst') { $('#gstPanel').classList.add('show'); history.pushState({ p: 'gst' }, ''); }
+  else if (['quotes', 'cqr', 'expo', 'comp'].includes(r.p) || (r.p === 'reengage' && isMgr())) { ({ quotes: openQuotesList, cqr: openCustQR, expo: openExpo, comp: openComp, reengage: openReengage })[r.p](); history.pushState({ p: r.p }, ''); }
 }
 async function openCalls(){
   $('#callsPanel').classList.add('show'); $('#callsBody').innerHTML = '<div class="hint">Loading…</div>';
@@ -4519,14 +5077,14 @@ if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controlle
 $('#lgVer').textContent = APP_VERSION;
 renderMasters(); renderModelPick(); restoreDraft();
 renderHeader();
-show(['dash','new','leads','crm','find','out','settings'].includes(localStorage.getItem('expo_tab')) ? localStorage.getItem('expo_tab') : 'new');
+show(['dash','tasks','new','leads','crm','find','out','settings'].includes(localStorage.getItem('expo_tab')) ? localStorage.getItem('expo_tab') : 'new');
 if (!settings.token) showLogin();
 else if (settings.user && settings.user.mustChange) showLogin(true);
 else {
   if (navigator.onLine && settings.scriptUrl) { loadEventList(); api('whoami').then(applyWhoami).catch(() => {}); loadTemplates(); }
   if (!settings.event) setTimeout(() => toast('Tip: pick the event in Settings before the show starts'), 600);
   sync(false);
-  setTimeout(restorePanel, 300); fvBoot();
+  setTimeout(restorePanel, 300); fvBoot(); tkBadge(); setTimeout(() => loadTasks(false), 1500);
 }
 })();
 </script>

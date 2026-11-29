@@ -1,6 +1,6 @@
 // Offline cache for the app. Bump VERSION whenever you change index.html.
-const VERSION = 'expo-lead-v16';
-const SHELL = ['./', './index.html', './manifest.json', './icon-ee-192.png', './icon-ee-512.png', './logo-full.png', './logo-mark.png', './jsqr.js', './lame.min.js', './d.html', './config.js'];
+const VERSION = 'expo-lead-v18';
+const SHELL = ['./', './index.html', './manifest.json', './icon-ee-192.png', './icon-ee-512.png', './logo-full.png', './logo-mark.png', './jsqr.js', './lame.min.js', './d.html', './config.js', './pricedesk.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => fetch(u, { cache: 'no-store' }).then(r => c.put(u, r)))))
