@@ -1,5 +1,5 @@
 // Offline cache for the app. Bump VERSION whenever you change index.html.
-const VERSION = 'expo-lead-v15';
+const VERSION = 'expo-lead-v16';
 const SHELL = ['./', './index.html', './manifest.json', './icon-ee-192.png', './icon-ee-512.png', './logo-full.png', './logo-mark.png', './jsqr.js', './lame.min.js', './d.html', './config.js'];
 
 self.addEventListener('install', e => {
@@ -15,9 +15,12 @@ self.addEventListener('fetch', e => {
   if (e.request.method === 'POST' && url.origin === location.origin && url.pathname.endsWith('/share-target')) {   // Android "Share ▸ Lead Hub" (call recordings)
     e.respondWith((async () => {
       try {
-        const fd = await e.request.formData(), f = fd.get('audio') || [...fd.values()].find(v => v && typeof v === 'object' && 'size' in v);
-        if (f) { const c = await caches.open('lh-share');
-          await c.put('./__shared__', new Response(f, { headers: { 'Content-Type': f.type || 'audio/mp4', 'X-Name': encodeURIComponent(f.name || 'call-recording'), 'X-Modified': String(f.lastModified || Date.now()) } })); }
+        const fd = await e.request.formData(), c = await caches.open('lh-share');
+        for (const k of await c.keys()) await c.delete(k);
+        const files = [...fd.values()].filter(v => v && typeof v === 'object' && 'size' in v).slice(0, 10);
+        if (!files.length && fd.get('text')) files.push(new File([fd.get('text')], 'shared.txt', { type: 'text/plain' }));
+        let i = 0;
+        for (const f of files) await c.put('./__shared__/' + (i++), new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream', 'X-Name': encodeURIComponent(f.name || 'shared'), 'X-Modified': String(f.lastModified || Date.now()) } }));
       } catch (err) {}
       return Response.redirect(new URL('./index.html?share=1', self.registration.scope).href, 303);
     })());

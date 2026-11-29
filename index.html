@@ -258,6 +258,9 @@
   #fvBlackT{position:absolute;font-size:13px;color:#3a1010;font-weight:700;transition:top 1s,left 1s}
   #fvBlackH{position:absolute;left:0;right:0;bottom:18%;text-align:center;color:#555;font-size:14px;transition:opacity 1.5s}
   #fvBlackH.fade{opacity:0}
+  .wachat{max-height:60vh;overflow:auto;background:#efeae2;padding:10px;display:flex;flex-direction:column;gap:6px}
+  .wab{max-width:82%;padding:7px 9px;background:#fff;font-size:14px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 1px 1px rgba(0,0,0,.08)} .wab.out{align-self:flex-end;background:#dcf8c6}
+  .wab small{display:block;color:#888;font-size:11px;margin-top:3px} ol.steps{padding-left:20px;margin:10px 0} ol.steps li{margin:5px 0}
   .libi{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)} .libi .ic{font-size:20px;flex:none} .libi .w{flex:1;min-width:0} .libi .btn.sm{flex:none;width:auto;padding:6px 10px}
   .rec-pill{border:0;background:#c62828;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:2px;animation:recblink 1.6s infinite}
   @keyframes recblink{50%{opacity:.6}}
@@ -825,6 +828,7 @@
   <div class="tools">
     <button data-tool="visits"><span class="ic">🎙</span><b>Field visits &amp; calls</b><span>Meetings and phone calls → AI minutes (MOM) &amp; action items</span></button>
     <button data-tool="call"><span class="ic">📞</span><b>Phone call report</b><span>Pick a call recording → summary, MOM, action items</span></button>
+    <button data-tool="chat"><span class="ic">📥</span><b>Import WhatsApp chat</b><span>Export chat ▸ Lead Hub → lead, summary, action items</span></button>
     <button data-tool="send"><span class="ic">💬</span><b>Send on WhatsApp</b><span>Datasheets &amp; brochures to any contact — alert when opened</span></button>
     <button data-tool="library"><span class="ic">📚</span><b>Library</b><span>All datasheets, brochures, presentations, certificates</span></button>
     <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
@@ -958,6 +962,10 @@
   <div class="ph"><button data-back>←</button><div class="t">Field visits &amp; calls</div></div>
   <div class="pb" id="vpBody"></div>
 </div>
+<div class="panel" id="chatPanel">
+  <div class="ph"><button data-back>←</button><div class="t">💬 WhatsApp chat</div></div>
+  <div class="pb" id="chatBody"></div>
+</div>
 <div class="panel" id="libPanel">
   <div class="ph"><button data-back>←</button><div class="t">📚 Library</div></div>
   <div class="pb" id="libBody"></div>
@@ -1067,7 +1075,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v15.0';
+const APP_VERSION = 'v16.0';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -1722,6 +1730,7 @@ function renderLead(){
       <button data-act="voice"><span class="ic">🎤</span>Voice note</button>
       <button data-act="visit"><span class="ic">🎙</span>Record visit</button>
       <button data-act="docs"><span class="ic">📄</span>Send documents</button>
+      <button data-act="chat"><span class="ic">💬</span>WhatsApp chat</button>
       ${out.who && out.who.exotel && ph ? '<button data-act="office"><span class="ic">☎</span>Office call</button>' : ''}
       ${out.who && out.who.hunter && !l.email ? '<button data-act="hunter"><span class="ic">✉</span>Find email</button>' : ''}
       ${isMgr() && out.who && out.who.voice ? '<button data-act="aicall"><span class="ic">🤖</span>AI call</button>' : ''}
@@ -1826,6 +1835,7 @@ $('#lpBody').addEventListener('click', e => {
   if (act === 'editsite'){ editDetails(); setTimeout(() => { const w = $('#lpEdit [data-k=website]'); if (w) w.focus(); }, 50); }
   if (act === 'dyn') markDynamics();
   if (act === 'voice') leadVoice();
+  if (act === 'chat') { const l = cur; closePanel(); history.pushState({ p: 'chat' }, ''); openChat(); chView(l.id); }
   if (act === 'docs') { const l = cur; closePanel(); history.pushState({ p: 'send' }, ''); openSend({ leadId: l.id }); }
   if (act === 'visit') { const l = cur; closePanel(); history.pushState({ p: 'visits' }, ''); openVisits(fv.rec ? 'rec' : 'new', { leadId: l.id, company: l.company, contact: l.name }); }
   if (act === 'aicall') startAICall([cur.id]);
@@ -2853,6 +2863,7 @@ $('#toolsPanel').addEventListener('click', e => {
   if (t === 'visits') openVisits();
   if (t === 'call') { fv.callFile = null; fv.prefill = null; openVisits('newcall'); }
   if (t === 'send') openSend({});
+  if (t === 'chat') openChat(null);
   if (t === 'library') { lib.pick = null; openLibrary(); }
   if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
@@ -3919,7 +3930,7 @@ async function fvClick(e){
   if (a === 'pickcall') $('#fvCallFile').click();
   if (a === 'makecall') fvMakeCall(b);
   if (a === 'contact') { const c = await pickContact(); if (c) { $('#fvCt').value = c.name; $('#fvPh').value = c.phone; } }
-  if (a === 'sendwa' && fv.d) { const v = fv.d.visit, m = fv.d.mom || {}; history.back(); setTimeout(() => openSend({ leadId: v.leadId, name: v.contact, company: v.company, phone: v.phone, models: (m.requirements || []).map(r => r.model).filter(Boolean) }), 80); }
+  if (a === 'sendwa' && fv.d) { const v = fv.d.visit, m = fv.d.mom || {}; history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ leadId: v.leadId, name: v.contact, company: v.company, phone: v.phone, models: (m.requirements || []).map(r => r.model).filter(Boolean) }); }, 80); }
   if (a === 'openrec') { fv.view = 'rec'; fvRender(); }
   if (a === 'refresh') fvRender();
   if (a === 'start') {
@@ -3968,7 +3979,11 @@ function fvBoot(){                                                   // after st
   fvSave(); fvCleanup(); fvUpload(); flushWALog();
   if (/[?&]share=1/.test(location.search)) {                        // a call recording shared from another app
     history.replaceState(null, '', location.pathname);
-    sharedFile().then(f => { if (!f) return; fv.callFile = f; fv.prefill = null; closePanel(); history.pushState({ p: 'visits' }, ''); openVisits('newcall'); });
+    sharedFiles().then(fs => { if (!fs.length) return;
+      const chat = fs.find(isChatFile);
+      closePanel();
+      if (chat) { history.pushState({ p: 'chat' }, ''); openChat(chat); return; }
+      fv.callFile = fs[0]; fv.prefill = null; history.pushState({ p: 'visits' }, ''); openVisits('newcall'); });
   }
   if (fvLocal.some(v => v.state === 'interrupted')) setTimeout(() => toast('🎙 A field-visit recording was interrupted — open ☰ ▸ Field visits to continue or finish it', 6000), 1500);
   fvDeepLink();
@@ -4110,7 +4125,7 @@ $('#libPanel').addEventListener('click', async e => {
   const t = e.target.closest('[data-libtype]'); if (t) { lib.type = t.dataset.libtype; renderLib(); return; }
   const b = e.target.closest('[data-lib]'); if (!b) return;
   const row = b.closest('[data-libid]'), it = row && lib.items.find(i => i.id === row.dataset.libid);
-  if (b.dataset.lib === 'send' && it) { history.back(); setTimeout(() => openSend({ items: [it.id] }), 80); }
+  if (b.dataset.lib === 'send' && it) { history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ items: [it.id] }); }, 80); }
   if (b.dataset.lib === 'add' && it) { if (!snd.items.includes(it.id)) snd.items.push(it.id); toast('＋ ' + it.title); lib.pick = null; history.back();
     setTimeout(() => { $('#sendPanel').classList.add('show'); history.pushState({ p: 'send' }, ''); rememberPanel('send'); renderSend(); }, 80); }
   if (b.dataset.lib === 'edit' && it) { const t2 = prompt('New title', it.title); if (!t2) return; try { await api('libSave', { id: it.id, title: t2 }, { admin: true }); it.title = t2; renderLib(); } catch(err){ toast(err.message); } }
@@ -4238,6 +4253,147 @@ $('#sendPanel').addEventListener('click', async e => {
 });
 function closeSendForLib(){ $('#sendPanel').classList.remove('show'); history.pushState({ p: 'library' }, ''); openLibrary(); }
 
+
+// ================= v16: WhatsApp chat import (Export chat ▸ Lead Hub) =================
+function parseWAChat(txt, fileName){
+  txt = String(txt || '').replace(/\r/g, '').replace(/[‎‏‪-‮﻿]/g, '').replace(/[  ]/g, ' ');
+  const reI = /^\[(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([ap]\.?\s?m\.?)?\]\s+(.*)$/i;
+  const reA = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([ap]\.?\s?m\.?)?\s*[-–]\s+(.*)$/i;
+  const raw = [];
+  txt.split('\n').forEach(line => {
+    const m = reI.exec(line) || reA.exec(line);
+    if (m) { const rest = m[8], i = rest.indexOf(': ');
+      raw.push(i < 0 ? { sys: true, a: +m[1], b: +m[2], y: +m[3], h: +m[4], mi: +m[5], s: m[6], ap: m[7], from: '', text: rest }
+                     : { a: +m[1], b: +m[2], y: +m[3], h: +m[4], mi: +m[5], s: m[6], ap: m[7], from: rest.slice(0, i).trim(), text: rest.slice(i + 2) }); }
+    else if (raw.length && line.trim()) raw[raw.length - 1].text += '\n' + line;
+  });
+  const mmdd = !raw.some(r => r.a > 12) && raw.some(r => r.b > 12);           // India exports are dd/mm; US phones mm/dd
+  const p2 = n => String(n).padStart(2, '0');
+  const msgs = raw.filter(r => !r.sys && r.from).map(r => {
+    let h = r.h; const ap = (r.ap || '').toLowerCase().replace(/[^apm]/g, '');
+    if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0;
+    const d = mmdd ? r.b : r.a, mo = mmdd ? r.a : r.b, y = r.y < 100 ? 2000 + r.y : r.y;
+    let text = r.text.trim();
+    if (/^<?(media omitted|attached|image omitted|video omitted|audio omitted|document omitted|sticker omitted|gif omitted)>?$/i.test(text) || /\(file attached\)$/i.test(text)) text = '[attachment] ' + text.replace(/[<>]/g, '');
+    return { time: y + '-' + p2(mo) + '-' + p2(d) + ' ' + p2(h) + ':' + p2(r.mi) + (r.s ? ':' + p2(r.s) : ''), from: r.from, text };
+  }).filter(m => m.text && !/^(this message was deleted|you deleted this message|null)$/i.test(m.text));
+  const fm = String(fileName || '').match(/WhatsApp Chat (?:with|-)\s*(.+?)(?:\.txt|\.zip)?$/i);
+  const parts = [...new Set(msgs.map(m => m.from))], count = {}; msgs.forEach(m => count[m.from] = (count[m.from] || 0) + 1);
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  let customer = fm ? fm[1].trim() : '';
+  if (!parts.some(p => norm(p) === norm(customer))) customer = parts.find(p => digits(p).length >= 10) || (msgs[0] && msgs[0].from) || customer;
+  const phone = digits(customer).length >= 10 ? digits(customer).slice(-10) : '';
+  return { customer, phone, name: phone ? '' : customer, parts, count, messages: msgs };
+}
+async function unzipText(blob){                                     // iPhone exports a .zip with _chat.txt inside
+  const buf = new Uint8Array(await blob.arrayBuffer()), dv = new DataView(buf.buffer);
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('This is not a WhatsApp chat export');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true), dec = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = dec.decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + el + cl;
+    if (!/\.txt$/i.test(name) || /__MACOSX/.test(name)) continue;
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = buf.subarray(start, start + csize);
+    if (method === 0) return dec.decode(data);
+    if (method === 8) { if (!window.DecompressionStream) throw new Error('This phone is too old to open zip files — export the chat as .txt'); return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  }
+  throw new Error('No chat text found in this zip');
+}
+async function sharedFiles(){                                       // files shared into Lead Hub from another app (Android)
+  const out = [];
+  try { const c = await caches.open('lh-share');
+    for (const req of await c.keys()) { const r = await c.match(req), b = await r.blob(); await c.delete(req);
+      out.push(new File([b], decodeURIComponent(r.headers.get('X-Name') || 'shared'), { type: b.type || r.headers.get('Content-Type') || '', lastModified: +r.headers.get('X-Modified') || Date.now() })); } }
+  catch {}
+  return out;
+}
+const isChatFile = f => /\.(txt|zip)$/i.test(f.name) || /^text\/plain|zip/.test(f.type || '');
+const ch = { file: null, parsed: null, res: null };
+function openChat(file){ $('#chatPanel').classList.add('show'); rememberPanel('chat'); if (file !== undefined) { ch.file = file; ch.parsed = null; ch.res = null; } chRender(); }
+async function chRender(){
+  const box = $('#chatBody');
+  if (ch.res) return chRenderResult(box);
+  if (!ch.file) {
+    box.innerHTML = `<div class="card"><h2>💬 Import a WhatsApp chat</h2>
+      <p>Turns a WhatsApp conversation into a lead: the mobile number, an AI summary, products and models asked about, and open action items with reminders. Import the same chat again later and only the new messages are added.</p>
+      <ol class="steps"><li>In WhatsApp, open the customer's chat</li><li>⋮ ▸ <b>More ▸ Export chat ▸ Without media</b></li><li>Choose <b>Lead Hub</b> in the share list (Android).<br><span class="hint">iPhone: ⓘ contact ▸ Export chat ▸ Save to Files, then pick it below.</span></li></ol>
+      <button class="btn" data-ch="pick" type="button">📄 Pick an exported chat (.txt / .zip)</button><input type="file" id="chFile" accept=".txt,.zip,text/plain,application/zip" hidden>
+      <p class="hint">Only the chats you choose are saved. Nothing else from your WhatsApp is read.</p></div>`;
+    return;
+  }
+  if (!ch.parsed) {
+    box.innerHTML = '<div class="hint">Reading the chat…</div>';
+    try { const t = /\.zip$/i.test(ch.file.name) || /zip/.test(ch.file.type) ? await unzipText(ch.file) : await ch.file.text(); ch.parsed = parseWAChat(t, ch.file.name); }
+    catch(e){ box.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><button class="btn sec" data-ch="pick" type="button">Pick another file</button><input type="file" id="chFile" accept=".txt,.zip,text/plain,application/zip" hidden></div>`; return; }
+    if (!ch.parsed.messages.length) { box.innerHTML = `<div class="card"><p class="err">No messages found — is this a WhatsApp “Export chat” file?</p><button class="btn sec" data-ch="pick" type="button">Pick another file</button><input type="file" id="chFile" accept=".txt,.zip" hidden></div>`; return; }
+    if (!(crm.leads || []).length) await loadCRM().catch(() => {});
+  }
+  const P = ch.parsed, M = P.messages, p10 = P.phone;
+  const match = (crm.leads || []).find(l => p10 && digits(l.phone).slice(-10) === p10) || (!p10 && P.name && (crm.leads || []).find(l => l.name && l.name.toLowerCase() === P.name.toLowerCase()));
+  box.innerHTML = `<div class="card"><h2>💬 Chat with ${esc(P.customer)}</h2>
+      <div class="kv">${M.length} messages · ${esc(M[0].time.slice(0, 10))} → ${esc(M[M.length - 1].time.slice(0, 10))}</div>
+      <div class="preview" style="font-size:13px;margin-top:8px;white-space:pre-wrap">${M.slice(0, 3).map(m => '<b>' + esc(m.from) + ':</b> ' + esc(m.text.slice(0, 160))).join('\n')}${M.length > 3 ? '\n…' : ''}</div>
+      ${P.parts.length > 1 ? `<label>Which one is the customer?</label><select id="chCust">${P.parts.map(p => `<option ${p === P.customer ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
+      <label>Lead</label><input id="chLead" list="chLeads" autocomplete="off" placeholder="Search your leads…" value="${match ? esc(leadOpt(match)) : ''}">${leadsDatalist('chLeads')}
+      <div id="chNew" ${match ? 'hidden' : ''}><p class="hint">${match ? '' : 'New customer — a lead is created in the list “WhatsApp enquiries”.'}</p>
+        <div class="row"><div><label>Name</label><input id="chName" value="${esc(P.name)}"></div><div><label>Mobile ${p10 ? '' : '<span class="err">*</span>'}</label><input id="chPh" type="tel" inputmode="tel" value="${esc(p10)}"></div></div>
+        <label>Company <span class="hint">(optional — AI fills it from the chat if mentioned)</span></label><input id="chCo">
+        ${p10 ? '' : '<button class="btn ghost sm" data-ch="contact" type="button" style="margin-top:8px">📇 Pick from my contacts</button>'}</div>
+      <button class="btn" data-ch="save" type="button" style="margin-top:12px">⬆ Save to Lead Hub</button><p class="hint" id="chOut"></p></div>`;
+}
+function chRenderResult(box){
+  const r = ch.res, ai = r.ai && !r.ai.error ? r.ai : null;
+  box.innerHTML = `<div class="card"><h2>✓ ${r.created ? 'New lead created' : 'Lead updated'}</h2>
+      <div class="kv"><b>${esc(r.lead.name || '—')}</b>${r.lead.company ? ' · ' + esc(r.lead.company) : ''} · 📱 ${esc(r.lead.phone || '')}</div>
+      <p class="hint">${r.added} new message${r.added === 1 ? '' : 's'} saved${r.total > r.added ? ' (' + (r.total - r.added) + ' were already in Lead Hub)' : ''}.</p>
+      ${ai ? `<p style="margin:10px 0">${esc(ai.summary)}</p>${(ai.models || []).length ? '<div class="kv">Models: ' + esc(ai.models.join(', ')) + (ai.quantity ? ' · Qty ' + esc(ai.quantity) : '') + '</div>' : ''}` : r.ai && r.ai.error ? `<p class="hint err">AI summary failed: ${esc(r.ai.error)}</p>` : ''}
+      ${r.items.length ? `<h3 class="mh">New action items</h3>${r.items.map(fvItemHtml).join('')}` : ''}
+      <div class="btns" style="margin-top:12px"><button class="btn" data-ch="send" type="button">💬 Send documents</button><button class="btn sec" data-ch="view" type="button">💬 View conversation</button></div>
+      <button class="btn ghost" data-ch="lead" type="button" style="margin-top:8px">👤 Open lead</button>
+      <button class="linkbtn" data-ch="another" type="button">Import another chat</button></div>`;
+}
+async function chView(leadId){
+  ch.viewLead = leadId; const box = $('#chatBody'); box.innerHTML = '<div class="hint">Loading…</div>';
+  try { const d = await api('waChatGet', { leadId }, { timeout: 45000 });
+    box.innerHTML = `<button class="linkbtn" data-ch="back" type="button">← Back</button><div class="card"><h2>💬 ${esc(d.lead.name || d.lead.company || d.lead.phone)}</h2>
+      <p class="hint">${d.messages.length} messages · to add newer ones: WhatsApp ▸ Export chat ▸ Lead Hub</p>
+      <div class="wachat">${d.messages.map(m => `<div class="wab ${m.dir}"><div>${esc(m.text)}</div><small>${esc(m.from)} · ${esc(m.time)}</small></div>`).join('') || '<div class="hint">No WhatsApp messages imported yet.</div>'}</div>
+      <button class="btn" data-ch="sendlead" type="button" style="margin-top:10px">💬 Send documents</button></div>`;
+    const w = box.querySelector('.wachat'); if (w) w.scrollTop = w.scrollHeight;
+  } catch(e){ box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+$('#chatPanel').addEventListener('change', e => {
+  if (e.target.id === 'chFile' && e.target.files[0]) { ch.file = e.target.files[0]; ch.parsed = null; ch.res = null; chRender(); }
+  if (e.target.id === 'chLead') { $('#chNew').hidden = /·\s*[\w-]+$/.test(e.target.value); }
+});
+$('#chatPanel').addEventListener('change', e => { if (e.target.matches('[data-aidone],[data-aidue]')) fvChange(e); });
+$('#chatPanel').addEventListener('click', async e => {
+  const b = e.target.closest('[data-ch]'); if (!b) return;
+  const a = b.dataset.ch;
+  if (a === 'pick') $('#chFile').click();
+  if (a === 'another') { ch.file = null; ch.parsed = null; ch.res = null; chRender(); }
+  if (a === 'contact') { const c = await pickContact(); if (c) { $('#chName').value = $('#chName').value || c.name; $('#chPh').value = c.phone; } }
+  if (a === 'save') {
+    const P = ch.parsed, cust = ($('#chCust') || {}).value || P.customer, m = $('#chLead').value.match(/·\s*([\w-]+)$/);
+    const custPhone = digits(cust).length >= 10 ? digits(cust).slice(-10) : '';
+    const phone = m ? '' : ($('#chPh').value.trim() || custPhone), name = m ? '' : $('#chName').value.trim();
+    if (!m && digits(phone).length < 10) { toast('Mobile number needed for a new lead'); return; }
+    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const messages = P.messages.map(x => ({ time: x.time, from: x.from, text: x.text, dir: norm(x.from) === norm(cust) ? 'in' : 'out' }));
+    b.disabled = true; $('#chOut').textContent = 'Saving and reading the chat with AI…';
+    try { ch.res = await api('waChat', { leadId: m ? m[1] : '', name, phone, company: m ? '' : $('#chCo').value.trim(), fileName: ch.file.name, messages }, { timeout: 120000 });
+      crm.loadedAt = ''; chRender(); }
+    catch(err){ $('#chOut').innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
+  }
+  if (a === 'send' && ch.res) { const r = ch.res; history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ leadId: r.leadId, name: r.lead.name, company: r.lead.company, phone: r.lead.phone, models: (r.ai && r.ai.models) || [] }); }, 80); }
+  if (a === 'view' && ch.res) chView(ch.res.leadId);
+  if (a === 'back') { if (ch.res) chRender(); else history.back(); }
+  if (a === 'sendlead' && ch.viewLead) { const id = ch.viewLead; history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ leadId: id }); }, 80); }
+  if (a === 'lead' && ch.res) { const id = ch.res.leadId; history.back(); setTimeout(() => loadCRM().then(() => openLead(id)), 80); }
+});
+
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
 setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
 const isDesktop = () => matchMedia('(min-width:1000px)').matches;
@@ -4255,6 +4411,7 @@ function restorePanel(){
   else if (r.p === 'visits') { openVisits(); history.pushState({ p: 'visits' }, ''); }
   else if (r.p === 'library') { openLibrary(); history.pushState({ p: 'library' }, ''); }
   else if (r.p === 'send') { openSend({}); history.pushState({ p: 'send' }, ''); }
+  else if (r.p === 'chat') { openChat(); history.pushState({ p: 'chat' }, ''); }
   else if (r.p === 'person') { openPerson(); history.pushState({ p: 'person' }, ''); }
   else if (r.p === 'qr') { openQRTool(); history.pushState({ p: 'qr' }, ''); }
   else if (r.p === 'results' && isMgr()) { openResults(); history.pushState({ p: 'results' }, ''); }

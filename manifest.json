@@ -50,6 +50,15 @@
             ".3gp",
             ".awb"
           ]
+        },
+        {
+          "name": "chat",
+          "accept": [
+            "text/plain",
+            ".txt",
+            "application/zip",
+            ".zip"
+          ]
         }
       ]
     }
