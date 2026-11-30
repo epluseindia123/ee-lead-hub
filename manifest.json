@@ -59,6 +59,16 @@
             "application/zip",
             ".zip"
           ]
+        },
+        {
+          "name": "media",
+          "accept": [
+            "image/*",
+            "application/pdf",
+            ".pdf",
+            "video/*",
+            "*/*"
+          ]
         }
       ]
     }

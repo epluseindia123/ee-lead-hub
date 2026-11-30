@@ -327,6 +327,128 @@
   .danger-card h2{color:var(--red)}
   .about{text-align:center;padding:18px 10px}
   .about .n{font-size:20px;font-weight:700} .about .n b{color:var(--brand)}
+
+  /* =================== v19 app shell (phone: bottom tabs + More sheet · tablet: side rail · desktop: sidebar) =================== */
+  :root{--r:14px;--bg2:#f2f5f1;--sh:0 1px 2px rgba(20,40,20,.06),0 6px 18px rgba(20,40,20,.06)}
+  body{background:var(--bg2)}
+  main{padding:14px 14px calc(104px + env(safe-area-inset-bottom))}
+  .card{border:0;border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+  .card h2{font-size:13px}
+  input,select,textarea{border-radius:10px;border:1px solid #d7ddd6;background:#fff;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(72,164,44,.15)}
+  .btn{border-radius:12px;min-height:46px}
+  .btn.sm{border-radius:9px;min-height:0}
+  .btn.scan-btn{border-radius:14px}
+  .chip{border-radius:999px}
+  .badge,.tag{border-radius:6px}
+  .kpis div,.dash-kpis div,.stats div{border:0;border-radius:12px;box-shadow:var(--sh)}
+  .toast{border-radius:12px}
+  /* header */
+  header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid #e3e9e2;box-shadow:none}
+  header .title{text-align:left;min-width:0}
+  header h1{font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .ev{font-size:12px}
+  #hdrTools{width:40px;height:40px;border-radius:50%;border:0;background:var(--brand-2);color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em;visibility:visible}
+  header .hbtn:not(#hdrTools){border:0;border-radius:12px;background:#edf4ea;width:40px;height:40px}
+  .pill{border-radius:999px;padding:4px 10px}
+  /* bottom tab bar */
+  nav{display:flex;align-items:stretch;height:calc(66px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);border-top:0;background:rgba(255,255,255,.97);box-shadow:0 -6px 20px rgba(20,40,20,.08)}
+  nav .nav-brand{display:none}
+  nav button,nav .more{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#6d746c;font-size:11px;padding:4px 0;cursor:pointer;box-shadow:none !important}
+  nav em{font-style:normal;font-weight:600;letter-spacing:.01em}
+  nav .ic{display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;width:56px;height:30px;border-radius:15px;transition:background .15s}
+  nav button.active{color:var(--brand)} nav button.active .ic{background:#dfeed8}
+  nav button.cap .ic{width:56px;height:56px;border-radius:50%;margin-top:-28px;background:linear-gradient(160deg,#55b437,#3A8323);color:#fff;font-size:30px;font-weight:300;border:4px solid #fff;box-shadow:0 8px 18px rgba(58,131,35,.35)}
+  nav button.cap.active .ic{background:linear-gradient(160deg,#4aa52e,#2f6d1c)}
+  .tk-badge{top:-3px;right:6px}
+  /* More = bottom sheet */
+  .drawer-bg{background:rgba(15,25,15,.38);backdrop-filter:blur(2px)}
+  .drawer{top:auto;left:0;right:0;bottom:0;width:auto;max-height:88vh;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.85,.25,1);box-shadow:0 -10px 40px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+  .drawer.show{transform:none}
+  .dr-head{position:relative;padding:22px 18px 6px;border-bottom:0}
+  .dr-head::before{content:'';position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:#d4dad3}
+  .dr-head img{height:30px}
+  .drawer .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 4px;padding:0 10px 14px}
+  .drawer .tools .tsec{grid-column:1/-1;font-size:11.5px;font-weight:700;color:#8a918a;text-transform:uppercase;letter-spacing:.07em;margin:14px 6px 2px}
+  .drawer .tools button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:14px;background:none;padding:8px 2px;text-align:center;grid-template-columns:none}
+  .drawer .tools button:active{background:#f0f5ee}
+  .drawer .tools button .ic{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:17px;background:#eef5ea;font-size:25px;grid-row:auto}
+  .drawer .tools button b{font-size:11.5px;font-weight:600;line-height:1.2;color:var(--ink)}
+  .drawer .tools button>span:last-child:not(.ic){display:none}
+  .drawer .tools .dr-out .ic{background:#fdecea}
+  .dr-foot{padding:6px 14px 14px}
+  /* panels */
+  .panel{background:var(--bg2)}
+  .panel .ph{border-bottom:1px solid #e3e9e2;background:rgba(255,255,255,.96);padding-top:calc(10px + env(safe-area-inset-top))}
+  .panel .ph button{border-radius:50%;width:40px;height:40px;background:#edf4ea}
+  /* capture source */
+  .capsrc-card{padding:12px 14px}
+  .capsrc-h{display:flex;gap:6px;align-items:baseline;margin-bottom:6px;font-size:13px}
+  .chips.capsrc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
+  .chips.capsrc::-webkit-scrollbar{display:none}
+  .chips.capsrc .chip{flex:none;white-space:nowrap}
+  /* price check */
+  .pcbands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+  .pcbands div{background:#f3f8ef;border-radius:12px;padding:10px;text-align:center} .pcbands span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .pcbands b{display:block;font-size:19px;color:var(--ink);margin-top:2px} .pcbands .walk{background:#fff4e5}
+  /* expenses */
+  .xpbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .xpb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border-radius:14px;background:#eef5ea;border:0;font-size:24px;cursor:pointer;color:var(--ink)} .xpb b{font-size:12px}
+  .xpthumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px} .xpthumbs span{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .xpthumbs img{width:100%;height:100%;object-fit:cover} .xpthumbs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:22px;height:22px;background:rgba(0,0,0,.55);color:#fff;font-size:11px}
+  .xprow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)} .xprow .w{flex:1;min-width:0;cursor:pointer} .xprow input{width:20px;height:20px;flex:none;margin-top:2px}
+  .xpamt{text-align:right;display:flex;flex-direction:column;gap:2px} .xppol{margin-top:4px;font-size:12px;color:#8a5a00;background:#fff4d6;border-radius:8px;padding:4px 8px}
+  .xprep{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)} .xprep .w{flex:1;min-width:0}
+  .seg{display:flex;background:#e6ece4;border-radius:12px;padding:3px;margin:0 0 12px} .seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px;font-weight:600;color:#59615a} .seg button.on{background:#fff;color:var(--brand);box-shadow:var(--sh)}
+  /* access profiles */
+  table.aptable{border-collapse:collapse;font-size:12px;min-width:100%} table.aptable th{font-size:11px;font-weight:700;padding:6px;text-align:left;vertical-align:bottom;background:#f3f6f2;min-width:70px}
+  table.aptable td{padding:4px 6px;border-bottom:1px solid var(--line)} table.aptable td.c{text-align:center} table.aptable input:not([type=checkbox]),table.aptable select{padding:6px;font-size:12px;min-width:110px}
+  table.aptable input[type=checkbox]{width:18px;height:18px}
+  .wamedia{display:inline-block;margin-top:4px;font-size:13px}
+  /* tablet: side rail */
+  @media (min-width:700px) and (max-width:999px){
+    body{padding-left:92px}
+    main{padding:20px 24px 40px;max-width:900px}
+    nav{top:0;bottom:0;left:0;right:auto;width:92px;height:auto;flex-direction:column;justify-content:flex-start;gap:6px;padding:calc(78px + env(safe-area-inset-top)) 0 12px;box-shadow:1px 0 0 #e3e9e2;background:#fff}
+    nav .nav-brand{display:block;position:absolute;top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center} nav .nav-brand img{height:30px} nav .nav-brand span{display:none}
+    nav button,nav .more{flex:none;padding:6px 0}
+    nav .desk-nav{display:flex !important}
+    nav button.cap .ic{width:52px;height:52px;margin:0 0 2px;border:0}
+    .drawer{left:92px;right:auto;top:0;bottom:0;width:440px;max-height:none;border-radius:0 22px 22px 0;transform:translateX(calc(-100% - 100px))}
+    .drawer .tools{grid-template-columns:repeat(4,1fr)}
+    .toast{bottom:24px}
+    .panel{left:auto;width:min(640px,100vw - 92px);box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+  }
+  /* desktop / laptop: sidebar */
+  @media (min-width:1000px){
+    body{padding-left:256px}
+    main{padding:24px 32px 48px;max-width:1300px}
+    header{padding:12px 32px;grid-template-columns:1fr auto}
+    header .title{text-align:left} header h1{font-size:21px}
+    #hdrTools{display:none}
+    nav{top:0;left:0;bottom:auto;right:auto;width:256px;height:auto;flex-direction:column;gap:2px;padding:76px 12px 10px;box-shadow:none;border-right:1px solid #e3e9e2;background:#fff;z-index:8}
+    nav::before{display:none}
+    nav .nav-brand{display:flex;position:absolute;top:20px;left:22px;align-items:center;gap:10px} nav .nav-brand img{height:30px} nav .nav-brand span{font-weight:700;font-size:17px;color:var(--ink)}
+    nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 12px;font-size:14.5px;border-radius:10px;color:#3d443d}
+    nav button em{font-weight:600}
+    nav .ic,nav button.cap .ic,nav button.active .ic{width:24px;height:24px;margin:0;border:0;border-radius:0;background:none !important;box-shadow:none;font-size:18px;color:inherit}
+    nav button.cap{background:linear-gradient(160deg,#55b437,#3A8323);color:#fff;margin:0 0 8px;order:-1;padding:11px 14px;box-shadow:0 6px 14px rgba(58,131,35,.25) !important} nav button.cap.active{color:#fff}
+    nav button.cap .ic{font-size:22px;font-weight:400}
+    nav button.active{background:#e6f2e0;color:var(--brand)}
+    nav button:not(.cap):hover{background:#f3f7f1}
+    nav .more{display:none}
+    .tk-badge{position:static;margin-left:6px}
+    .drawer{top:var(--navH,420px);bottom:0;left:0;right:auto;width:256px;max-height:none;height:auto;border-radius:0;transform:none;box-shadow:none;border-top:1px solid #eef2ed;border-right:1px solid #e3e9e2;padding:0 12px 16px;z-index:7;background:#fff}
+    .drawer .dr-head,.drawer .dr-foot{display:none}
+    .drawer .tools{display:flex;flex-direction:column;gap:0;padding:0}
+    .drawer .tools .tsec{margin:16px 12px 4px;font-size:11px}
+    .drawer .tools button{flex-direction:row;justify-content:flex-start;gap:12px;padding:7px 12px;border-radius:10px;text-align:left}
+    .drawer .tools button:hover{background:#f3f7f1}
+    .drawer .tools button .ic{width:24px;height:24px;border-radius:0;background:none !important;font-size:16px}
+    .drawer .tools button b{font-size:14px;font-weight:500;color:#3d443d}
+    .panel{left:auto;width:min(660px,62vw);box-shadow:-12px 0 36px rgba(0,0,0,.14)}
+    .pcbands b{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -334,7 +456,7 @@
 <header>
   <button class="hbtn menu" id="hdrTools" type="button" aria-label="Menu" title="Menu">☰</button>
   <div class="title">
-    <h1><b>E+E</b> Lead Hub</h1>
+    <h1 id="hdrTitle">Capture lead</h1>
     <div class="ev" id="hdrEvent">Set event name in Settings</div>
   </div>
   <div class="hright">
@@ -349,6 +471,7 @@
   <!-- ================= CAPTURE ================= -->
   <section class="view active" id="view-new">
     <div class="edit-banner" id="editBanner"><span style="flex:1">✏ Editing <b id="editName"></b> — changes also update the Google Sheet.</span><button class="btn sm ghost" id="editCancel" type="button">Cancel</button></div>
+    <div class="card capsrc-card" id="capSrc"></div>
     <div class="card" id="scanCard">
       <div class="scan-btns">
         <button type="button" class="btn scan-btn" id="btnScan">📷 Scan card</button>
@@ -439,7 +562,7 @@
           <button type="button" class="chip sm" data-d="7">Next week</button><button type="button" class="chip sm" data-d="0">Clear</button>
         </div>
         <div class="row">
-          <div><label>Lead source</label><select name="leadSource" data-src="leadSources"></select></div>
+          <div><label>How we met</label><select name="leadSource" data-src="leadSources"></select></div>
           <div><label>Lead assigned to</label><select name="owner" data-src="assignTo"></select></div>
         </div>
         <label class="check"><input type="checkbox" name="consentEmail" checked> Visitor OK to receive follow-up emails</label>
@@ -712,7 +835,7 @@
       <details id="uForm" style="margin-top:10px"><summary style="font-weight:700;color:var(--brand)" id="uFormTitle">➕ Add a user</summary>
         <div class="row">
           <div><label>Username</label><input id="uUser" autocapitalize="off" placeholder="e.g. gaurav"></div>
-          <div><label>Role</label><select id="uRole"><option value="Sales">Sales</option><option value="Manager">Manager</option><option value="Admin">Admin</option></select></div>
+          <div><label>Access profile</label><select id="uProf"></select><select id="uRole" hidden><option value="Sales">Sales</option><option value="Manager">Manager</option><option value="Admin">Admin</option></select></div>
         </div>
         <label>Full name</label><input id="uName" autocapitalize="words">
         <div class="row">
@@ -724,10 +847,15 @@
         <p class="hint">Give this password to the person. They must set their own at first sign-in. Leave empty when editing to keep their password.</p>
         <label>CC on their emails <span class="hint">(optional — copied on every email they send)</span></label><input id="uCc" type="email" autocapitalize="off" placeholder="e.g. abc.xyz@epluse.com">
         <label>Send from address <span class="hint">(optional — must be a “Send mail as” alias of the Lead Hub Google account)</span></label><input id="uFrom" type="email" autocapitalize="off" placeholder="e.g. alok@epluseindia.com">
+        <div class="row"><div><label>Reports to</label><select id="uRep"></select></div><div><label>Grade (expense policy)</label><select id="uGrade"><option value="Executive">Executive</option><option value="MT">MT — Management team</option><option value="SMT">SMT — Senior management</option></select></div></div>
+        <label>Base city <span class="hint">(for local vs outstation expenses)</span></label><input id="uCity" placeholder="e.g. Mumbai">
         <label class="check"><input type="checkbox" id="uActive" checked> Active (can sign in)</label>
         <div class="btns"><button class="btn" id="uSave" type="button">Save user</button><button class="btn ghost" id="uClear" type="button">Clear</button></div>
       </details>
-      <p class="hint">Roles — <b>Sales</b>: capture, My leads, CRM, Find · <b>Manager</b>: + Outreach campaigns &amp; events · <b>Admin</b>: + users, master lists, delete data.</p>
+      <p class="hint">What each person sees comes from their <b>access profile</b> (edit the profiles below) and “Reports to”.</p>
+    </div>
+    <div class="card" id="apCard" hidden>
+      <h2>🔐 Access profiles</h2><div id="apBody"><div class="hint">Loading…</div></div>
       <details style="margin-top:6px"><summary style="font-weight:700;color:var(--brand)" id="auSum">🛡 Recent admin activity</summary><div id="auList" class="hint">…</div></details>
     </div>
 
@@ -785,14 +913,16 @@
 </main>
 
 <nav>
-  <button data-view="dash" class="desk-nav"><span class="ic">📈</span>Dashboard</button>
-  <button data-view="new" class="active"><span class="ic">＋</span>Capture</button>
-  <button data-view="leads"><span class="ic">☰</span>My leads</button>
-  <button data-view="crm"><span class="ic">📊</span>CRM</button>
-  <button data-view="find"><span class="ic">🗺</span>Nearby</button>
-  <button data-view="out"><span class="ic">📣</span>Outreach</button>
-  <button data-view="tasks"><span class="ic">✅<b class="tk-badge" hidden>0</b></span>Tasks</button>
-  <button data-view="settings" class="desk-nav"><span class="ic">⚙</span>Settings</button>
+  <div class="nav-brand"><img src="logo-mark.png" alt="E+E"><span>Lead Hub</span></div>
+  <button data-view="dash"><span class="ic">🏠</span><em>Home</em></button>
+  <button data-view="crm"><span class="ic">👥</span><em>Leads</em></button>
+  <button data-view="new" class="cap active"><span class="ic">＋</span><em>Capture</em></button>
+  <button data-view="tasks"><span class="ic">✅<b class="tk-badge" hidden>0</b></span><em>Tasks</em></button>
+  <button data-view="leads" class="desk-nav"><span class="ic">📱</span><em>On this phone</em></button>
+  <button data-view="find" class="desk-nav"><span class="ic">🗺</span><em>Nearby</em></button>
+  <button data-view="out" class="desk-nav" data-perm="outreach"><span class="ic">📣</span><em>Outreach</em></button>
+  <button data-view="settings" class="desk-nav"><span class="ic">⚙</span><em>Settings</em></button>
+  <div class="more" id="navMore" role="button" tabindex="0"><span class="ic">☰</span><em>More</em></div>
 </nav>
 
 <!-- Lead detail panel -->
@@ -848,28 +978,39 @@
 <div class="drawer" id="toolsPanel">
   <div class="dr-head"><img src="logo-mark.png" alt="E+E"><div><b id="drName"></b><span id="drRole"></span></div></div>
   <div class="tools">
-    <button data-tool="visits"><span class="ic">🎙</span><b>Field visits &amp; calls</b><span>Meetings and phone calls → AI minutes (MOM) &amp; action items</span></button>
-    <button data-tool="call"><span class="ic">📞</span><b>Phone call report</b><span>Pick a call recording → summary, MOM, action items</span></button>
-    <button data-tool="chat"><span class="ic">📥</span><b>Import WhatsApp chat</b><span>Export chat ▸ Lead Hub → lead, summary, action items</span></button>
-    <button data-tool="send"><span class="ic">💬</span><b>Send on WhatsApp</b><span>Datasheets &amp; brochures to any contact — alert when opened</span></button>
+    <div class="tsec">Sell</div>
     <button data-tool="quotes"><span class="ic">💰</span><b>Quotes</b><span>Price Desk prices, PDF quotation, approvals, open alerts</span></button>
-    <button data-tool="cqr"><span class="ic">🔗</span><b>Customer page &amp; QR</b><span>Card, stand &amp; datasheet QR → customers ask for quotes &amp; datasheets</span></button>
-    <button data-tool="expo"><span class="ic">🏁</span><b>Expo mode</b><span>Live team counter, daily targets, thank-you e-mails, event ROI</span></button>
-    <button data-tool="comp"><span class="ic">🥊</span><b>Competitors</b><span>Who we meet, where, at what price — from MOMs, chats &amp; notes</span></button>
-    <button data-tool="reengage" data-mgr><span class="ic">❄</span><b>Re-engage quiet leads</b><span>Monthly AI e-mail per segment — approve, then send</span></button>
+    <button data-tool="price"><span class="ic">🏷</span><b>Price check</b><span>Quick price of any part code — quote, target, walk-away</span></button>
+    <button data-tool="send"><span class="ic">💬</span><b>Send on WhatsApp</b><span>Datasheets &amp; brochures to any contact — alert when opened</span></button>
     <button data-tool="library"><span class="ic">📚</span><b>Library</b><span>All datasheets, brochures, presentations, certificates</span></button>
-    <button data-tool="person"><span class="ic">👤</span><b>Search Person or Company</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
-    <button data-tool="qr"><span class="ic">▦</span><b>Event QR &amp; visitor passes</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
-    <button data-tool="results" data-mgr><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics</span></button>
-    <button data-tool="calls" data-mgr><span class="ic">🤖</span><b>AI calls</b><span>Voice agent calls, results, auto-assignment</span></button>
-    <button data-tool="im" data-mgr><span class="ic">📥</span><b>IndiaMART enquiries</b><span>Status, pull now, auto-reply</span></button>
-    <button data-tool="dash" class="mob-only"><span class="ic">📈</span><b>Dashboard</b><span>Pipeline, follow-ups due, team activity</span></button>
-    <button data-tool="import" data-mgr><span class="ic">⬆</span><b>Import leads (CSV / Excel)</b><span>Old lead lists, Excel sheets, other CRMs</span></button>
-    <button data-tool="dupes" data-mgr><span class="ic">⧉</span><b>Duplicates</b><span>Find and merge the same person entered twice</span></button>
-    <button data-tool="portals" data-mgr><span class="ic">🌐</span><b>Other portals</b><span>TradeIndia, ExportersIndia, Justdial enquiries</span></button>
-    <button data-tool="gst"><span class="ic">🧾</span><b>GST number lookup</b><span>Company name, address and state from a GSTIN</span></button>
+    <button data-tool="cqr"><span class="ic">🔗</span><b>Customer QR</b><span>Card, stand &amp; datasheet QR → customers ask for quotes &amp; datasheets</span></button>
+    <button data-tool="person"><span class="ic">👤</span><b>Find a person</b><span>Apollo: name and/or company → LinkedIn check → email &amp; mobile</span></button>
+    <button data-tool="gst"><span class="ic">🧾</span><b>GST lookup</b><span>Company name, address and state from a GSTIN</span></button>
+    <div class="tsec">Meetings &amp; chats</div>
+    <button data-tool="visits"><span class="ic">🎙</span><b>Field visits</b><span>Meetings and phone calls → AI minutes (MOM) &amp; action items</span></button>
+    <button data-tool="call"><span class="ic">📞</span><b>Call report</b><span>Pick a call recording → summary, MOM, action items</span></button>
+    <button data-tool="chat"><span class="ic">📥</span><b>WhatsApp chat</b><span>Export chat ▸ Lead Hub → lead, summary, action items, quote</span></button>
+    <div class="tsec">My work</div>
+    <button data-tool="expenses"><span class="ic">🧾</span><b>Expenses</b><span>Bill photo or voice note → expense report → Zoho Expense</span></button>
+    <button data-tool="v-leads" class="mob-only"><span class="ic">📱</span><b>On this phone</b><span>Leads captured on this phone and their sync status</span></button>
+    <button data-tool="v-find" class="mob-only"><span class="ic">🗺</span><b>Nearby</b><span>Leads and similar companies near you</span></button>
+    <div class="tsec">Marketing &amp; events</div>
+    <button data-tool="v-out" class="mob-only" data-perm="outreach"><span class="ic">📣</span><b>Outreach</b><span>Campaigns, drafts, sequences</span></button>
+    <button data-tool="expo"><span class="ic">🏁</span><b>Expo mode</b><span>Live team counter, daily targets, thank-you e-mails, event ROI</span></button>
+    <button data-tool="qr"><span class="ic">▦</span><b>Event QR</b><span>Booth poster, pre-event invitation, passes, reminders</span></button>
+    <button data-tool="results" data-perm="expo"><span class="ic">📈</span><b>Event results</b><span>Leads, cost per lead, A-grade, Dynamics</span></button>
+    <button data-tool="reengage" data-perm="reengage"><span class="ic">❄</span><b>Re-engage</b><span>Monthly AI e-mail per segment — approve, then send</span></button>
+    <button data-tool="comp" data-perm="competitors"><span class="ic">🥊</span><b>Competitors</b><span>Who we meet, where, at what price — from MOMs, chats &amp; notes</span></button>
+    <button data-tool="im" data-perm="aicalls"><span class="ic">📥</span><b>IndiaMART</b><span>Status, pull now, auto-reply</span></button>
+    <button data-tool="calls" data-perm="aicalls"><span class="ic">🤖</span><b>AI calls</b><span>Voice agent calls, results, auto-assignment</span></button>
+    <div class="tsec">Manage</div>
+    <button data-tool="import" data-perm="import"><span class="ic">⬆</span><b>Import leads</b><span>Old lead lists, Excel sheets, other CRMs</span></button>
+    <button data-tool="dupes" data-perm="import"><span class="ic">⧉</span><b>Duplicates</b><span>Find and merge the same person entered twice</span></button>
+    <button data-tool="portals" data-perm="import"><span class="ic">🌐</span><b>Other portals</b><span>TradeIndia, ExportersIndia, Justdial enquiries</span></button>
+    <button data-tool="access" data-perm="users"><span class="ic">🔐</span><b>Users &amp; access</b><span>Who sees which leads and tools</span></button>
     <button data-tool="settings"><span class="ic">⚙</span><b>Settings</b><span>Event, profile, users, lists</span></button>
-    <button data-tool="update"><span class="ic">⟳</span><b>Check for update</b><span id="drVer"></span></button>
+    <div class="tsec">App</div>
+    <button data-tool="update"><span class="ic">⟳</span><b>Update</b><span id="drVer"></span></button>
     <button data-tool="logout" class="dr-out"><span class="ic">⎋</span><b>Sign out</b><span>Unsynced leads stay safely on this phone</span></button>
   </div>
   <div class="dr-foot">App designed by : Ankush Bhandari</div>
@@ -883,6 +1024,7 @@
         <div class="row"><div><label>City</label><input id="qtCity"></div><div><label>Stand no.</label><input id="qtStand" placeholder="e.g. Hall 2, B-14"></div></div>
         <label>Venue</label><input id="qtVenue" placeholder="e.g. Bombay Exhibition Centre, Goregaon">
         <div class="row"><div><label>Reminder emails (days before)</label><input id="qtRem" placeholder="7,1,0"></div><div class="mgr-only"><label>Event cost (₹)</label><input id="qtCost" inputmode="numeric" placeholder="for cost per lead"></div></div>
+        <label>Team attending <span class="hint">(capture defaults to this expo for them during the dates)</span></label><div class="chips" id="qtTeam"></div>
         <label class="check"><input type="checkbox" id="qtPre" checked> Pre-registration open</label>
         <button class="btn sec mgr-only" id="qtSave" type="button">Save event details</button>
       </details>
@@ -1102,7 +1244,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v18.0';
+const APP_VERSION = 'v19.0';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -1163,6 +1305,8 @@ let tTimer;
 function toast(msg, ms){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(() => t.classList.remove('show'), ms || 2800); }
 function show(view){
   try { localStorage.setItem('expo_tab', view); } catch {}
+  const ht = $('#hdrTitle'); if (ht) ht.textContent = VIEW_TITLE[view] || 'Lead Hub';
+  if (view === 'new') try { capRender(); } catch {}
   $$('nav button').forEach(x => x.classList.toggle('active', x.dataset.view === view));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
   if (view === 'leads') renderList();
@@ -1198,6 +1342,7 @@ async function loadEventList(){
   try { const d = await api('eventList', {}, { timeout: 20000 }); evCache = { events: d.events || [], team: d.team || [] }; writeJSON('expo_events_v1', evCache); if (d.masters) setMasters(d.masters); if (d.catalogue) setCatalogue(d.catalogue); }
   catch {}
   fillSetEvent(); renderHeader();
+  try { if (!cap.touched) capDefault(); } catch {}
 }
 function fillSetEvent(){
   const sel = $('#setEventSel'), evs = evCache.events, cur = settings.event;
@@ -1229,7 +1374,8 @@ function renderHeader(){
   else if (navigator.onLine){ n.className = 'pill on'; n.textContent = 'Online'; }
   else { n.className = 'pill off'; n.textContent = 'Offline'; }
   const day = dayLabel();
-  $('#hdrEvent').textContent = (settings.event ? settings.event + (day ? ' · ' + day : '') : 'Pick the event in Settings') + (settings.capturedBy ? ' · ' + settings.capturedBy : '');
+  const cs = typeof cap === 'object' && cap && cap.src;
+  $('#hdrEvent').textContent = (cs && cs !== 'Expo' ? cs : cs === 'Expo' && cap.ev ? '🏁 ' + cap.ev + (day ? ' · ' + day : '') : settings.event ? settings.event + (day ? ' · ' + day : '') : 'Pick the event in Settings') + (settings.capturedBy ? ' · ' + settings.capturedBy : '');
 }
 
 // ---------- Server API ----------
@@ -1277,6 +1423,7 @@ $('#leadForm').addEventListener('submit', async e => {
   if (scan.busy){ toast('Wait — AI is still reading the card'); return; }
   rec.eventDay = dayLabel();
   if (editingId) return saveEdit(rec);
+  capApply(rec);
   const cardOnly = !!scan.photo;
   if (!cardOnly){
     if (!rec.name){ toast('Enter the name (or scan the card)'); f.elements.name.focus(); return; }
@@ -2768,13 +2915,13 @@ $('#hdrRefresh').addEventListener('click', async () => {
 // ---------- Admin: users ----------
 let usersCache = [];
 async function loadUsers(){
-  try { const d = await api('users'); usersCache = d.users || []; renderUsers(); } catch(e){ $('#uList').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  try { const d = await api('users'); usersCache = d.users || []; renderUsers(); $('#apCard').hidden = false; loadProfiles(); } catch(e){ $('#uList').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 function renderUsers(){
   $('#uCount').textContent = usersCache.length + ' login' + (usersCache.length === 1 ? '' : 's');
   $('#uList').innerHTML = usersCache.map(u => `<div class="u">
-    <div class="w"><b>${esc(u.name)} <span class="role ${esc(u.role)}">${esc(u.role)}</span>${u.active ? '' : ' <span class="badge b-red">disabled</span>'}</b>
-      <span class="hint">${esc(u.username)}${u.phone ? ' · ' + esc(u.phone) : ''}${u.lastLogin ? ' · last sign-in ' + esc(u.lastLogin.slice(0, 16)) : ' · never signed in'}${u.mustChange ? ' · must set password' : ''}</span></div>
+    <div class="w"><b>${esc(u.name)} <span class="role ${esc(u.role)}">${esc(u.profile || u.role)}</span>${u.active ? '' : ' <span class="badge b-red">disabled</span>'}</b>
+      <span class="hint">${esc(u.username)}${u.reportsTo ? ' · reports to ' + esc((usersCache.find(x => x.username === u.reportsTo) || {}).name || u.reportsTo) : ''}${u.scope ? ' · sees ' + esc(u.scope.toLowerCase()) + ' leads' : ''}${u.phone ? ' · ' + esc(u.phone) : ''}${u.lastLogin ? ' · last sign-in ' + esc(u.lastLogin.slice(0, 16)) : ' · never signed in'}${u.mustChange ? ' · must set password' : ''}</span></div>
     <button class="btn sm sec" data-uedit="${esc(u.username)}">Edit</button>
     ${u.username !== me().username ? `<button class="btn sm danger" data-udel="${esc(u.username)}">Delete</button>` : ''}</div>`).join('') || '<div class="hint">No users.</div>';
 }
@@ -2785,20 +2932,20 @@ function genPw(){
   return /[a-z]/.test(p) && /[A-Z]/.test(p) ? p : genPw();
 }
 $('#uGen').addEventListener('click', () => { $('#uPass').value = genPw(); });
-function clearUserForm(){ ['#uUser', '#uName', '#uPhone', '#uEmail', '#uPass', '#uCc', '#uFrom'].forEach(id => $(id).value = ''); $('#uRole').value = 'Sales'; $('#uActive').checked = true; $('#uUser').disabled = false; $('#uFormTitle').textContent = '➕ Add a user'; $('#uPwLabel').textContent = 'First password'; }
+function clearUserForm(){ ['#uUser', '#uName', '#uPhone', '#uEmail', '#uPass', '#uCc', '#uFrom', '#uCity'].forEach(id => $(id).value = ''); $('#uRole').value = 'Sales'; $('#uProf').value = 'Sales'; $('#uRep').value = ''; $('#uGrade').value = 'Executive'; $('#uActive').checked = true; $('#uUser').disabled = false; $('#uFormTitle').textContent = '➕ Add a user'; $('#uPwLabel').textContent = 'First password'; }
 $('#uClear').addEventListener('click', clearUserForm);
 $('#uList').addEventListener('click', async e => {
   const ed = e.target.closest('[data-uedit]'), del = e.target.closest('[data-udel]');
   if (ed){ const u = usersCache.find(x => x.username === ed.dataset.uedit); if (!u) return;
     $('#uUser').value = u.username; $('#uUser').disabled = true; $('#uName').value = u.name; $('#uPhone').value = u.phone; $('#uEmail').value = u.email;
-    $('#uRole').value = u.role; $('#uActive').checked = u.active; $('#uCc').value = u.cc || ''; $('#uFrom').value = u.fromAddr || ''; $('#uPass').value = ''; $('#uFormTitle').textContent = '✏ Edit ' + u.name; $('#uPwLabel').textContent = 'New temporary password (optional)';
+    $('#uRole').value = u.role; $('#uProf').value = u.profile || u.role; $('#uRep').value = u.reportsTo || ''; $('#uGrade').value = u.grade || 'Executive'; $('#uCity').value = u.baseCity || ''; $('#uActive').checked = u.active; $('#uCc').value = u.cc || ''; $('#uFrom').value = u.fromAddr || ''; $('#uPass').value = ''; $('#uFormTitle').textContent = '✏ Edit ' + u.name; $('#uPwLabel').textContent = 'New temporary password (optional)';
     $('#uForm').open = true; $('#uForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (del){ const u = usersCache.find(x => x.username === del.dataset.udel); if (!u || !confirm(`Delete the login of ${u.name} (${u.username})?\n\nThey are signed out on all phones immediately. Their leads stay in the sheet.`)) return;
     try { const d = await api('deleteUser', { username: u.username }); usersCache = d.users; renderUsers(); toast('✓ ' + u.name + ' deleted'); } catch(err){ toast(err.message); } }
 });
 $('#uSave').addEventListener('click', async () => {
   const user = { username: $('#uUser').value.trim().toLowerCase(), name: $('#uName').value.trim(), phone: $('#uPhone').value.trim(), email: $('#uEmail').value.trim(),
-                 role: $('#uRole').value, active: $('#uActive').checked, password: $('#uPass').value.trim(), cc: $('#uCc').value.trim(), fromAddr: $('#uFrom').value.trim() };
+                 role: $('#uRole').value, profile: $('#uProf').value, reportsTo: $('#uRep').value, grade: $('#uGrade').value, baseCity: $('#uCity').value.trim(), active: $('#uActive').checked, password: $('#uPass').value.trim(), cc: $('#uCc').value.trim(), fromAddr: $('#uFrom').value.trim() };
   const isNew = !usersCache.some(u => u.username === user.username);
   if (isNew && !user.password) user.password = $('#uPass').value = genPw();
   try {
@@ -2891,8 +3038,9 @@ $('#toolsPanel').addEventListener('click', e => {
   const b = e.target.closest('[data-tool]'); if (!b) return;
   const t = b.dataset.tool, wasOpen = $('#toolsPanel').classList.contains('show') && !isDesktop();
   closeDrawer(); closePanel();
-  if (t === 'settings' || t === 'update' || t === 'logout' || t === 'dash'){ if (wasOpen) history.back();
-    if (t === 'dash') show('dash'); if (t === 'settings') show('settings'); if (t === 'update') $('#btnUpdate').click(); if (t === 'logout') $('#btnLogout').click(); return; }
+  if (t === 'settings' || t === 'update' || t === 'logout' || t === 'dash' || t === 'access' || /^v-/.test(t)){ if (wasOpen) history.back();
+    if (t === 'dash') show('dash'); if (t === 'settings') show('settings'); if (t === 'update') $('#btnUpdate').click(); if (t === 'logout') $('#btnLogout').click();
+    if (/^v-/.test(t)) show(t.slice(2)); if (t === 'access') { show('settings'); setTimeout(() => { const c = $('#usersCard'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 400); } return; }
   if (wasOpen) history.replaceState({ p: t }, ''); else history.pushState({ p: t }, '');
   rememberPanel(t);
   if (t === 'calls') openCalls();
@@ -2903,6 +3051,7 @@ $('#toolsPanel').addEventListener('click', e => {
   if (t === 'chat') openChat(null);
   if (t === 'library') { lib.pick = null; openLibrary(); }
   if (t === 'quotes') openQuotesList(); if (t === 'cqr') openCustQR(); if (t === 'expo') openExpo(); if (t === 'comp') openComp(); if (t === 'reengage') openReengage();
+  if (t === 'price') openPriceCheck(); if (t === 'expenses') openExpenses();
   if (t === 'import') openImport(); if (t === 'dupes') openDupes(); if (t === 'portals') openPortals();
 });
 
@@ -2922,6 +3071,7 @@ async function loadQRTool(){
   let ev; try { ev = await eventInfo(name, true); } catch(e){ $('#qtInfo').innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
   $('#qtStart').value = ev.start || ''; $('#qtEnd').value = ev.end || ''; $('#qtCity').value = ev.city || ''; $('#qtStand').value = ev.stand || '';
   $('#qtVenue').value = ev.venue || ''; $('#qtRem').value = ev.reminders || '7,1,0'; $('#qtCost').value = ev.cost || ''; $('#qtPre').checked = ev.preReg !== false;
+  $('#qtTeam').innerHTML = [...new Set((evCache.team || []).concat(ev.team || []))].filter(Boolean).map(n => `<button type="button" class="chip ${(ev.team || []).includes(n) ? 'sel' : ''}" onclick="this.classList.toggle('sel')">${esc(n)}</button>`).join('') || '<span class="hint">No team list yet</span>';
   $('#qtInfo').innerHTML = `Pre-registered: <b>${ev.preRegistered}</b> · visited: <b>${ev.visited}</b> · QR sign-ups at stand: <b>${ev.qrLeads}</b>` + (!ev.start || !ev.stand ? '<br><span class="err">Add dates and stand no. so they appear on passes and reminders.</span>' : '');
   $('#qtEdit').open = !ev.start;
   const b = $('#qtBoothQR'); b.innerHTML = ''; b.appendChild(qrCanvas(regLink(ev, 'b'), 400));
@@ -2932,7 +3082,9 @@ async function loadQRTool(){
 $('#qtSave').addEventListener('click', async () => {
   const name = $('#qtEvent').value;
   try { const d = await api('saveEventDetails', { name, start: $('#qtStart').value, end: $('#qtEnd').value, city: $('#qtCity').value.trim(), venue: $('#qtVenue').value.trim(),
-      stand: $('#qtStand').value.trim(), reminders: $('#qtRem').value.replace(/[^\d,]/g, ''), cost: $('#qtCost').value.replace(/[^\d.]/g, ''), preReg: $('#qtPre').checked });
+      stand: $('#qtStand').value.trim(), reminders: $('#qtRem').value.replace(/[^\d,]/g, ''), cost: $('#qtCost').value.replace(/[^\d.]/g, ''), preReg: $('#qtPre').checked,
+      team: $$('#qtTeam .chip.sel').map(c => c.textContent.trim()) });
+    loadEventList();
     evQR[name] = d.event; writeJSON('expo_evqr_v1', evQR); toast('✓ Event details saved'); loadQRTool(); }
   catch(e){ toast(e.message); }
 });
@@ -3249,6 +3401,11 @@ function applyVoice(v){
   if (v.priority && !chipVals('priority').length) pick('priority', [v.priority]);
   if (v.nextFollowUp && !f.elements.nextFollowUp.value){ f.elements.nextFollowUp.value = v.nextFollowUp; f.elements.nextFollowUp.classList.add('auto'); }
   if (v.potential && !f.elements.potential.value){ f.elements.potential.value = v.potential; f.elements.potential.classList.add('auto'); }
+  const fill = (k, val) => { if (val && f.elements[k] && !f.elements[k].value.trim()){ f.elements[k].value = val; f.elements[k].classList.add('auto'); } };
+  fill('name', v.name); fill('company', v.company); fill('designation', v.designation); fill('city', v.city); fill('industry', v.industry);
+  if (v.customerType && !chipVals('customerType').length) pick('customerType', [v.customerType]);
+  const extra = [v.application && 'Application: ' + v.application, v.quantity && 'Qty: ' + v.quantity, v.competitor && 'Competitor: ' + v.competitor].filter(Boolean).filter(x => f.elements.notes.value.indexOf(x) < 0);
+  if (extra.length){ f.elements.notes.value = (f.elements.notes.value ? f.elements.notes.value + '\n' : '') + extra.join(' · '); f.elements.notes.classList.add('auto'); }
   saveDraft();
 }
 $('#btnVoice').addEventListener('click', async () => {
@@ -4021,9 +4178,10 @@ function fvBoot(){                                                   // after st
   if (/[?&]share=1/.test(location.search)) {                        // a call recording shared from another app
     history.replaceState(null, '', location.pathname);
     sharedFiles().then(fs => { if (!fs.length) return;
-      const chat = fs.find(isChatFile);
+      const chat = fs.find(f => /\.(txt|zip)$/i.test(f.name) || /^text\/plain|zip/.test(f.type || ''));
       closePanel();
-      if (chat) { history.pushState({ p: 'chat' }, ''); openChat(chat); return; }
+      if (chat) { history.pushState({ p: 'chat' }, ''); openChat(chat, fs.filter(f => f !== chat)); return; }
+      if (fs.every(f => /^image\/|pdf/.test(f.type || '') || /\.(jpe?g|png|webp|pdf)$/i.test(f.name))) { history.pushState({ p: 'expenses' }, ''); openExpenses({ photos: fs.slice(0, 6) }); return; }
       fv.callFile = fs[0]; fv.prefill = null; history.pushState({ p: 'visits' }, ''); openVisits('newcall'); });
   }
   if (fvLocal.some(v => v.state === 'interrupted')) setTimeout(() => toast('🎙 A field-visit recording was interrupted — open ☰ ▸ Field visits to continue or finish it', 6000), 1500);
@@ -4362,21 +4520,21 @@ async function sharedFiles(){                                       // files sha
 }
 const isChatFile = f => /\.(txt|zip)$/i.test(f.name) || /^text\/plain|zip/.test(f.type || '');
 const ch = { file: null, parsed: null, res: null };
-function openChat(file){ $('#chatPanel').classList.add('show'); rememberPanel('chat'); if (file !== undefined) { ch.file = file; ch.parsed = null; ch.res = null; } chRender(); }
+function openChat(file, media){ $('#chatPanel').classList.add('show'); rememberPanel('chat'); if (file !== undefined) { ch.file = file; ch.parsed = null; ch.res = null; ch.media = media || []; } chRender(); }
 async function chRender(){
   const box = $('#chatBody');
   if (ch.res) return chRenderResult(box);
   if (!ch.file) {
     box.innerHTML = `<div class="card"><h2>💬 Import a WhatsApp chat</h2>
       <p>Turns a WhatsApp conversation into a lead: the mobile number, an AI summary, products and models asked about, and open action items with reminders. Import the same chat again later and only the new messages are added.</p>
-      <ol class="steps"><li>In WhatsApp, open the customer's chat</li><li>⋮ ▸ <b>More ▸ Export chat ▸ Without media</b></li><li>Choose <b>Lead Hub</b> in the share list (Android).<br><span class="hint">iPhone: ⓘ contact ▸ Export chat ▸ Save to Files, then pick it below.</span></li></ol>
+      <ol class="steps"><li>In WhatsApp, open the customer's chat</li><li>⋮ ▸ <b>More ▸ Export chat</b> — <b>Include media</b> brings photos, voice notes and PDFs too (AI listens to voice notes and reads documents)</li><li>Choose <b>Lead Hub</b> in the share list (Android).<br><span class="hint">iPhone: ⓘ contact ▸ Export chat ▸ Save to Files, then pick it below.</span></li></ol>
       <button class="btn" data-ch="pick" type="button">📄 Pick an exported chat (.txt / .zip)</button><input type="file" id="chFile" accept=".txt,.zip,text/plain,application/zip" hidden>
       <p class="hint">Only the chats you choose are saved. Nothing else from your WhatsApp is read.</p></div>`;
     return;
   }
   if (!ch.parsed) {
     box.innerHTML = '<div class="hint">Reading the chat…</div>';
-    try { const t = /\.zip$/i.test(ch.file.name) || /zip/.test(ch.file.type) ? await unzipText(ch.file) : await ch.file.text(); ch.parsed = parseWAChat(t, ch.file.name); }
+    try { let t; if (/\.zip$/i.test(ch.file.name) || /zip/.test(ch.file.type)) { const z = await unzipAll(ch.file); t = z.text; ch.media = (ch.media || []).concat(z.files); } else t = await ch.file.text(); ch.parsed = parseWAChat(t, ch.file.name); }
     catch(e){ box.innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p><button class="btn sec" data-ch="pick" type="button">Pick another file</button><input type="file" id="chFile" accept=".txt,.zip,text/plain,application/zip" hidden></div>`; return; }
     if (!ch.parsed.messages.length) { box.innerHTML = `<div class="card"><p class="err">No messages found — is this a WhatsApp “Export chat” file?</p><button class="btn sec" data-ch="pick" type="button">Pick another file</button><input type="file" id="chFile" accept=".txt,.zip" hidden></div>`; return; }
     if (!(crm.leads || []).length) await loadCRM().catch(() => {});
@@ -4384,7 +4542,7 @@ async function chRender(){
   const P = ch.parsed, M = P.messages, p10 = P.phone;
   const match = (crm.leads || []).find(l => p10 && digits(l.phone).slice(-10) === p10) || (!p10 && P.name && (crm.leads || []).find(l => l.name && l.name.toLowerCase() === P.name.toLowerCase()));
   box.innerHTML = `<div class="card"><h2>💬 Chat with ${esc(P.customer)}</h2>
-      <div class="kv">${M.length} messages · ${esc(M[0].time.slice(0, 10))} → ${esc(M[M.length - 1].time.slice(0, 10))}</div>
+      <div class="kv">${M.length} messages · ${esc(M[0].time.slice(0, 10))} → ${esc(M[M.length - 1].time.slice(0, 10))}${(ch.media || []).length ? ' · 📎 ' + ch.media.length + ' media files' : ''}</div>
       <div class="preview" style="font-size:13px;margin-top:8px;white-space:pre-wrap">${M.slice(0, 3).map(m => '<b>' + esc(m.from) + ':</b> ' + esc(m.text.slice(0, 160))).join('\n')}${M.length > 3 ? '\n…' : ''}</div>
       ${P.parts.length > 1 ? `<label>Which one is the customer?</label><select id="chCust">${P.parts.map(p => `<option ${p === P.customer ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
       <label>Lead</label><input id="chLead" list="chLeads" autocomplete="off" placeholder="Search your leads…" value="${match ? esc(leadOpt(match)) : ''}">${leadsDatalist('chLeads')}
@@ -4400,6 +4558,9 @@ function chRenderResult(box){
       <div class="kv"><b>${esc(r.lead.name || '—')}</b>${r.lead.company ? ' · ' + esc(r.lead.company) : ''} · 📱 ${esc(r.lead.phone || '')}</div>
       <p class="hint">${r.added} new message${r.added === 1 ? '' : 's'} saved${r.total > r.added ? ' (' + (r.total - r.added) + ' were already in Lead Hub)' : ''}.</p>
       ${ai ? `<p style="margin:10px 0">${esc(ai.summary)}</p>${(ai.models || []).length ? '<div class="kv">Models: ' + esc(ai.models.join(', ')) + (ai.quantity ? ' · Qty ' + esc(ai.quantity) : '') + '</div>' : ''}` : r.ai && r.ai.error ? `<p class="hint err">AI summary failed: ${esc(r.ai.error)}</p>` : ''}
+      ${r.media ? `<div class="kv">📎 ${r.media} photo / voice note / PDF file${r.media > 1 ? 's' : ''} read by AI and saved in Drive</div>` : ''}
+      ${r.autoQuote && r.autoQuote.id ? `<div class="nba" style="margin-top:10px">💰 <b>Draft quote ${esc(r.autoQuote.id)} (${INRf(r.autoQuote.sub)})</b> made from the prices in the chat — <b>${esc(r.autoQuote.status)}</b>${(r.autoQuote.skipped || []).length ? '<br><span class="hint">Not priced (check codes): ' + esc(r.autoQuote.skipped.join(', ')) + '</span>' : ''} <button class="linkbtn" type="button" data-ch="quote">open</button></div>`
+        : r.autoQuote && r.autoQuote.why ? `<p class="hint">Prices found in the chat but no draft quote: ${esc(r.autoQuote.why)}</p>` : ''}
       ${r.items.length ? `<h3 class="mh">New action items</h3>${r.items.map(fvItemHtml).join('')}` : ''}
       <div class="btns" style="margin-top:12px"><button class="btn" data-ch="send" type="button">💬 Send documents</button><button class="btn sec" data-ch="view" type="button">💬 View conversation</button></div>
       <button class="btn ghost" data-ch="lead" type="button" style="margin-top:8px">👤 Open lead</button>
@@ -4410,7 +4571,7 @@ async function chView(leadId){
   try { const d = await api('waChatGet', { leadId }, { timeout: 45000 });
     box.innerHTML = `<button class="linkbtn" data-ch="back" type="button">← Back</button><div class="card"><h2>💬 ${esc(d.lead.name || d.lead.company || d.lead.phone)}</h2>
       <p class="hint">${d.messages.length} messages · to add newer ones: WhatsApp ▸ Export chat ▸ Lead Hub</p>
-      <div class="wachat">${d.messages.map(m => `<div class="wab ${m.dir}"><div>${esc(m.text)}</div><small>${esc(m.from)} · ${esc(m.time)}</small></div>`).join('') || '<div class="hint">No WhatsApp messages imported yet.</div>'}</div>
+      <div class="wachat">${d.messages.map(m => `<div class="wab ${m.dir}"><div>${esc(m.text)}</div>${mediaHtml(m.media)}<small>${esc(m.from)} · ${esc(m.time)}</small></div>`).join('') || '<div class="hint">No WhatsApp messages imported yet.</div>'}</div>
       <button class="btn" data-ch="sendlead" type="button" style="margin-top:10px">💬 Send documents</button></div>`;
     const w = box.querySelector('.wachat'); if (w) w.scrollTop = w.scrollHeight;
   } catch(e){ box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
@@ -4432,14 +4593,18 @@ $('#chatPanel').addEventListener('click', async e => {
     const phone = m ? '' : ($('#chPh').value.trim() || custPhone), name = m ? '' : $('#chName').value.trim();
     if (!m && digits(phone).length < 10) { toast('Mobile number needed for a new lead'); return; }
     const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const messages = P.messages.map(x => ({ time: x.time, from: x.from, text: x.text, dir: norm(x.from) === norm(cust) ? 'in' : 'out' }));
-    b.disabled = true; $('#chOut').textContent = 'Saving and reading the chat with AI…';
+    const messages = P.messages.map(x => ({ time: x.time, from: x.from, text: x.text, media: x.media, dir: norm(x.from) === norm(cust) ? 'in' : 'out' }));
+    b.disabled = true;
+    try { await chUploadMedia({ messages }, m ? m[1] : (crm.leads || []).find(l => digits(l.phone).slice(-10) === digits(phone).slice(-10) && phone) ? (crm.leads || []).find(l => digits(l.phone).slice(-10) === digits(phone).slice(-10)).id : '');
+      messages.forEach(x => { const o = P.messages.find(y => y.time === x.time && y.from === x.from); if (o && x.media) o.media = x.media; }); } catch(e){}
+    $('#chOut').textContent = 'Saving and reading the chat with AI…';
     try { ch.res = await api('waChat', { leadId: m ? m[1] : '', name, phone, company: m ? '' : $('#chCo').value.trim(), fileName: ch.file.name, messages }, { timeout: 120000 });
       crm.loadedAt = ''; chRender(); }
     catch(err){ $('#chOut').innerHTML = `<span class="err">${esc(err.message)}</span>`; b.disabled = false; }
   }
   if (a === 'send' && ch.res) { const r = ch.res; history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ leadId: r.leadId, name: r.lead.name, company: r.lead.company, phone: r.lead.phone, models: (r.ai && r.ai.models) || [] }); }, 80); }
   if (a === 'view' && ch.res) chView(ch.res.leadId);
+  if (a === 'quote' && ch.res && ch.res.autoQuote) { const id = ch.res.autoQuote.id; $('#chatPanel').classList.remove('show'); history.replaceState({ p: 'quote' }, ''); openQuote({ id }); }
   if (a === 'back') { if (ch.res) chRender(); else history.back(); }
   if (a === 'sendlead' && ch.viewLead) { const id = ch.viewLead; history.back(); setTimeout(() => { history.pushState({ p: 'send' }, ''); openSend({ leadId: id }); }, 80); }
   if (a === 'lead' && ch.res) { const id = ch.res.leadId; history.back(); setTimeout(() => loadCRM().then(() => openLead(id)), 80); }
@@ -4625,7 +4790,7 @@ async function openQuote(opts){
   v18Panel('quotePanel', '💰 Quotation', 'qeBody');
   $('#quotePanel').classList.add('show');
   opts = opts || {};
-  Object.assign(qt, { lead: opts.lead || null, id: '', lines: [], ref: '', notes: '', saved: null, list: [] });
+  Object.assign(qt, { lead: opts.lead || null, id: '', lines: [], ref: '', notes: '', saved: null, list: [], terms: {} });
   qt.chan = chanFor(qt.lead); qt.mode = readJSON('expo_qmode', 'opening'); qt.validity = 30;
   $('#qeBody').innerHTML = '<div class="hint">Loading the price list…</div>';
   try { await loadPrice(); } catch(e){ $('#qeBody').innerHTML = `<div class="card err">${esc(e.message)}</div>`; return; }
@@ -4639,7 +4804,7 @@ async function openQuote(opts){
   renderQuoteEd();
 }
 function loadQuoteInto(q){
-  Object.assign(qt, { id: q.id, chan: q.channel || qt.chan, mode: q.mode || qt.mode, validity: +q.validity || 30, ref: q.ref || '', notes: q.notes || '', saved: q,
+  Object.assign(qt, { id: q.id, chan: q.channel || qt.chan, mode: q.mode === 'chat' ? 'opening' : q.mode || qt.mode, terms: q.terms || {}, validity: +q.validity || 30, ref: q.ref || '', notes: q.notes || '', saved: q,
     lines: q.lines.map(l => ({ code: l.code, qty: l.qty, price: l.unit })) });
 }
 function qCompute(){
@@ -4699,6 +4864,11 @@ function renderQuoteEd(){
       <div style="margin-top:8px">Approval: <span class="appr ${worst}">${esc(appr[worst])}</span></div>
       ${gm != null ? `<div class="gmbar"><div>Blended gross margin <b>${gm.toFixed(1)}%</b> · goal ${goal}%</div><div class="bar"><i style="width:${Math.max(0, Math.min(100, gm / 40 * 100))}%;background:${gm >= goal ? '#3A8323' : gm >= goal - 5 ? '#e0a000' : '#c62828'}"></i><u style="left:${goal / 40 * 100}%"></u></div></div>` : ''}
       ${!adm && isMgr() && crypto.subtle ? `<details style="margin-top:8px"><summary class="hint">🔓 Show margins (Price Calculator admin password)</summary><div class="row"><input type="password" id="qePw" placeholder="Password" autocomplete="off"><button class="btn sec sm" id="qeUnlock" type="button">Unlock</button></div><div class="hint">Checked on this phone only — the password is never sent or saved.</div></details>` : ''}
+      <details style="margin-top:10px"><summary class="hint">Letter &amp; terms on the quotation (Dynamics format)</summary>
+        <div class="row"><div><label>Salutation</label><select id="qeSal">${['', 'Mr.', 'Ms.', 'Dr.'].map(x => `<option ${x === (qt.terms.salutation || '') ? 'selected' : ''} value="${x}">${x || '— none —'}</option>`).join('')}</select></div><div><label>Packing &amp; forwarding</label><input id="qePack" value="${esc(qt.terms.packing || 'Nil')}"></div></div>
+        <label>Delivery time</label><input id="qeDel" value="${esc(qt.terms.delivery || 'Approximately 6 - 8 weeks from receipt of payment')}">
+        <label>Delivery terms</label><input id="qeInc" value="${esc(qt.terms.incoterm || 'EXW- Freight to pay by customer.')}">
+        <label>Payment terms</label><input id="qePay" value="${esc(qt.terms.payment || '100 % pre-payment (positive credit assessment for the first order assumed, otherwise prepayment)')}"></details>
       <label>Note on the quotation <span class="hint">(optional, customer sees it)</span></label><textarea id="qeNotes" rows="2" placeholder="e.g. Delivery 4–6 weeks from order">${esc(qt.notes)}</textarea>
       <button class="btn" id="qeSave" type="button" style="margin-top:10px">💾 ${q ? 'Save changes' : 'Save quote'} &amp; make PDF</button>
       <div id="qeAfter">${q ? quoteAfterHtml(q) : ''}</div>
@@ -4737,6 +4907,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'qeValid') qt.validity = +e.target.value || 30;
   if (e.target.id === 'qeRef') qt.ref = e.target.value;
   if (e.target.id === 'qeNotes') qt.notes = e.target.value;
+  if (/^qe(Sal|Del|Inc|Pay|Pack)$/.test(e.target.id)) qeTerms();
   if (e.target.id === 'qeLead') { const m = e.target.value.match(/·\s*([\w-]+)$/); const l = m && (crm.leads || []).find(x => x.id === m[1]); if (l) { qt.lead = l; qt.chan = chanFor(l); renderQuoteEd(); } }
   if (e.target.dataset.qmiss != null && e.target.value) { const i = +e.target.dataset.qmiss, l = qt.lines[i]; l.code = l.code.replace(/-$/, '') + (/-/.test(l.code) ? '' : '-') + e.target.value; l.price = null; renderQuoteEd(); }
 });
@@ -4759,7 +4930,9 @@ document.addEventListener('click', async e => {
     try {
       const d = await api('quoteSave', { id: qt.id, leadId: qt.lead ? qt.lead.id : '', company: qt.lead ? qt.lead.company : '', contact: qt.lead ? qt.lead.name : '', channel: qt.chan, mode: qt.mode,
         validity: qt.validity, ref: qt.ref, notes: qt.notes, gst: pd.S ? pd.S.gst : pd.F.gst, priceList: pd.ver, gm: pd.S && sub ? (sub - cost) / sub * 100 : '',
-        lines: rows.map(r => ({ code: r.d.canonical || r.d.code, desc: r.d.desc, qty: r.l.qty, unit: Math.round(r.unit * 100) / 100, list: r.d.list, level: r.ev.level, slab: r.pr.slab, warn: (r.d.missing || []).length ? 'incomplete code' : '' })) }, { timeout: 90000 });
+        terms: qeTerms(),
+        lines: rows.map(r => ({ code: r.d.canonical || r.d.code, desc: r.d.desc, qty: r.l.qty, unit: Math.round(r.unit * 100) / 100, list: r.d.list, level: r.ev.level, slab: r.pr.slab, warn: (r.d.missing || []).length ? 'incomplete code' : '',
+          spec: (r.d.lines || []).filter(x => x.type === 'opt' && x.desc).map(x => x.group + ': ' + x.desc).slice(0, 14), ds: dsFor(r.d) })) }, { timeout: 90000 });
       qt.saved = d.quote; qt.id = d.quote.id; qt.list = [d.quote].concat(qt.list.filter(x => x.id !== d.quote.id));
       toast(d.quote.status === 'Needs approval' ? '💰 Saved — sent for approval' : '✓ Quote ' + d.quote.id + ' saved' + (d.pdfError ? ' (PDF: ' + d.pdfError + ')' : '')); renderQuoteEd();
     } catch(err){ toast(err.message, 5000); t.disabled = false; t.textContent = '💾 Save quote & make PDF'; }
@@ -4793,6 +4966,10 @@ async function openQuotesList(){
 }
 document.addEventListener('click', e => { const q = e.target.closest('#qlBody [data-qopen]'); if (!q) return; $('#quoteListPanel').classList.remove('show'); history.replaceState({ p: 'quote' }, ''); openQuote({ id: q.dataset.qopen }); });
 
+function qeTerms(){ const g = id => ($(id) || {}).value; if (!$('#qeSal')) return qt.terms || {};
+  qt.terms = { salutation: g('#qeSal') || '', delivery: g('#qeDel') || '', incoterm: g('#qeInc') || '', payment: g('#qePay') || '', packing: g('#qePack') || '' }; return qt.terms; }
+function dsFor(d){ const m = d.product && d.product.code; if (!m) return null; const c = (typeof catalogue !== 'undefined' ? catalogue : []).find(x => x.m === m);
+  const src = String(d.source || '').match(/epluse\.com\/\S+?\.pdf/); return { model: m, url: c && c.s ? c.s : src ? 'https://www.' + src[0] : '' }; }
 // ---------- Dynamics hand-over (one tap) ----------
 async function dynHandover(force){
   if (!force && cur.dynStatus === 'Exported' && !confirm('Already handed over on ' + String(cur.dynExportedAt).slice(0, 10) + '. Hand over again?')) return;
@@ -4951,11 +5128,280 @@ function focusHtml(){
   return `<div class="card"><h2>🎯 Do these first <span class="hint" style="margin-left:auto">next best actions</span></h2>${ls.map(l => `<div class="item" data-tklead="${esc(l.id)}" style="cursor:pointer"><div class="w"><b>${esc(l.nextAction)}</b><br><span class="hint">${esc(l.company || l.name)} · ${esc(l.nextActionWhy || '')}${tk.team ? ' · ' + esc(l.owner || '') : ''}</span></div><span class="score">${esc(l.score || '')}</span></div>`).join('')}</div>`;
 }
 
+
+// ================= v19: price check · access profiles · capture source · WhatsApp media · expenses (Zoho) · app shell =================
+const perm = k => { const p = me().perms; return p ? !!p[k] : isMgr(); };
+const VIEW_TITLE = { dash: 'Home', new: 'Capture lead', crm: 'Leads', tasks: 'Tasks', leads: 'On this phone', find: 'Nearby', out: 'Outreach', settings: 'Settings' };
+
+// ---------- 🏷 Price check (same engine as quotes, nothing saved) ----------
+const pc = { code: '', qty: 1, chan: 'direct' };
+async function openPriceCheck(){
+  v18Panel('pricePanel', '🏷 Price check', 'pcBody'); $('#pricePanel').classList.add('show');
+  $('#pcBody').innerHTML = '<div class="hint">Loading the price list…</div>';
+  try { await loadPrice(); } catch(e){ $('#pcBody').innerHTML = `<div class="card err">${esc(e.message)}</div>`; return; }
+  if (!pd.E) { $('#pcBody').innerHTML = `<div class="card"><h2>Price list not set up yet</h2><p>${isAdm() ? 'Open any lead ▸ 💰 Quote and upload the Price Calculator file once.' : 'Ask your Admin to upload the price list.'}</p></div>`; return; }
+  const chans = pd.S ? pd.S.channels : pd.F.ch;
+  $('#pcBody').innerHTML = `<div class="card">
+      <label style="margin-top:0">Part code or model</label><input id="pcCode" placeholder="e.g. EE160-M1T2A6 or AVS701" autocomplete="off" spellcheck="false" value="${esc(pc.code)}">
+      <div id="pcSug"></div>
+      <div class="row"><div><label>Quantity</label><input id="pcQty" type="number" min="1" value="${pc.qty}"></div>
+        <div><label>Customer type</label><select id="pcChan">${chans.map(c => `<option value="${c.id}" ${c.id === pc.chan ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div></div>
+      <p class="hint">Price list ${esc(pd.meta.version)} — the same prices and approval rules as quotes. Nothing is saved.</p></div><div id="pcOut"></div>`;
+  pcRender();
+}
+function pcRender(){
+  const out = $('#pcOut'); if (!out) return; const code = pc.code.trim();
+  if (!code) { out.innerHTML = ''; return; }
+  const d = pd.E.decode(code);
+  if (!d.ok) { out.innerHTML = `<div class="card"><p class="err">${esc(d.error)}</p>${(d.suggestions || []).length ? '<p class="hint">Did you mean: ' + d.suggestions.slice(0, 5).map(s => `<a href="#" data-pcset="${esc(s.code)}">${esc(s.code)}</a>`).join(', ') + '</p>' : ''}</div>`; return; }
+  const pr = pd.S ? pd.E.price(d, pc.qty, pc.chan, pd.S) : pd.E.pricePublic(d, pc.qty, pc.chan, pd.F);
+  if (!pr) { out.innerHTML = '<div class="card err">Not priced for this channel</div>'; return; }
+  const B = pr.bands, gm = v => pd.S ? ` <span class="hint">GM ${((v - pr.L.total) / v * 100).toFixed(1)}%</span>` : '';
+  const spec = (d.lines || []).filter(x => x.type === 'opt');
+  out.innerHTML = `<div class="card"><div class="code" style="font-family:monospace;font-weight:700;word-break:break-all">${esc(d.canonical || d.code)}</div><div class="hint">${esc(d.desc)}</div>
+      <div class="pcbands"><div><span>Quote price</span><b>${INRf(B.opening.price)}</b>${gm(B.opening.price)}</div><div><span>Target</span><b>${INRf(B.target.price)}</b>${gm(B.target.price)}</div><div class="walk"><span>Walk-away</span><b>${INRf(B.floor.price)}</b>${gm(B.floor.price)}</div></div>
+      <div class="hint">per piece, ex-GST · quantity slab ${esc(pr.slab)} · total at quote price ${INRf(B.opening.price * pc.qty)}</div>
+      ${pr.nudge ? `<div class="kv">💡 At ${pr.nudge.qty} pcs the target drops to <b>${INRf(pr.nudge.target2)}</b> each</div>` : ''}
+      ${(d.missing || []).length ? `<div class="qmiss"><b>Code not complete</b> — priced at the cheapest option for: ${d.missing.map(m => esc(m.group)).join(', ')}</div>` : ''}
+      ${(d.errors || []).map(x => `<div class="err sm">⛔ ${esc(x)}</div>`).join('')}
+      ${spec.length ? `<details style="margin-top:8px"><summary class="hint">What this code means (${spec.length} options)</summary>${spec.map(x => `<div class="kv">${esc(x.group)}: <b>${esc(x.desc)}</b></div>`).join('')}</details>` : ''}
+      ${(d.stockAlts || []).length ? `<div class="kv" style="margin-top:6px">📦 Stock version: ${d.stockAlts.slice(0, 2).map(s => `<a href="#" data-pcset="${esc(s.code)}">${esc(s.code)}</a>`).join(', ')}</div>` : ''}
+      <p class="hint" style="margin-bottom:0">Up to the target price you decide yourself; between target and walk-away needs a manager; below walk-away the director.</p></div>`;
+}
+document.addEventListener('input', e => {
+  if (!e.target.closest('#pcBody')) return;
+  if (e.target.id === 'pcCode') { pc.code = e.target.value; const v = pc.code.trim(), s = v.length >= 2 ? pd.E.suggest(v, 6).filter(x => PE.norm(x.code) !== PE.norm(v)) : [];
+    $('#pcSug').innerHTML = s.map(x => `<div class="sug" data-pcset="${esc(x.code)}"><b>${esc(x.code)}</b> <span class="hint">${esc(x.desc)}</span></div>`).join(''); clearTimeout(pc._t); pc._t = setTimeout(pcRender, 350); }
+  if (e.target.id === 'pcQty') { pc.qty = Math.max(1, +e.target.value || 1); pcRender(); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'pcChan') { pc.chan = e.target.value; pcRender(); } });
+document.addEventListener('click', e => { const s = e.target.closest('#pcBody [data-pcset]'); if (!s) return; e.preventDefault(); pc.code = s.dataset.pcset; $('#pcCode').value = pc.code; $('#pcSug').innerHTML = ''; pcRender(); });
+
+// ---------- Capture: lead source at the top (Expo by default during an expo you attend) ----------
+var cap = { src: '', ev: '', touched: false };
+function expoNow(){
+  const t = new Date().toISOString().slice(0, 10), mine = n => !(n.team || []).length || n.team.some(x => x.toLowerCase() === String(me().name || '').toLowerCase());
+  const evs = (evCache.events || []).filter(e => e.start && e.end && e.start <= t && t <= e.end);
+  return evs.filter(mine).concat(evs.filter(e => !mine(e)))[0] || null;
+}
+function capDefault(){
+  const x = expoNow();
+  if (x) { cap.src = 'Expo'; cap.ev = x.name; }
+  else { cap.src = readJSON('expo_capsrc', '') || (settings.event && !(evCache.events || []).some(e => e.name === settings.event && e.end && e.end < new Date().toISOString().slice(0, 10)) ? 'Expo' : 'Field visit'); cap.ev = settings.event || ''; }
+  capRender();
+}
+function capRender(){
+  const box = $('#capSrc'); if (!box) return;
+  const srcs = (out.who && out.who.sources) || ['Expo', 'Field visit', 'Phone call', 'WhatsApp', 'Email', 'Website', 'Reference', 'Walk-in / office', 'Existing customer', 'Other'];
+  const evs = [...new Set((evCache.events || []).map(e => e.name).concat(settings.event ? [settings.event] : []))].filter(n => n && !/IndiaMART|Portals|Customer page|WhatsApp|Field visits|Phone calls/.test(n));
+  box.innerHTML = `<div class="capsrc-h"><b>Lead source</b>${cap.src === 'Expo' && expoNow() && expoNow().name === cap.ev ? '<span class="hint">· expo running today</span>' : ''}</div>
+    <div class="chips capsrc">${srcs.map(s => `<button type="button" class="chip ${s === cap.src ? 'sel' : ''}" data-capsrc="${esc(s)}">${{ Expo: '🏁', 'Field visit': '🚗', 'Phone call': '📞', WhatsApp: '💬', Email: '✉', Website: '🌐', Reference: '🤝', 'Walk-in / office': '🏢', 'Existing customer': '⭐', Other: '•' }[s] || ''} ${esc(s)}</button>`).join('')}</div>
+    ${cap.src === 'Expo' ? `<select id="capEv" style="margin-top:8px">${evs.map(n => `<option ${n === cap.ev ? 'selected' : ''}>${esc(n)}</option>`).join('') || '<option value="">— add the event in Settings —</option>'}</select>` : ''}`;
+  renderHeader && renderHeader();
+}
+document.addEventListener('click', e => { const c = e.target.closest('[data-capsrc]'); if (!c) return; cap.touched = true; cap.src = c.dataset.capsrc; if (cap.src !== 'Expo') writeJSON('expo_capsrc', cap.src); else if (!cap.ev) cap.ev = (expoNow() || {}).name || settings.event || ''; capRender(); });
+document.addEventListener('change', e => { if (e.target.id === 'capEv') { cap.ev = e.target.value; capRender(); } });
+function capApply(rec){
+  if (editingId) return rec;
+  const lists = (out.who && out.who.sourceLists) || {};
+  if (cap.src === 'Expo') { rec.event = cap.ev || settings.event || ''; }
+  else if (cap.src) { rec.event = lists[cap.src] || cap.src; rec.source = cap.src + (rec.source && rec.source !== 'Manual' ? ' · ' + rec.source.toLowerCase() : ''); }
+  return rec;
+}
+
+// ---------- WhatsApp export WITH media ----------
+async function unzipAll(blob){                                        // iPhone .zip: _chat.txt + photos / voice notes / PDFs
+  const buf = new Uint8Array(await blob.arrayBuffer()), dv = new DataView(buf.buffer);
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('This is not a WhatsApp chat export');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true), dec = new TextDecoder(), out = { text: '', files: [] };
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = dec.decode(buf.subarray(p + 46, p + 46 + nl)); p += 46 + nl + el + cl;
+    if (/__MACOSX|\/$/.test(name)) continue;
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = buf.subarray(start, start + csize);
+    const raw = method === 0 ? new Blob([data]) : method === 8 && window.DecompressionStream ? await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : null;
+    if (!raw) continue;
+    const base = name.split('/').pop();
+    if (/\.txt$/i.test(base) && !out.text) out.text = await raw.text();
+    else out.files.push(new File([raw], base, { type: mimeOf(base) }));
+  }
+  if (!out.text) throw new Error('No chat text found in this zip');
+  return out;
+}
+const mimeOf = n => ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', opus: 'audio/ogg', ogg: 'audio/ogg', m4a: 'audio/mp4', mp3: 'audio/mpeg', aac: 'audio/aac', pdf: 'application/pdf', mp4: 'video/mp4', vcf: 'text/vcard' })[String(n).split('.').pop().toLowerCase()] || 'application/octet-stream';
+const MEDIA_RE = /([\w\-. ()]+\.(?:jpe?g|png|webp|opus|ogg|m4a|mp3|aac|pdf|mp4|3gp|docx?|xlsx?|vcf))/i;
+async function shrinkImage(file){
+  try { const bmp = await createImageBitmap(file), s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', .82)); } catch(e){ return file; }
+}
+async function chUploadMedia(P, leadId){
+  const files = ch.media || []; if (!files.length) return 0;
+  let since = '';
+  if (leadId) { try { const d = await api('waChatGet', { leadId }); const ms = d.messages || []; since = ms.length ? ms[ms.length - 1].time : ''; } catch(e){} }
+  const todo = P.messages.filter(m => !m.media && m.time > since).map(m => { const mm = String(m.text).match(MEDIA_RE); const f = mm && files.find(x => x.name === mm[1].trim() || mm[1].indexOf(x.name) >= 0); return f ? { m, f } : null; }).filter(Boolean).slice(-40);
+  let n = 0;
+  for (const { m, f } of todo) {
+    $('#chOut').textContent = `Uploading media ${n + 1} of ${todo.length}…`;
+    try {
+      const isImg = /^image\//.test(f.type), blob = isImg ? await shrinkImage(f) : f;
+      if (blob.size > 8.5 * 1024 * 1024) { m.text += ' (file too large — not uploaded)'; continue; }
+      const d = await api('waMedia', { name: f.name, mime: isImg ? 'image/jpeg' : f.type || mimeOf(f.name), data: await blobToB64(blob) }, { timeout: 120000 });
+      m.media = { name: d.name, fileId: d.fileId, url: d.url, mime: d.mime }; n++;
+    } catch(e){ m.text += ' (upload failed)'; }
+  }
+  return n;
+}
+function mediaHtml(m){ if (!m || !m.url) return ''; const ic = /^image/.test(m.mime) ? '🖼' : /^audio/.test(m.mime) ? '🎤' : /pdf/.test(m.mime) ? '📄' : '📎';
+  return `<a href="${esc(m.url)}" target="_blank" rel="noopener" class="wamedia">${ic} ${esc(m.name)}</a>`; }
+
+// ---------- 🧾 Expenses ----------
+const xp = { list: [], reports: [], cats: [], zoho: {}, photos: [], audio: null, sel: new Set(), team: false, tab: 'mine' };
+async function openExpenses(opts){
+  v18Panel('expPanel', '🧾 Expenses', 'xpBody'); $('#expPanel').classList.add('show');
+  if (opts && opts.photos) { xp.photos = opts.photos; }
+  $('#xpBody').innerHTML = '<div class="hint">Loading…</div>';
+  await xpLoad(); xpRender();
+}
+async function xpLoad(){ try { const d = await api('expList', { team: xp.team }); Object.assign(xp, { list: d.expenses, reports: d.reports, cats: d.categories, zoho: d.zoho, grade: d.grade }); } catch(e){ toast(e.message); } }
+function xpRender(){
+  const mine = xp.list.filter(e => e.username === me().username), drafts = mine.filter(e => e.status === 'Draft');
+  const tot = a => a.reduce((s, e) => s + (+e.amount || 0), 0);
+  $('#xpBody').innerHTML = `
+    <div class="card xpadd"><h2>＋ Add an expense</h2>
+      <div class="xpbtns"><label class="xpb">📷<b>Bill photo</b><input type="file" id="xpCam" accept="image/*" capture="environment" hidden></label>
+        <label class="xpb">🖼<b>From gallery</b><input type="file" id="xpGal" accept="image/*,application/pdf" multiple hidden></label>
+        <button class="xpb" type="button" id="xpVoice">🎤<b>Voice note</b></button></div>
+      ${xp.photos.length ? `<div class="xpthumbs">${xp.photos.map((p, i) => `<span>${/pdf/.test(p.type) ? '📄' : `<img src="${URL.createObjectURL(p)}" alt="">`}<button type="button" data-xprm="${i}">✕</button></span>`).join('')}</div>` : ''}
+      ${xp.audio ? `<div class="kv">🎤 Voice note recorded (${Math.round(xp.audio.size / 1024)} KB) <button class="linkbtn" type="button" id="xpVoiceRm">remove</button></div>` : ''}
+      <textarea id="xpText" rows="2" placeholder="Or type it: “Lunch with Zenlife team 850”, “42 km by car to Bhiwandi customer”…"></textarea>
+      <button class="btn" id="xpGo" type="button" ${xp.photos.length || xp.audio ? '' : ''}>🤖 Read bills &amp; add</button>
+      <div class="btns" style="margin-top:8px"><button class="btn sec sm" type="button" data-xpq="local">＋ Daily allowance (local)</button><button class="btn sec sm" type="button" data-xpq="out">＋ Daily allowance (outstation)</button><button class="btn sec sm" type="button" data-xpq="km">＋ Mileage (km)</button></div>
+      <p class="hint">AI reads date, amount, merchant and picks the category; the company policy (${esc(xp.grade || '')} grade) is checked automatically.</p></div>
+    ${perm('teamExpenses') ? `<div class="seg"><button type="button" class="${xp.team ? '' : 'on'}" data-xpteam="0">My expenses</button><button type="button" class="${xp.team ? 'on' : ''}" data-xpteam="1">Team</button></div>` : ''}
+    ${xp.team ? xpTeamHtml() : `
+    <div class="card"><h2>Not in a report yet <span class="hint" style="margin-left:auto">${drafts.length} · ${INRf(tot(drafts))}</span></h2>
+      ${drafts.map(xpRow).join('') || '<p class="hint">No open expenses.</p>'}
+      ${drafts.length ? `<label>Report name</label><input id="xpTitle" value="Expense ${new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' })}"><button class="btn" id="xpMake" type="button" style="margin-top:8px">📑 Make report from ticked expenses</button>` : ''}</div>
+    <div class="card"><h2>My reports</h2>
+      ${!xp.zoho.configured ? '<p class="hint">Zoho Expense is not linked yet — your Admin adds the Zoho keys (see the v19 guide). Reports stay here until then.</p>' : !xp.zoho.connected ? '<p>Connect your own Zoho Expense login once — then reports go into Zoho as drafts with the bill photos.</p><button class="btn sec" id="xpZoho" type="button">🔗 Connect Zoho Expense</button>' : '<p class="hint">✓ Zoho Expense connected.</p>'}
+      ${xp.reports.filter(r => r.username === me().username).map(r => `<div class="xprep"><div class="w"><b>${esc(r.title)}</b><br><span class="hint">${esc(r.from)} → ${esc(r.to)} · ${r.count} expenses · <b>${esc(r.status)}</b>${r.note ? '<br><span class="err">' + esc(r.note) + '</span>' : ''}</span></div><b>${INRf(+r.total)}</b>
+        ${!r.zohoId && xp.zoho.connected ? `<button class="btn sm" type="button" data-xpzoho="${esc(r.id)}">Send to Zoho</button>` : r.zohoId ? '<span class="badge">in Zoho</span>' : ''}</div>`).join('') || '<p class="hint">No reports yet.</p>'}</div>`}`;
+}
+function xpRow(e){
+  return `<div class="xprow ${e.policy ? 'flag' : ''}"><input type="checkbox" data-xpsel="${esc(e.id)}" ${xp.sel.has(e.id) || !xp.sel.size ? 'checked' : ''}>
+    <div class="w" data-xped="${esc(e.id)}"><b>${esc(e.category)}</b> <span class="hint">${esc(e.date)}${e.merchant ? ' · ' + esc(e.merchant) : ''}</span><br><span class="hint">${esc(e.desc)}${e.customer ? ' · ' + esc(e.customer) : ''}</span>
+      ${e.policy ? `<div class="xppol">⚠ ${esc(e.policy)}</div>` : ''}</div>
+    <div class="xpamt"><b>${INRf(e.amount)}</b>${e.receipt ? `<a href="${esc(e.receipt)}" target="_blank" rel="noopener" class="hint">bill ↗</a>` : ''}</div></div>`;
+}
+function xpTeamHtml(){
+  const by = {}; xp.list.forEach(e => (by[e.name] = by[e.name] || []).push(e));
+  return Object.keys(by).map(n => `<div class="card"><h2>${esc(n)} <span class="hint" style="margin-left:auto">${by[n].length} · ${INRf(by[n].reduce((s, e) => s + e.amount, 0))}</span></h2>${by[n].slice(0, 30).map(e => `<div class="xprow ${e.policy ? 'flag' : ''}"><div class="w"><b>${esc(e.category)}</b> <span class="hint">${esc(e.date)} · ${esc(e.status)}</span><br><span class="hint">${esc(e.desc)}</span>${e.policy ? `<div class="xppol">⚠ ${esc(e.policy)}</div>` : ''}</div><div class="xpamt"><b>${INRf(e.amount)}</b>${e.receipt ? `<a href="${esc(e.receipt)}" target="_blank" rel="noopener" class="hint">bill ↗</a>` : ''}</div></div>`).join('')}</div>`).join('') || '<div class="card hint">No team expenses.</div>';
+}
+function xpEdit(e){
+  const box = document.createElement('div'); box.className = 'card'; box.id = 'xpEd';
+  box.innerHTML = `<h2>✏ Expense</h2><div class="row"><div><label>Date</label><input type="date" id="xeDate" value="${esc(e.date)}"></div><div><label>Amount ₹</label><input type="number" id="xeAmt" value="${e.amount}"></div></div>
+    <label>Category</label><select id="xeCat">${xp.cats.map(c => `<option ${c === e.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <div class="row"><div><label>Merchant</label><input id="xeMer" value="${esc(e.merchant)}"></div><div><label>City</label><input id="xeCity" value="${esc(e.city)}"></div></div>
+    <label>Purpose / description</label><input id="xeDesc" value="${esc(e.desc)}">
+    <div class="row"><div><label>Customer</label><input id="xeCust" value="${esc(e.customer)}"></div><div><label>Travel</label><select id="xeTr">${['Local', 'Outstation', 'International'].map(t => `<option ${t === e.travel ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <label>Guests (business entertainment: name, organisation, purpose)</label><input id="xeGuests" value="${esc(e.guests)}">
+    <div class="btns" style="margin-top:10px"><button class="btn" type="button" data-xesave="${esc(e.id)}">Save</button><button class="btn sec" type="button" data-xecancel="1">Cancel</button><button class="btn danger" type="button" data-xedel="${esc(e.id)}">Delete</button></div>`;
+  const old = $('#xpEd'); if (old) old.remove(); $('#xpBody').prepend(box); box.scrollIntoView({ behavior: 'smooth' });
+}
+document.addEventListener('change', async e => {
+  if (!e.target.closest('#xpBody')) return;
+  if (e.target.id === 'xpCam' || e.target.id === 'xpGal') { xp.photos = xp.photos.concat([...e.target.files]).slice(0, 6); xpRender(); }
+  if (e.target.dataset.xpsel) { if (!xp.sel.size) $$('[data-xpsel]').forEach(c => xp.sel.add(c.dataset.xpsel)); e.target.checked ? xp.sel.add(e.target.dataset.xpsel) : xp.sel.delete(e.target.dataset.xpsel); }
+});
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#xpBody')) return;
+  const t = e.target, B = s => t.closest(s);
+  if (B('[data-xprm]')) { xp.photos.splice(+B('[data-xprm]').dataset.xprm, 1); xpRender(); return; }
+  if (t.id === 'xpVoice' || B('#xpVoice')) { try { xp.audio = await recordVoice(); xpRender(); } catch(err){ if (err.message !== 'cancelled') toast(err.message); } return; }
+  if (t.id === 'xpVoiceRm') { xp.audio = null; xpRender(); return; }
+  if (B('[data-xpteam]')) { xp.team = B('[data-xpteam]').dataset.xpteam === '1'; await xpLoad(); xpRender(); return; }
+  if (t.id === 'xpGo') {
+    const text = $('#xpText').value.trim(); if (!xp.photos.length && !xp.audio && !text) return toast('Take a bill photo, record a voice note or type it');
+    t.disabled = true; t.textContent = '🤖 Reading…';
+    try {
+      const photos = []; for (const f of xp.photos) { const isPdf = /pdf/.test(f.type), b = isPdf ? f : await shrinkImage(f); photos.push({ data: await blobToB64(b), mime: isPdf ? 'application/pdf' : 'image/jpeg' }); }
+      const d = await api('expCapture', { photos, text, audio: xp.audio ? await blobToB64(xp.audio) : '', mime: 'audio/wav' }, { timeout: 150000 });
+      xp.photos = []; xp.audio = null; toast('✓ ' + d.expenses.length + ' expense' + (d.expenses.length > 1 ? 's' : '') + ' added' + (d.expenses.some(x => x.policy) ? ' — check the ⚠ notes' : ''), 4000);
+      await xpLoad(); xpRender();
+    } catch(err){ toast(err.message, 5000); t.disabled = false; t.textContent = '🤖 Read bills & add'; }
+    return;
+  }
+  const q = B('[data-xpq]'); if (q) {
+    const k = q.dataset.xpq, date = prompt('Date (YYYY-MM-DD)', new Date().toISOString().slice(0, 10)); if (!date) return;
+    let body = { date };
+    if (k === 'km') { const km = prompt('How many km (both ways)?'); if (!km) return; const v = confirm('Car? (OK = 4-wheeler, Cancel = 2-wheeler)') ? '4-wheeler' : '2-wheeler'; body = Object.assign(body, { mileage: 1, km, vehicle: v, desc: prompt('Purpose (customer / place)?') || 'Customer visit' }); }
+    else { const p = prompt('Customer visit — which customer / place?' + (k === 'out' ? ' (not for exhibitions or monthly meetings)' : '')); if (p === null) return; body = Object.assign(body, { allowance: k, desc: p || 'Customer visit' }); }
+    try { await api('expSave', body); await xpLoad(); xpRender(); toast('✓ Added'); } catch(err){ toast(err.message); }
+    return;
+  }
+  const ed = B('[data-xped]'); if (ed) { const x = xp.list.find(y => y.id === ed.dataset.xped); if (x && x.status === 'Draft') xpEdit(x); return; }
+  if (B('[data-xecancel]')) { $('#xpEd').remove(); return; }
+  const sv = B('[data-xesave]'); if (sv) { try { await api('expSave', { id: sv.dataset.xesave, date: $('#xeDate').value, amount: $('#xeAmt').value, category: $('#xeCat').value, merchant: $('#xeMer').value, city: $('#xeCity').value, desc: $('#xeDesc').value, customer: $('#xeCust').value, travel: $('#xeTr').value, guests: $('#xeGuests').value }); await xpLoad(); xpRender(); toast('✓ Saved'); } catch(err){ toast(err.message); } return; }
+  const dl = B('[data-xedel]'); if (dl) { if (!confirm('Delete this expense?')) return; try { await api('expSave', { id: dl.dataset.xedel, delete: true }); await xpLoad(); xpRender(); } catch(err){ toast(err.message); } return; }
+  if (t.id === 'xpMake') { const ids = $$('[data-xpsel]').filter(c => c.checked).map(c => c.dataset.xpsel); if (!ids.length) return toast('Tick the expenses for the report');
+    try { const d = await api('expReport', { ids, title: $('#xpTitle').value }); xp.sel.clear(); toast('✓ Report ' + INRf(+d.report.total)); await xpLoad(); xpRender(); } catch(err){ toast(err.message); } return; }
+  if (t.id === 'xpZoho') { try { const d = await api('zohoConnect'); window.open(d.url, '_blank'); toast('Sign in to Zoho in the new tab, then come back and tap ⟳', 6000); } catch(err){ toast(err.message, 6000); } return; }
+  const zz = B('[data-xpzoho]'); if (zz) { zz.disabled = true; zz.textContent = 'Sending…';
+    try { const d = await api('expToZoho', { id: zz.dataset.xpzoho }, { timeout: 280000 }); toast(d.errors && d.errors.length ? '⚠ In Zoho, but: ' + d.errors[0] : '✓ In Zoho Expense as a draft — review and submit it there', 6000); await xpLoad(); xpRender(); }
+    catch(err){ toast(err.message, 6000); zz.disabled = false; zz.textContent = 'Send to Zoho'; } }
+});
+
+// ---------- 👥 Users & access (Admin) ----------
+let profCache = null;
+async function loadProfiles(){
+  if (!isAdm()) return; const box = $('#apCard'); if (!box) return;
+  try { const d = await api('profiles'); profCache = d; renderProfiles(); fillUserProfileSelect(); } catch(e){ box.querySelector('#apBody').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function renderProfiles(){
+  const d = profCache, body = $('#apBody'); if (!d || !body) return;
+  body.innerHTML = `<div style="overflow:auto"><table class="aptable"><tr><th>Profile</th><th>Base role</th><th>Leads visible</th>${d.perms.map(p => `<th title="${esc(p[1])}">${esc(p[1])}</th>`).join('')}<th></th></tr>
+    ${d.profiles.map((p, i) => `<tr data-api="${i}"><td><input data-apk="name" value="${esc(p.name)}"></td>
+      <td><select data-apk="base">${['Admin', 'Manager', 'Sales'].map(r => `<option ${r === p.base ? 'selected' : ''}>${r}</option>`).join('')}</select></td>
+      <td><select data-apk="scope">${['Own', 'Team', 'All'].map(r => `<option ${r === p.scope ? 'selected' : ''}>${r}</option>`).join('')}</select></td>
+      ${d.perms.map(([k]) => `<td class="c"><input type="checkbox" data-apperm="${k}" ${p.perms[k] ? 'checked' : ''} ${p.base === 'Admin' ? 'disabled' : ''}></td>`).join('')}
+      <td><button class="linkbtn" type="button" data-apdel="${i}">✕</button></td></tr>`).join('')}</table></div>
+    <div class="btns" style="margin-top:8px"><button class="btn sec sm" type="button" id="apAdd">＋ Profile</button><button class="btn sm" type="button" id="apSave">Save access profiles</button></div>
+    <p class="hint"><b>Own</b> = leads they own or captured · <b>Team</b> = theirs + everyone who reports to them (set “Reports to” on each user) + unassigned leads · <b>All</b> = every lead. Base role decides the big menus (Manager = outreach &amp; events tools); the ticks fine-tune.</p>`;
+}
+function readProfiles(){
+  return $$('#apBody tr[data-api]').map(tr => ({ name: tr.querySelector('[data-apk=name]').value.trim(), base: tr.querySelector('[data-apk=base]').value, scope: tr.querySelector('[data-apk=scope]').value,
+    perms: Object.fromEntries([...tr.querySelectorAll('[data-apperm]')].map(c => [c.dataset.apperm, c.checked])) })).filter(p => p.name);
+}
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#apBody')) return;
+  if (e.target.id === 'apAdd') { profCache.profiles = readProfiles().concat([{ name: 'New profile', base: 'Sales', scope: 'Own', perms: {} }]); renderProfiles(); }
+  if (e.target.dataset.apdel != null) { const ps = readProfiles(); ps.splice(+e.target.dataset.apdel, 1); profCache.profiles = ps; renderProfiles(); }
+  if (e.target.id === 'apSave') { try { profCache = await api('saveProfiles', { profiles: readProfiles() }); renderProfiles(); fillUserProfileSelect(); usersCache = profCache.users; renderUsers(); toast('✓ Access profiles saved — applies at once'); } catch(err){ toast(err.message, 5000); } }
+});
+function fillUserProfileSelect(){
+  const s = $('#uProf'), r = $('#uRep'); if (!s || !profCache) return;
+  const cur = s.value; s.innerHTML = profCache.profiles.map(p => `<option value="${esc(p.name)}">${esc(p.name)} — ${esc(p.scope)} leads</option>`).join(''); if (cur) s.value = cur;
+  const rc = r.value; r.innerHTML = '<option value="">— nobody —</option>' + (usersCache || []).filter(u => u.active).map(u => `<option value="${esc(u.username)}">${esc(u.name)}</option>`).join(''); r.value = rc;
+}
+
+// ---------- app shell ----------
+function shellInit(){
+  const nm = $('#navMore'); if (nm && !nm._b) { nm._b = 1; nm.addEventListener('click', () => $('#hdrTools').click()); }
+  const setH = () => { const n = document.querySelector('nav'); if (n) document.documentElement.style.setProperty('--navH', n.offsetHeight + 'px'); };
+  setH(); window.addEventListener('resize', setH);
+  const ini = String(me().name || '?').split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
+  $('#hdrTools').textContent = ini || '☰';
+  $$('[data-perm]').forEach(el => el.hidden = !perm(el.dataset.perm));
+}
+
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================
 setTimeout(() => { const s = $('#splash'); if (s){ s.classList.add('hide'); setTimeout(() => s.remove(), 400); } }, 900);
 const isDesktop = () => matchMedia('(min-width:1000px)').matches;
-function fillDrawer(){ $('#drName').textContent = me().name || 'Not signed in'; $('#drRole').textContent = me().role ? me().role + ' · ' + (me().username || '') : ''; $('#drVer').textContent = 'Version ' + APP_VERSION;
-  $$('#toolsPanel [data-mgr]').forEach(b => b.hidden = !isMgr()); }
+function fillDrawer(){ $('#drName').textContent = me().name || 'Not signed in'; $('#drRole').textContent = me().role ? (me().profile || me().role) + ' · ' + (me().username || '') : ''; $('#drVer').textContent = 'Version ' + APP_VERSION;
+  $$('#toolsPanel [data-mgr]').forEach(b => b.hidden = !isMgr()); try { shellInit(); } catch {} }
 fillDrawer();
 function closeDrawer(){ $('#toolsPanel').classList.remove('show'); $('#drawerBg').classList.remove('show'); }
 $('#drawerBg').addEventListener('click', () => history.back());
@@ -4976,7 +5422,7 @@ function restorePanel(){
   else if (r.p === 'calls' && isMgr()) { openCalls(); history.pushState({ p: 'calls' }, ''); }
   else if (['import', 'dupes', 'portals'].includes(r.p) && isMgr()) { ({ import: openImport, dupes: openDupes, portals: openPortals })[r.p](); history.pushState({ p: r.p }, ''); }
   else if (r.p === 'gst') { $('#gstPanel').classList.add('show'); history.pushState({ p: 'gst' }, ''); }
-  else if (['quotes', 'cqr', 'expo', 'comp'].includes(r.p) || (r.p === 'reengage' && isMgr())) { ({ quotes: openQuotesList, cqr: openCustQR, expo: openExpo, comp: openComp, reengage: openReengage })[r.p](); history.pushState({ p: r.p }, ''); }
+  else if (['quotes', 'cqr', 'expo', 'comp', 'price', 'expenses'].includes(r.p) || (r.p === 'reengage' && isMgr())) { ({ quotes: openQuotesList, cqr: openCustQR, expo: openExpo, comp: openComp, reengage: openReengage, price: openPriceCheck, expenses: openExpenses })[r.p](); history.pushState({ p: r.p }, ''); }
 }
 async function openCalls(){
   $('#callsPanel').classList.add('show'); $('#callsBody').innerHTML = '<div class="hint">Loading…</div>';

@@ -1,5 +1,5 @@
 // Offline cache for the app. Bump VERSION whenever you change index.html.
-const VERSION = 'expo-lead-v18';
+const VERSION = 'expo-lead-v19';
 const SHELL = ['./', './index.html', './manifest.json', './icon-ee-192.png', './icon-ee-512.png', './logo-full.png', './logo-mark.png', './jsqr.js', './lame.min.js', './d.html', './config.js', './pricedesk.js'];
 
 self.addEventListener('install', e => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
       try {
         const fd = await e.request.formData(), c = await caches.open('lh-share');
         for (const k of await c.keys()) await c.delete(k);
-        const files = [...fd.values()].filter(v => v && typeof v === 'object' && 'size' in v).slice(0, 10);
+        const files = [...fd.values()].filter(v => v && typeof v === 'object' && 'size' in v).slice(0, 60);
         if (!files.length && fd.get('text')) files.push(new File([fd.get('text')], 'shared.txt', { type: 'text/plain' }));
         let i = 0;
         for (const f of files) await c.put('./__shared__/' + (i++), new Response(f, { headers: { 'Content-Type': f.type || 'application/octet-stream', 'X-Name': encodeURIComponent(f.name || 'shared'), 'X-Modified': String(f.lastModified || Date.now()) } }));
