@@ -449,6 +449,60 @@
     .panel{left:auto;width:min(660px,62vw);box-shadow:-12px 0 36px rgba(0,0,0,.14)}
     .pcbands b{font-size:22px}
   }
+  /* =================== v19.2 expenses =================== */
+  .xpquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .xpquick button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border:1px solid #dfe7dc;border-radius:14px;background:#fff;cursor:pointer;color:var(--ink);min-height:96px}
+  .xpquick button span{font-size:20px} .xpquick button b{font-size:13px;line-height:1.25} .xpquick button small{font-size:11.5px;color:var(--muted)}
+  .xpquick button:hover,.xpquick button:active{border-color:var(--brand-2);background:#f6faf4}
+  @media (max-width:420px){ .xpquick{grid-template-columns:1fr} .xpquick button{min-height:0;display:grid;grid-template-columns:34px 1fr;column-gap:8px} .xpquick button span{grid-row:1/3;align-self:center} }
+  .xpqk{border:2px solid var(--brand-2)}
+  .xqveh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 2px}
+  .xqveh button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:2px solid #dfe7dc;border-radius:16px;background:#fff;cursor:pointer;color:var(--ink)}
+  .xqveh button span{font-size:34px;line-height:1.1} .xqveh button b{font-size:15px} .xqveh button small{font-size:12px;color:var(--muted);text-align:center}
+  .xqveh button.sel{border-color:var(--brand);background:#eef7e9;box-shadow:0 0 0 3px rgba(72,164,44,.18)}
+  .xqveh button.sel b::before{content:'✓ ';color:var(--brand)}
+  .xqcalc{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f3f8ef;font-size:14px} .xqcalc b{font-size:17px;color:var(--brand)}
+  .xperr{margin:10px 0;padding:10px 12px;border-radius:12px;background:#fdecea;color:#9b2c1f;font-size:13px}
+  .xpconnect{margin-top:10px;padding:12px;border-radius:12px;background:#f3f8ef}
+  .xpsend{width:100%;margin-top:12px;font-size:16px}
+  .xpst{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px} .xpst.ok{background:#e3f2dc;color:#2f6d1c} .xpst.wait{background:#fff4d6;color:#8a5a00}
+  .xprow.done .w{cursor:default} .xprow.done b{color:#4b534b}
+  .xpgrp{margin-top:6px} .xpgrp+.xpgrp{margin-top:16px}
+  .xpgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:2px solid var(--line)} .xpgh b{font-size:15px} .xpgh .hint{margin-left:auto}
+  .badge.ok{background:#e3f2dc;color:#2f6d1c}
+  /* =================== v19.2 shell polish =================== */
+  /* phone: every label on one baseline; the round ＋ floats centred above its label, whatever the phone's gesture bar */
+  @media (max-width:699px){
+    nav{height:calc(64px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);overflow:visible;background:#fff}
+    nav button,nav .more{position:relative;justify-content:flex-start;padding:8px 0 0;gap:4px;height:64px;-webkit-tap-highlight-color:transparent}
+    nav .ic{height:30px;width:52px;flex:none}
+    nav button.cap .ic{position:absolute;top:-22px;left:50%;width:60px;height:60px;margin:0;transform:translateX(-50%);border:5px solid #fff;
+      font-size:0;background:linear-gradient(160deg,#5cbc3c,#3A8323);box-shadow:0 6px 16px rgba(58,131,35,.38)}
+    nav button.cap .ic::before,nav button.cap .ic::after{content:'';position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+    nav button.cap .ic::before{width:22px;height:3px} nav button.cap .ic::after{width:3px;height:22px}
+    nav button.cap::before{content:'';display:block;height:30px;flex:none}
+    nav button.cap em{color:var(--brand);font-weight:700}
+    nav button.cap:active .ic{transform:translateX(-50%) scale(.94)}
+    nav button.cap.active .ic{box-shadow:0 0 0 3px #cfe6c4,0 6px 16px rgba(58,131,35,.38)}
+  }
+  /* tablet rail: same drawn ＋ so it is crisp and centred */
+  @media (min-width:700px) and (max-width:999px){
+    nav button.cap .ic{position:relative;font-size:0;width:54px;height:54px;border-radius:50%;margin:0 0 4px;background:linear-gradient(160deg,#5cbc3c,#3A8323);box-shadow:0 6px 14px rgba(58,131,35,.3)}
+    nav button.cap .ic::before,nav button.cap .ic::after{content:'';position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+    nav button.cap .ic::before{width:20px;height:3px} nav button.cap .ic::after{width:3px;height:20px}
+    nav button.cap em{color:var(--brand);font-weight:700}
+  }
+  /* desktop: Capture is always a solid green "＋ Capture lead" button (it used to turn pale when you were on Capture) */
+  @media (min-width:1000px){
+    nav button.cap,nav button.cap.active,nav button.cap:hover{background:linear-gradient(160deg,#4fae31,#3A8323) !important;color:#fff !important;font-weight:700;
+      min-height:46px;justify-content:center;border-radius:12px;margin:0 0 12px;box-shadow:0 6px 16px rgba(58,131,35,.28) !important}
+    nav button.cap em{color:#fff;font-size:15px}
+    nav button.cap .ic{color:#fff !important;font-size:22px;line-height:1}
+    nav button.cap.active{outline:3px solid #cfe6c4;outline-offset:2px}
+    nav button.cap:hover{filter:brightness(1.06)}
+    /* the tools list sits UNDER the main menu — its top follows the menu height live, so it never covers Tasks/Outreach */
+    .drawer{overflow-y:auto;overscroll-behavior:contain}
+  }
 </style>
 </head>
 <body>
@@ -1244,7 +1298,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'v19.0';
+const APP_VERSION = 'v19.2';
 const CATALOGUE_DEFAULT = [{"m":"EE040","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"OEM Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee040/","s":"https://www.epluse.com/fileadmin/data/product/ee040/datasheet_EE040.pdf"},{"m":"EE07","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee07/","s":"https://www.epluse.com/fileadmin/data/product/ee07/datasheet_EE07.pdf"},{"m":"EE072","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Digital Interface","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee072/","s":"https://www.epluse.com/fileadmin/data/product/ee072/datasheet_EE072.pdf"},{"m":"EE08","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"High Precision Miniature Humidity and Temperature Probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee08/","s":"https://www.epluse.com/fileadmin/data/product/ee08/datasheet_EE08.pdf"},{"m":"EE100 Ex","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Intrinsically Safe Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee100ex/","s":"https://www.epluse.com/fileadmin/data/product/ee100ex/datasheet_EE100EX.pdf"},{"m":"EE160","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Building Automation","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee160/","s":"https://www.epluse.com/fileadmin/data/product/ee160/datasheet_EE160.pdf"},{"m":"EE211","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Humidity and Temperature Sensor for Continuous High Humidity","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/ee211/","s":"https://www.epluse.com/fileadmin/data/product/ee211/datasheet_EE211.pdf"},{"m":"EE220","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor with Interchangeable Probes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee220/","s":"https://www.epluse.com/fileadmin/data/product/ee220/datasheet_EE220.pdf"},{"m":"EE23","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Demanding Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee23/","s":"https://www.epluse.com/fileadmin/data/product/ee23/datasheet_EE23.pdf"},{"m":"EE260","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Heated Humidity and Temperature Probe for Meteorological Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee260/","s":"https://www.epluse.com/fileadmin/data/product/ee260/datasheet_EE260.pdf"},{"m":"EE300Ex","f":["Humidity","Moisture in Oil","Temperature"],"t":"Transmitters for industrial applications","d":"Humidity and Temperature Sensor for Intrinsically Safe Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee300ex/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-HT.pdf"},{"m":"EE310","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"High-End Humidity and Temperature Sensor for Industrial Applications","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/ee310/","s":"https://www.epluse.com/fileadmin/data/product/ee310/datasheet_EE310.pdf"},{"m":"EE99-1","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Module for OEM Applications","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/ee99-1/","s":"https://www.epluse.com/fileadmin/data/product/ee99_1/datasheet_EE99-1.pdf"},{"m":"HC103M2","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Very Fast Humidity Sensor for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hc103m2/","s":"https://www.epluse.com/fileadmin/data/product/hc103m2/datasheet_HC103M2.pdf"},{"m":"HMC03M","f":["Humidity"],"t":"Transmitters for industrial applications","d":"Heated Humidity Sensing Element for Radiosondes","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hmc03m/","s":"https://www.epluse.com/fileadmin/data/product/hmc03m/datasheet_HMC03M.pdf"},{"m":"HTE301","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Cost Optimised Digital Sensing Element for Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte301/","s":"https://www.epluse.com/fileadmin/data/product/hte301/datasheet_HTE301.pdf"},{"m":"HTE501","f":["Humidity","Temperature"],"t":"Digital humidity sensing elements","d":"Digital Humidity and Temperature Sensor","p":"https://www.epluse.com/products/humidity-instruments/digital-humidity-sensing-elements/hte501/","s":"https://www.epluse.com/fileadmin/data/product/hte501/datasheet_HTE501.pdf"},{"m":"HTP201","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Humidity and Temperature Probe with Analogue Outputs","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp201/","s":"https://www.epluse.com/fileadmin/data/product/htp201/datasheet_HTP201.pdf"},{"m":"HTP501","f":["Humidity","Temperature"],"t":"Humidity modules and probes","d":"Digital humidity and temperature probe","p":"https://www.epluse.com/products/humidity-instruments/humidity-modules-and-probes/htp501/","s":"https://www.epluse.com/fileadmin/data/product/htp501/datasheet_HTP501.pdf"},{"m":"HTS201","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Room Sensor for Relative Humidity and Temperature","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts201/","s":"https://www.epluse.com/fileadmin/data/product/hts201/datasheet_HTS201.pdf"},{"m":"HTS401","f":["Humidity","Temperature"],"t":"Humidity transmitters for HVAC","d":"Modular Humidity and Temperature Sensor for Demanding Climate Control","p":"https://www.epluse.com/products/humidity-instruments/humidity-transmitters-for-hvac/hts401/","s":"https://www.epluse.com/fileadmin/data/product/hts401/datasheet_HTS401.pdf"},{"m":"HTS801","f":["Humidity","Temperature"],"t":"Transmitters for industrial applications","d":"Industrial Humidity and Temperature Sensor for High Humidity and Chemically Polluted Conditions","p":"https://www.epluse.com/products/humidity-instruments/transmitters-for-industrial-applications/hts801/","s":"https://www.epluse.com/fileadmin/data/product/hts801/datasheet_HTS801.pdf"},{"m":"Humidity Calibration Set","f":["Humidity"],"t":"Humidity calibration","d":"Humidity Calibration Kit for a quick humidity check","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humidity-calibration-set/","s":"https://www.epluse.com/fileadmin/data/product/HumidityCalibrationSet/datasheet_humidity_calib_set_e.pdf"},{"m":"Humor 20","f":["Humidity"],"t":"Humidity calibration","d":"High Precision Humidity Calibrator","p":"https://www.epluse.com/products/humidity-instruments/humidity-calibration/humor-20/","s":"https://www.epluse.com/fileadmin/data/product/humor20/datasheet_Humor20.pdf"},{"m":"Omniport 40","f":["Humidity","Temperature","CO2","Air Velocity","Dew Point","Moisture in Oil"],"t":"Hand-held meter","d":"Multifunctional hand-held meter (humidity, temperature, dew point, CO₂, air velocity, moisture in oil)","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-velocity-hand-held-meter/omniport-40/","s":"https://www.epluse.com/fileadmin/data/product/omniport40/DS_Omniport40.pdf"},{"m":"EE074","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Temperature Probe with Modbus RTU","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee074/","s":"https://www.epluse.com/fileadmin/data/product/ee074/datasheet_EE074.pdf"},{"m":"EE300Ex-M3","f":["Temperature"],"t":"Temperature sensors for industrial applications","d":"Intrinsically Safe Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-for-industrial-applications/ee300ex-m3/","s":"https://www.epluse.com/fileadmin/data/product/ee300ex/datasheet_EE300EX-xT.pdf"},{"m":"EE431","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Duct and Immersion Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee431/","s":"https://www.epluse.com/fileadmin/data/product/ee431/datasheet_EE431.pdf"},{"m":"EE451","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Wall Mounted Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee451/","s":"https://www.epluse.com/fileadmin/data/product/ee451/datasheet_EE451.pdf"},{"m":"EE461 / EE462","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Cable Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee461/","s":"https://www.epluse.com/fileadmin/data/product/ee461/datasheet_EE461.pdf"},{"m":"EE471","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Temperature Sensor with Remote Probe","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/ee471/","s":"https://www.epluse.com/fileadmin/data/product/ee471/datasheet_EE471.pdf"},{"m":"TEE301","f":["Temperature"],"t":"Temperature sensing element","d":"Cost Optimised Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee301/","s":"https://www.epluse.com/fileadmin/data/product/tee301/datasheet_TEE301.pdf"},{"m":"TEE501","f":["Temperature"],"t":"Temperature sensing element","d":"High Precision Digital Temperature Sensing Element","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensing-element/tee501/","s":"https://www.epluse.com/fileadmin/data/product/tee501/datasheet_TEE501.pdf"},{"m":"TES201","f":["Temperature"],"t":"Temperature sensors HVAC","d":"Room Temperature Sensor","p":"https://www.epluse.com/products/temperature-measurement/temperature-sensors-hvac/tes201/","s":"https://www.epluse.com/fileadmin/data/product/tes201/datasheet_TES201.pdf"},{"m":"CDS201","f":["CO2"],"t":"CO₂ transmitters","d":"Room Sensor for CO₂, Temperature and Relative Humidity","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/cds201/","s":"https://www.epluse.com/fileadmin/data/product/cds201/datasheet_CDS201.pdf"},{"m":"EE820","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Demanding Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee820/","s":"https://www.epluse.com/fileadmin/data/product/ee820/datasheet_EE820.pdf"},{"m":"EE850","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ and Temperature Sensor for Duct Mounting","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee850/","s":"https://www.epluse.com/fileadmin/data/product/ee850/datasheet_EE850.pdf"},{"m":"EE872","f":["CO2"],"t":"CO₂ modules and probes","d":"Modular Probe for CO₂, Humidity, Temperature and Barometric Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee872/","s":"https://www.epluse.com/fileadmin/data/product/ee872/datasheet_EE872.pdf"},{"m":"EE8915","f":["CO2"],"t":"CO₂ transmitters","d":"CO₂ Sensor for Railway Applications","p":"https://www.epluse.com/products/co2-measurement/co2-transmitters/ee8915/","s":"https://www.epluse.com/fileadmin/data/product/ee8915/datasheet_EE8915.pdf"},{"m":"EE894","f":["CO2"],"t":"CO₂ modules and probes","d":"Digital Sensor Module for CO₂, Temperature, Humidity and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee894/","s":"https://www.epluse.com/fileadmin/data/product/ee894/datasheet_EE894.pdf"},{"m":"EE895","f":["CO2"],"t":"CO₂ modules and probes","d":"Miniature Sensor Module for CO₂, Temperature and Ambient Pressure","p":"https://www.epluse.com/products/co2-measurement/co2-modules-and-probes/ee895/","s":"https://www.epluse.com/fileadmin/data/product/ee895/datasheet_EE895.pdf"},{"m":"AVS701","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Highly Accurate Air and Gas Velocity Sensor for Industrial Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/avs701/","s":"https://www.epluse.com/fileadmin/data/product/avs701/datasheet_AVS701.pdf"},{"m":"EE576","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee576/","s":"https://www.epluse.com/fileadmin/data/product/ee576/datasheet_EE576.pdf"},{"m":"EE650","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity Sensor for HVAC Applications","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee650/","s":"https://www.epluse.com/fileadmin/data/product/ee650/datasheet_EE650.pdf"},{"m":"EE660","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Low Air Velocity Sensor","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee660/","s":"https://www.epluse.com/fileadmin/data/product/ee660/datasheet_EE660.pdf"},{"m":"EE671","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"HVAC Air Velocity Probe","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee671/","s":"https://www.epluse.com/fileadmin/data/product/ee671/datasheet_EE671.pdf"},{"m":"EE680","f":["Air Velocity"],"t":"Air flow transmitters and probes","d":"Air Velocity and Temperature Sensor for Laminar Flow","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/ee680/","s":"https://www.epluse.com/fileadmin/data/product/ee680/datasheet_EE680.pdf"},{"m":"Sigma 05","f":["Air Velocity","CO2","Humidity","Temperature"],"t":"Host device for probes","d":"Host Device for Sensing Probes with Modbus RTU Interface","p":"https://www.epluse.com/products/air-velocity-instrumentation/air-flow-transmitters-and-probes/sigma05/","s":"https://www.epluse.com/fileadmin/data/product/sigma05/datasheet_Sigma05.pdf"},{"m":"EE741","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Inline Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee741/","s":"https://www.epluse.com/fileadmin/data/product/ee741/datasheet_EE741.pdf"},{"m":"EE771","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Flow Sensor for Compressed Air and Gases DN15–DN50, up to 16 bar","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee771/","s":"https://www.epluse.com/fileadmin/data/product/ee771/datasheet_EE771.pdf"},{"m":"EE772","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Multifunctional Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee772/","s":"https://www.epluse.com/fileadmin/data/product/ee772/datasheet_EE772.pdf"},{"m":"EE776","f":["Mass Flow"],"t":"Mass flow meter for air and gas","d":"Insertion Flow Sensor for Compressed Air and Gases","p":"https://www.epluse.com/products/flow-meter/mass-flow-meter-for-air-and-gas/ee776/","s":"https://www.epluse.com/fileadmin/data/product/ee776/datasheet_EE776.pdf"},{"m":"EE046","f":["Dew Point","Humidity"],"t":"Condensation monitor","d":"Condensation Monitor for Dew Point & Humidity","p":"https://www.epluse.com/products/dew-point-measurement/condensation-monitor/ee046/","s":"https://www.epluse.com/fileadmin/data/product/ee046/datasheet_EE046.pdf"},{"m":"EE354","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -20 °C Td (-4 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee354/","s":"https://www.epluse.com/fileadmin/data/product/ee354/datasheet_EE354.pdf"},{"m":"EE355","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor down to -60 °C Td (-76 °F Td)","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee355/","s":"https://www.epluse.com/fileadmin/data/product/ee355/datasheet_EE355.pdf"},{"m":"EE371","f":["Dew Point"],"t":"Dew point transmitters","d":"Compact Dew Point Sensor","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/ee371/","s":"https://www.epluse.com/fileadmin/data/product/ee371/datasheet_EE371.pdf"},{"m":"TDS501","f":["Dew Point"],"t":"Dew point transmitters","d":"Dew Point Sensor Down to -70 °C Td","p":"https://www.epluse.com/products/dew-point-measurement/dew-point-transmitters/tds501/","s":"https://www.epluse.com/fileadmin/data/product/tds501/datasheet_TDS501_EN.pdf"},{"m":"EE360","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"High-End Moisture in Oil Sensor with Multifunctional Display","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee360/","s":"https://www.epluse.com/fileadmin/data/product/ee360/datasheet_EE360.pdf"},{"m":"EE364","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee364/","s":"https://www.epluse.com/fileadmin/data/product/ee364/datasheet_EE364.pdf"},{"m":"EE381","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Moisture in Oil Sensor","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/ee381/","s":"https://www.epluse.com/fileadmin/data/product/ee381/datasheet_EE381.pdf"},{"m":"MOP301","f":["Moisture in Oil"],"t":"Oil measurement transmitter","d":"Digital Moisture in Oil Immersion Probe up to 120 °C (248 °F)","p":"https://www.epluse.com/products/moisture-in-oil-instrumentation/oil-measurement-transmitter/mop301/","s":"https://www.epluse.com/fileadmin/data/product/mop301/datasheet_MOP301.pdf"},{"m":"EE600","f":["Pressure"],"t":"Differential pressure sensors","d":"Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee600/","s":"https://www.epluse.com/fileadmin/data/product/ee600/datasheet_EE600.pdf"},{"m":"EE610","f":["Pressure"],"t":"Differential pressure sensors","d":"Low Differential Pressure Sensor","p":"https://www.epluse.com/products/pressure-measurement/differential-pressure-sensors/ee610/","s":"https://www.epluse.com/fileadmin/data/product/ee610/datasheet_EE610.pdf"}];
 let catalogue = readJSON('expo_catalogue_v1', null) || CATALOGUE_DEFAULT;
 // Paste your Apps Script web app URL here before uploading to GitHub — then the team only types username + password.
@@ -5265,36 +5319,78 @@ async function openExpenses(opts){
   $('#xpBody').innerHTML = '<div class="hint">Loading…</div>';
   await xpLoad(); xpRender();
 }
-async function xpLoad(){ try { const d = await api('expList', { team: xp.team }); Object.assign(xp, { list: d.expenses, reports: d.reports, cats: d.categories, zoho: d.zoho, grade: d.grade }); } catch(e){ toast(e.message); } }
+async function xpLoad(){ try { const d = await api('expList', { team: xp.team }); Object.assign(xp, { list: d.expenses, reports: d.reports, cats: d.categories, zoho: d.zoho, grade: d.grade, rates: d.rates || {} }); } catch(e){ toast(e.message); } }
 function xpRender(){
-  const mine = xp.list.filter(e => e.username === me().username), drafts = mine.filter(e => e.status === 'Draft');
-  const tot = a => a.reduce((s, e) => s + (+e.amount || 0), 0);
+  const meU = me().username, mine = xp.list.filter(e => e.username === meU);
+  const unsent = mine.filter(e => xpUnsent(e)), sent = mine.filter(e => !xpUnsent(e) && e.zohoId);
+  const tot = a => a.reduce((s, e) => s + (+e.amount || 0), 0), R = xp.rates || {};
+  const monthNow = new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+  const repOf = id => xp.reports.find(r => r.id === id);
+  // sent → grouped by the Zoho report (one per month)
+  const groups = {}; sent.forEach(e => { const r = repOf(e.reportId), k = r ? r.id : 'm' + String(e.date).slice(0, 7);
+    (groups[k] = groups[k] || { title: r ? r.title : 'Expense ' + new Date(String(e.date).slice(0, 7) + '-15').toLocaleString('en-IN', { month: 'long', year: 'numeric' }), status: r ? r.status : 'In Zoho', list: [] }).list.push(e); });
+  const gKeys = Object.keys(groups).sort((x, y) => (groups[y].list[0].date || '').localeCompare(groups[x].list[0].date || ''));
+  const zohoBox = !xp.zoho.configured ? '<p class="hint">Zoho Expense is not linked yet — your Admin adds the Zoho keys (see the v19 guide). Your expenses stay safely here until then.</p>'
+    : !xp.zoho.connected ? '<div class="xpconnect"><p><b>One-time step:</b> connect your own Zoho Expense login. After that, one tap sends your bills.</p><button class="btn" id="xpZoho" type="button">🔗 Connect Zoho Expense</button></div>' : '';
   $('#xpBody').innerHTML = `
     <div class="card xpadd"><h2>＋ Add an expense</h2>
       <div class="xpbtns"><label class="xpb">📷<b>Bill photo</b><input type="file" id="xpCam" accept="image/*" capture="environment" hidden></label>
         <label class="xpb">🖼<b>From gallery</b><input type="file" id="xpGal" accept="image/*,application/pdf" multiple hidden></label>
         <button class="xpb" type="button" id="xpVoice">🎤<b>Voice note</b></button></div>
-      ${xp.photos.length ? `<div class="xpthumbs">${xp.photos.map((p, i) => `<span>${/pdf/.test(p.type) ? '📄' : `<img src="${URL.createObjectURL(p)}" alt="">`}<button type="button" data-xprm="${i}">✕</button></span>`).join('')}</div>` : ''}
+      ${xp.photos.length ? `<div class="xpthumbs">${xp.photos.map((p, i) => `<span>${/pdf/.test(p.type) ? '📄' : `<img src="${URL.createObjectURL(p)}" alt="">`}<button type="button" data-xprm="${i}" aria-label="Remove">✕</button></span>`).join('')}</div>` : ''}
       ${xp.audio ? `<div class="kv">🎤 Voice note recorded (${Math.round(xp.audio.size / 1024)} KB) <button class="linkbtn" type="button" id="xpVoiceRm">remove</button></div>` : ''}
-      <textarea id="xpText" rows="2" placeholder="Or type it: “Lunch with Zenlife team 850”, “42 km by car to Bhiwandi customer”…"></textarea>
-      <button class="btn" id="xpGo" type="button" ${xp.photos.length || xp.audio ? '' : ''}>🤖 Read bills &amp; add</button>
-      <div class="btns" style="margin-top:8px"><button class="btn sec sm" type="button" data-xpq="local">＋ Daily allowance (local)</button><button class="btn sec sm" type="button" data-xpq="out">＋ Daily allowance (outstation)</button><button class="btn sec sm" type="button" data-xpq="km">＋ Mileage (km)</button></div>
-      <p class="hint">AI reads date, amount, merchant and picks the category; the company policy (${esc(xp.grade || '')} grade) is checked automatically.</p></div>
+      <textarea id="xpText" rows="2" placeholder="Or type it: “Lunch with Zenlife team 850”, “Ola to Bhiwandi customer 420”…"></textarea>
+      <button class="btn" id="xpGo" type="button">🤖 Read bills &amp; add</button>
+      <div class="xpquick">
+        <button type="button" data-xpq="km"><span>🛵 🚗</span><b>Own vehicle (km)</b><small>2-wheeler ₹${R.tw || '–'}/km · 4-wheeler ₹${R.fw || '–'}/km</small></button>
+        <button type="button" data-xpq="local"><span>📍</span><b>Daily allowance · local</b><small>₹${R.local || '–'} per day</small></button>
+        <button type="button" data-xpq="out"><span>🧳</span><b>Daily allowance · outstation</b><small>₹${R.out || '–'} per day</small></button>
+      </div>
+      <p class="hint">AI reads date, amount and merchant and picks the category. Company policy (${esc(xp.grade || '')} grade) is checked automatically.</p></div>
     ${perm('teamExpenses') ? `<div class="seg"><button type="button" class="${xp.team ? '' : 'on'}" data-xpteam="0">My expenses</button><button type="button" class="${xp.team ? 'on' : ''}" data-xpteam="1">Team</button></div>` : ''}
     ${xp.team ? xpTeamHtml() : `
-    <div class="card"><h2>Not in a report yet <span class="hint" style="margin-left:auto">${drafts.length} · ${INRf(tot(drafts))}</span></h2>
-      ${drafts.map(xpRow).join('') || '<p class="hint">No open expenses.</p>'}
-      ${drafts.length ? `<label>Report name</label><input id="xpTitle" value="Expense ${new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' })}"><button class="btn" id="xpMake" type="button" style="margin-top:8px">📑 Make report from ticked expenses</button>` : ''}</div>
-    <div class="card"><h2>My reports</h2>
-      ${!xp.zoho.configured ? '<p class="hint">Zoho Expense is not linked yet — your Admin adds the Zoho keys (see the v19 guide). Reports stay here until then.</p>' : !xp.zoho.connected ? '<p>Connect your own Zoho Expense login once — then reports go into Zoho as drafts with the bill photos.</p><button class="btn sec" id="xpZoho" type="button">🔗 Connect Zoho Expense</button>' : '<p class="hint">✓ Zoho Expense connected.</p>'}
-      ${xp.reports.filter(r => r.username === me().username).map(r => `<div class="xprep"><div class="w"><b>${esc(r.title)}</b><br><span class="hint">${esc(r.from)} → ${esc(r.to)} · ${r.count} expenses · <b>${esc(r.status)}</b>${r.note ? '<br><span class="err">' + esc(r.note) + '</span>' : ''}</span></div><b>${INRf(+r.total)}</b>
-        ${!r.zohoId && xp.zoho.connected ? `<button class="btn sm" type="button" data-xpzoho="${esc(r.id)}">Send to Zoho</button>` : r.zohoId ? '<span class="badge">in Zoho</span>' : ''}</div>`).join('') || '<p class="hint">No reports yet.</p>'}</div>`}`;
+    <div class="card"><h2>📤 Not sent yet <span class="hint" style="margin-left:auto">${unsent.length} · ${INRf(tot(unsent))}</span></h2>
+      ${unsent.map(e => xpRow(e, true)).join('') || '<p class="hint">All caught up — nothing waiting to go to Zoho.</p>'}
+      ${xp.lastErr ? `<div class="xperr">⚠ ${esc(xp.lastErr)}</div>` : ''}
+      ${zohoBox}
+      ${unsent.length && xp.zoho.connected ? `<button class="btn xpsend" id="xpSend" type="button">📤 Send ${unsent.length} to Zoho Expense</button>
+        <p class="hint">They go into your Zoho <b>draft</b> report <b>“Expense ${esc(monthNow)}”</b>. Send every day — new bills are added to the same report until the month ends; next month a new report starts by itself. You review and submit it in Zoho.</p>` : ''}
+    </div>
+    ${gKeys.length ? `<div class="card"><h2>✓ Sent to Zoho</h2>${gKeys.map(k => { const g = groups[k]; return `<div class="xpgrp"><div class="xpgh"><b>${esc(g.title)}</b><span class="badge ok">${esc(g.status)}</span><span class="hint">${g.list.length} · ${INRf(tot(g.list))}</span></div>${g.list.map(e => xpRow(e, false)).join('')}</div>`; }).join('')}</div>` : ''}`}`;
 }
-function xpRow(e){
-  return `<div class="xprow ${e.policy ? 'flag' : ''}"><input type="checkbox" data-xpsel="${esc(e.id)}" ${xp.sel.has(e.id) || !xp.sel.size ? 'checked' : ''}>
-    <div class="w" data-xped="${esc(e.id)}"><b>${esc(e.category)}</b> <span class="hint">${esc(e.date)}${e.merchant ? ' · ' + esc(e.merchant) : ''}</span><br><span class="hint">${esc(e.desc)}${e.customer ? ' · ' + esc(e.customer) : ''}</span>
-      ${e.policy ? `<div class="xppol">⚠ ${esc(e.policy)}</div>` : ''}</div>
+const xpUnsent = e => !e.zohoId ? /Draft|In report/.test(e.status) : (e.status === 'Sent to Zoho' && !e.reportId);
+function xpRow(e, open){
+  const st = open ? (e.zohoId ? '<span class="xpst wait">In Zoho · not in report yet</span>' : '') : '<span class="xpst ok">✓ Sent</span>';
+  return `<div class="xprow ${e.policy && open ? 'flag' : ''} ${open ? '' : 'done'}">${open ? `<input type="checkbox" data-xpsel="${esc(e.id)}" ${xp.sel.has(e.id) || !xp.sel.size ? 'checked' : ''} aria-label="Send this one">` : ''}
+    <div class="w" data-xped="${esc(e.id)}"><b>${esc(e.category)}</b> <span class="hint">${esc(e.date)}${e.merchant ? ' · ' + esc(e.merchant) : ''}</span><br><span class="hint">${esc(e.desc)}${e.km ? ' · ' + esc(e.km) + ' km ' + esc(e.vehicle || '') : ''}${e.customer ? ' · ' + esc(e.customer) : ''}</span>
+      ${e.policy && open ? `<div class="xppol">⚠ ${esc(e.policy)}</div>` : ''}${st}</div>
     <div class="xpamt"><b>${INRf(e.amount)}</b>${e.receipt ? `<a href="${esc(e.receipt)}" target="_blank" rel="noopener" class="hint">bill ↗</a>` : ''}</div></div>`;
+}
+function xpQuick(k){
+  const R = xp.rates || {}, today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const title = k === 'km' ? '🛵 🚗 Own vehicle — mileage' : k === 'local' ? '📍 Daily allowance — local' : '🧳 Daily allowance — outstation';
+  const box = document.createElement('div'); box.className = 'card xpqk'; box.id = 'xpQk';
+  box.innerHTML = `<h2>${title}</h2>
+    <label>Date</label><input type="date" id="xqDate" value="${today}" max="${today}">
+    ${k === 'km' ? `<label>How did you travel?</label>
+      <div class="xqveh" role="radiogroup">
+        <button type="button" role="radio" data-xqveh="2-wheeler"><span>🛵</span><b>2-wheeler</b><small>Bike / scooter · ₹${R.tw || '–'}/km</small></button>
+        <button type="button" role="radio" data-xqveh="4-wheeler"><span>🚗</span><b>4-wheeler</b><small>Own car · ₹${R.fw || '–'}/km</small></button></div>
+      <p class="err" id="xqVehErr" hidden>Choose one: 2-wheeler or 4-wheeler.</p>
+      <label>Total km (both ways)</label><input type="number" id="xqKm" inputmode="decimal" min="1" placeholder="e.g. 42">
+      <div class="xqcalc" id="xqCalc">Choose the vehicle and enter km to see the amount.</div>` :
+      `<div class="xqcalc">Amount as per policy: <b>₹${k === 'local' ? (R.local || '–') : (R.out || '–')}</b>${k === 'out' ? '<br><span class="hint">Only on days with customer visits — not for exhibitions, monthly meetings or team events.</span>' : '<br><span class="hint">Only when you were out of office more than 4 hours.</span>'}</div>`}
+    <label>Which customer / place?</label><input id="xqDesc" placeholder="e.g. Zenlife, Bhiwandi">
+    <div class="btns" style="margin-top:12px"><button class="btn" type="button" data-xqsave="${k}">✓ Add expense</button><button class="btn sec" type="button" data-xqcancel="1">Cancel</button></div>`;
+  const old = $('#xpQk'); if (old) old.remove(); const ed = $('#xpEd'); if (ed) ed.remove();
+  $('#xpBody').prepend(box); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const km = $('#xqKm'); if (km) km.addEventListener('input', xpQuickCalc);
+}
+function xpQuickCalc(){
+  const R = xp.rates || {}, v = $('[data-xqveh].sel'), km = +(($('#xqKm') || {}).value || 0), c = $('#xqCalc'); if (!c) return;
+  if (v) $('#xqVehErr').hidden = true;
+  const rate = v ? (v.dataset.xqveh === '2-wheeler' ? +R.tw : +R.fw) : 0;
+  c.innerHTML = v && km > 0 ? `${km} km × ₹${rate} (${v.dataset.xqveh}) = <b>${INRf(Math.round(km * rate))}</b>` : v ? `${esc(v.dataset.xqveh)} · ₹${rate}/km — now enter the km` : 'Choose the vehicle and enter km to see the amount.';
 }
 function xpTeamHtml(){
   const by = {}; xp.list.forEach(e => (by[e.name] = by[e.name] || []).push(e));
@@ -5334,24 +5430,36 @@ document.addEventListener('click', async e => {
     } catch(err){ toast(err.message, 5000); t.disabled = false; t.textContent = '🤖 Read bills & add'; }
     return;
   }
-  const q = B('[data-xpq]'); if (q) {
-    const k = q.dataset.xpq, date = prompt('Date (YYYY-MM-DD)', new Date().toISOString().slice(0, 10)); if (!date) return;
-    let body = { date };
-    if (k === 'km') { const km = prompt('How many km (both ways)?'); if (!km) return; const v = confirm('Car? (OK = 4-wheeler, Cancel = 2-wheeler)') ? '4-wheeler' : '2-wheeler'; body = Object.assign(body, { mileage: 1, km, vehicle: v, desc: prompt('Purpose (customer / place)?') || 'Customer visit' }); }
-    else { const p = prompt('Customer visit — which customer / place?' + (k === 'out' ? ' (not for exhibitions or monthly meetings)' : '')); if (p === null) return; body = Object.assign(body, { allowance: k, desc: p || 'Customer visit' }); }
-    try { await api('expSave', body); await xpLoad(); xpRender(); toast('✓ Added'); } catch(err){ toast(err.message); }
+  const q = B('[data-xpq]'); if (q) { xpQuick(q.dataset.xpq); return; }
+  const veh = B('[data-xqveh]'); if (veh) { $$('[data-xqveh]').forEach(x => x.classList.toggle('sel', x === veh)); xpQuickCalc(); return; }
+  if (B('[data-xqcancel]')) { $('#xpQk').remove(); return; }
+  const qs = B('[data-xqsave]'); if (qs) {
+    const k = qs.dataset.xqsave, date = $('#xqDate').value, desc = $('#xqDesc').value.trim();
+    if (!date) return toast('Pick the date');
+    let body = { date, desc: desc || 'Customer visit' };
+    if (k === 'km') { const v = $('[data-xqveh].sel'), km = +$('#xqKm').value;
+      if (!v) { $('#xqVehErr').hidden = false; return toast('Choose 2-wheeler or 4-wheeler'); }
+      if (!(km > 0)) { $('#xqKm').focus(); return toast('Enter the km'); }
+      body = Object.assign(body, { mileage: 1, km: String(km), vehicle: v.dataset.xqveh }); }
+    else body.allowance = k;
+    qs.disabled = true;
+    try { await api('expSave', body); $('#xpQk').remove(); await xpLoad(); xpRender(); toast('✓ Added — it is in “Not sent yet”'); } catch(err){ toast(err.message); qs.disabled = false; }
     return;
   }
-  const ed = B('[data-xped]'); if (ed) { const x = xp.list.find(y => y.id === ed.dataset.xped); if (x && x.status === 'Draft') xpEdit(x); return; }
+  const ed = B('[data-xped]'); if (ed) { const x = xp.list.find(y => y.id === ed.dataset.xped); if (x && !x.zohoId && /Draft|In report/.test(x.status)) xpEdit(x); else if (x) toast('Already in Zoho Expense — change it there'); return; }
   if (B('[data-xecancel]')) { $('#xpEd').remove(); return; }
   const sv = B('[data-xesave]'); if (sv) { try { await api('expSave', { id: sv.dataset.xesave, date: $('#xeDate').value, amount: $('#xeAmt').value, category: $('#xeCat').value, merchant: $('#xeMer').value, city: $('#xeCity').value, desc: $('#xeDesc').value, customer: $('#xeCust').value, travel: $('#xeTr').value, guests: $('#xeGuests').value }); await xpLoad(); xpRender(); toast('✓ Saved'); } catch(err){ toast(err.message); } return; }
   const dl = B('[data-xedel]'); if (dl) { if (!confirm('Delete this expense?')) return; try { await api('expSave', { id: dl.dataset.xedel, delete: true }); await xpLoad(); xpRender(); } catch(err){ toast(err.message); } return; }
-  if (t.id === 'xpMake') { const ids = $$('[data-xpsel]').filter(c => c.checked).map(c => c.dataset.xpsel); if (!ids.length) return toast('Tick the expenses for the report');
-    try { const d = await api('expReport', { ids, title: $('#xpTitle').value }); xp.sel.clear(); toast('✓ Report ' + INRf(+d.report.total)); await xpLoad(); xpRender(); } catch(err){ toast(err.message); } return; }
+  if (t.id === 'xpSend') {
+    const ids = $$('[data-xpsel]').filter(c => c.checked).map(c => c.dataset.xpsel); if (!ids.length) return toast('Tick the expenses to send');
+    t.disabled = true; t.textContent = '📤 Sending ' + ids.length + ' to Zoho…'; xp.lastErr = '';
+    try { const d = await api('expSend', { ids }, { timeout: 290000 }); xp.sel.clear();
+      const r = (d.reports || [])[0]; xp.lastErr = (d.errors || []).join(' · ');
+      toast(d.sent ? '✓ ' + d.sent + ' sent' + (r ? ' — in “' + r.title + '” (' + r.count + ' bills, ' + INRf(r.total) + ')' : '') + (xp.lastErr ? ' · ⚠ see note' : '') : '⚠ ' + xp.lastErr, 6000); }
+    catch(err){ xp.lastErr = err.message; toast(err.message, 6000); }
+    await xpLoad(); xpRender(); return;
+  }
   if (t.id === 'xpZoho') { try { const d = await api('zohoConnect'); window.open(d.url, '_blank'); toast('Sign in to Zoho in the new tab, then come back and tap ⟳', 6000); } catch(err){ toast(err.message, 6000); } return; }
-  const zz = B('[data-xpzoho]'); if (zz) { zz.disabled = true; zz.textContent = 'Sending…';
-    try { const d = await api('expToZoho', { id: zz.dataset.xpzoho }, { timeout: 280000 }); toast(d.errors && d.errors.length ? '⚠ In Zoho, but: ' + d.errors[0] : '✓ In Zoho Expense as a draft — review and submit it there', 6000); await xpLoad(); xpRender(); }
-    catch(err){ toast(err.message, 6000); zz.disabled = false; zz.textContent = 'Send to Zoho'; } }
 });
 
 // ---------- 👥 Users & access (Admin) ----------
@@ -5391,10 +5499,13 @@ function fillUserProfileSelect(){
 function shellInit(){
   const nm = $('#navMore'); if (nm && !nm._b) { nm._b = 1; nm.addEventListener('click', () => $('#hdrTools').click()); }
   const setH = () => { const n = document.querySelector('nav'); if (n) document.documentElement.style.setProperty('--navH', n.offsetHeight + 'px'); };
-  setH(); window.addEventListener('resize', setH);
+  setH(); if (!shellInit._ro) { shellInit._ro = 1; window.addEventListener('resize', setH);
+    try { new ResizeObserver(setH).observe(document.querySelector('nav')); } catch (e) { setInterval(setH, 2000); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH); }
   const ini = String(me().name || '?').split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
   $('#hdrTools').textContent = ini || '☰';
   $$('[data-perm]').forEach(el => el.hidden = !perm(el.dataset.perm));
+  setH();
 }
 
 // ================= v11: splash, drawer menu, remember tab & panel, desktop CRM, AI calls =================

@@ -1,5 +1,5 @@
 // Offline cache for the app. Bump VERSION whenever you change index.html.
-const VERSION = 'expo-lead-v19';
+const VERSION = 'expo-lead-v19-2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-ee-192.png', './icon-ee-512.png', './logo-full.png', './logo-mark.png', './jsqr.js', './lame.min.js', './d.html', './config.js', './pricedesk.js'];
 
 self.addEventListener('install', e => {
